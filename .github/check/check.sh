@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Checks README.md, llms.txt and (when present) FORKS.md in a yungSNAT profile checkout:
 # 1. releases:start and releases:end markers in README.md are balanced and intact,
-#    and each release line between them ends with its download count.
+#    each line between them is a release ending with its download count, and
+#    the counts' one 'counts as of' date is at most 14 days old.
 # 2. Every relative link, self-repo blob/main link, image/srcset path and internal
 #    #fragment anchor target exists.
 # 3. README.md and llms.txt stay in parity in both directions.
@@ -299,15 +300,42 @@ if ! awk -v s="$start" -v e="$end" '
   fail "README.md needs one '$start' line followed by one '$end' line, with no stray release markers."
 fi
 
-# 1b. Every release listed between the markers ends with its download count.
+# 1b. Every line between the markers is a release ending with its download count.
 while IFS=$'\t' read -r lineno line; do
-  fail "README.md:$lineno: release line lacks its download count: $line"
+  fail "README.md:$lineno: not a release line ending with its download count: $line"
 done < <(awk -v s="$start" -v e="$end" '
   { sub(/\r$/, "") }
   $0 == s { inside = 1; next }
   $0 == e { inside = 0; next }
-  inside && /^- / && $0 !~ /\), (0|[1-9][0-9]?[0-9]?(,[0-9][0-9][0-9])*) downloads?$/ { print FNR "\t" $0 }
+  inside && $0 !~ /^- .*\), (1 download|(0|[2-9]|[1-9][0-9][0-9]?|[1-9][0-9]?[0-9]?(,[0-9][0-9][0-9])+) downloads)$/ { print FNR "\t" $0 }
 ' "$readme")
+
+# 1c. One 'counts as of <d Mon yyyy>' date, at most 14 days before today (UTC,
+# or PROFILE_TODAY as YYYY-MM-DD), so a stopped releases workflow shows here.
+today=${PROFILE_TODAY:-$(date -u +%Y-%m-%d)}
+if ! age=$(awk -v today="$today" '
+  function day(y, m, d) {
+    y -= m <= 2
+    m += m > 2 ? -3 : 9
+    return y * 365 + int(y / 4) - int(y / 100) + int(y / 400) + int((153 * m + 2) / 5) + d
+  }
+  match($0, /counts as of [0-9][0-9]? [A-Z][a-z][a-z] [0-9][0-9][0-9][0-9]/) {
+    n++
+    split(substr($0, RSTART + 13, RLENGTH - 13), f, " ")
+    mon = index("JanFebMarAprMayJunJulAugSepOctNovDec", f[2])
+    if (mon % 3 != 1) bad = 1
+    counted = day(f[3], (mon + 2) / 3, f[1])
+  }
+  END {
+    if (n != 1 || bad || today !~ /^[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]$/) exit 1
+    split(today, t, "-")
+    print day(t[1], t[2] + 0, t[3] + 0) - counted
+  }
+' "$readme"); then
+  fail "README.md needs one 'counts as of <d Mon yyyy>' date (and PROFILE_TODAY, if set, needs YYYY-MM-DD)."
+elif [ "$age" -lt 0 ] || [ "$age" -gt 14 ]; then
+  fail "README.md's download counts are dated $age days from $today; the releases workflow writes them each Monday, so more than 14 days (or a future date) means it has stopped."
+fi
 
 # 2. Every relative link, self-repo blob/main link, image/srcset path and #fragment target exists.
 check_links() {

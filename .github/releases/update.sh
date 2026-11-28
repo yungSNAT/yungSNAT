@@ -2,7 +2,14 @@
 # Rewrites the list between the release markers in a README: the latest
 # published release of each active repository the README lists as
 # '- [Name](https://github.com/yungSNAT/Name)', newest first, dated, with the
-# release's downloads (the sum of its assets' download counts).
+# release's downloads: the sum of its assets' download counts, leaving out
+# checksums, signatures, certificates, SBOMs, provenance, update metadata and
+# the package-manager manifests and install scripts that fetch an archive
+# (which is counted itself).
+# The counts change daily, so the README is rewritten only when the list
+# itself changed (a release or tag) or on a Monday (UTC); a rewrite also sets
+# the README's one 'counts as of <d Mon yyyy>' date. PROFILE_TODAY
+# (YYYY-MM-DD) sets 'today' for tests; it defaults to the UTC date.
 # Rows marked '(archived)' are skipped without querying the API; a repository
 # that also has an unmarked row is still listed.
 # A listed repository with no published release is named on stderr and left
@@ -13,6 +20,10 @@ set -euo pipefail
 export LC_ALL=C
 
 readme=${1:?usage: update.sh README.md}
+today=${PROFILE_TODAY:-$(date -u +%F)}
+stamp=$(date -u -d "$today" '+%-d %b %Y')
+weekday=$(date -u -d "$today" +%u)
+dated='counts as of [0-9][0-9]* [A-Z][a-z][a-z] [0-9][0-9][0-9][0-9]'
 script_dir=$(cd "$(dirname "$0")" && pwd)
 bullet_repos="$script_dir/../lib/bullet-repos.awk"
 if [ ! -f "$bullet_repos" ]; then
@@ -31,6 +42,10 @@ if ! awk -v s="$start" -v e="$end" '
   echo "::error::$readme needs one '$start' line followed by one '$end' line." >&2
   exit 2
 fi
+if [ "$(grep -c "$dated" "$readme")" != 1 ]; then
+  echo "::error::$readme needs one line with 'counts as of <d Mon yyyy>'." >&2
+  exit 2
+fi
 
 repos=$(awk -f "$bullet_repos" -v only_active=1 "$readme")
 if [ -z "$repos" ]; then
@@ -41,8 +56,14 @@ fi
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
+# The row update.sh reads: date, tag, URL and the downloads of the files a
+# person installs.
+jq_row='[.published_at, .tag_name, .html_url,
+  ([.assets[] | select(.name | test("\\.(sha256|sha512|sig|asc|pem|minisig|sbom|zsync|json|jsonl|yaml|yml|rb|sh)$|^(checksums|SHA256SUMS|SHA512SUMS)(\\.txt)?$") | not) | .download_count] | add // 0)
+] | @tsv'
+
 while read -r name; do
-  if out=$(gh api "repos/yungSNAT/$name/releases/latest" --jq '[.published_at, .tag_name, .html_url, ([.assets[].download_count] | add // 0)] | @tsv' 2>"$work/err"); then
+  if out=$(gh api "repos/yungSNAT/$name/releases/latest" --jq "$jq_row" 2>"$work/err"); then
     printf '%s\t%s\n' "$out" "$name" >>"$work/rows"
   elif grep -qF '(HTTP 404)' "$work/err" && gh api "repos/yungSNAT/$name" --jq .id >/dev/null; then
     echo "$name: no published release" >&2
@@ -83,8 +104,16 @@ sort -r "$work/rows" | while IFS=$'\t' read -r published tag url downloads name;
   printf -- '- %s: [%s](%s), %s %s\n' "$day" "$label" "${url//)/%29}" "$count" "$noun"
 done >"$work/list"
 
-awk -v s="$start" -v e="$end" -v list="$work/list" '
-  { marker = $0; sub(/\r$/, "", marker) }
+# Between Mondays, keep the README unless the list without its counts changed.
+uncounted() { sed -e 's/\r$//' -e 's/, [0-9,]* downloads\{0,1\}$//'; }
+old=$(awk -v s="$start" -v e="$end" '{ sub(/\r$/, "") } $0 == e { exit } inside; $0 == s { inside = 1 }' "$readme" | uncounted)
+if [ "$weekday" != 1 ] && [ "$old" = "$(uncounted <"$work/list")" ]; then
+  echo 'The release list is unchanged; its counts are rewritten on Mondays.' >&2
+  exit 0
+fi
+
+awk -v s="$start" -v e="$end" -v list="$work/list" -v stamp="counts as of $stamp" -v dated="$dated" '
+  { marker = $0; sub(/\r$/, "", marker); sub(dated, stamp) }
   marker == s {
     print
     cr = substr($0, length(s) + 1)
