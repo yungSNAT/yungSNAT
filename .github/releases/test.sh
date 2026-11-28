@@ -32,8 +32,8 @@ chmod +x "$work/bin/gh"
 export PATH="$work/bin:$PATH" FIXTURES="$work/fixtures"
 
 fixture() { printf '%s\n' "$2" >"$FIXTURES/$1"; }
-fixture Old $'2026-11-12T11:56:41Z\tv0.1.0\thttps://github.com/yungSNAT/Old/releases/tag/v0.1.0'
-fixture New $'2026-11-14T02:43:49Z\tv1.2.0-1\thttps://github.com/yungSNAT/New/releases/tag/v1.2.0-1'
+fixture Old $'2026-11-12T11:56:41Z\tv0.1.0\thttps://github.com/yungSNAT/Old/releases/tag/v0.1.0\t1'
+fixture New $'2026-11-14T02:43:49Z\tv1.2.0-1\thttps://github.com/yungSNAT/New/releases/tag/v1.2.0-1\t1234'
 fixture Unreleased 404
 fixture Archived 500
 
@@ -57,8 +57,8 @@ EOF
 }
 
 want_list='<!-- releases:start -->
-- 14 Nov 2026: [New v1.2.0-1](https://github.com/yungSNAT/New/releases/tag/v1.2.0-1)
-- 12 Nov 2026: [Old v0.1.0](https://github.com/yungSNAT/Old/releases/tag/v0.1.0)
+- 14 Nov 2026: [New v1.2.0-1](https://github.com/yungSNAT/New/releases/tag/v1.2.0-1), 1,234 downloads
+- 12 Nov 2026: [Old v0.1.0](https://github.com/yungSNAT/Old/releases/tag/v0.1.0), 1 download
 <!-- releases:end -->
 After.'
 
@@ -129,36 +129,53 @@ awk '/^## Latest releases$/ { print "- [yungSNAT](https://github.com/yungSNAT/yu
 expect 0 'a self-referencing yungSNAT bullet is skipped without an API call' "$want_list"
 rm -f "$FIXTURES/yungSNAT"
 
-fixture New $'2026-11-14T02:43:49Z\t\thttps://github.com/yungSNAT/New/releases/tag/x'
+fixture New $'2026-11-14T02:43:49Z\t\thttps://github.com/yungSNAT/New/releases/tag/x\t1234'
 readme $'<!-- releases:end -->\nAfter.'
 expect 1 'a release with no tag fails'
-fixture New $'2026-11-14T02:43:49Z\tv1.2.0-1\thttps://github.com/yungSNAT/New/releases/tag/v1.2.0-1'
 
-fixture New $'2026-11-14T02:43:49Z\tv1]*_&amp;x\thttps://github.com/yungSNAT/New/releases/tag/v1(a)&amp;'
+fixture New $'2026-11-14T02:43:49Z\tv1.2.0-1\thttps://github.com/yungSNAT/New/releases/tag/v1.2.0-1'
+readme $'<!-- releases:end -->\nAfter.'
+expect 1 'a release with no download count fails'
+
+fixture New $'2026-11-14T02:43:49Z\tv1.2.0-1\thttps://github.com/yungSNAT/New/releases/tag/v1.2.0-1\t12x'
+readme $'<!-- releases:end -->\nAfter.'
+expect 1 'a download count that is not a whole number fails'
+
+# A release with no assets sums to 0 (jq's add // 0) and still shows a count.
+fixture New $'2026-11-14T02:43:49Z\tv1.2.0-1\thttps://github.com/yungSNAT/New/releases/tag/v1.2.0-1\t0'
+readme $'<!-- releases:end -->\nAfter.'
+expect 0 'a release with no downloads shows 0' '<!-- releases:start -->
+- 14 Nov 2026: [New v1.2.0-1](https://github.com/yungSNAT/New/releases/tag/v1.2.0-1), 0 downloads
+- 12 Nov 2026: [Old v0.1.0](https://github.com/yungSNAT/Old/releases/tag/v0.1.0), 1 download
+<!-- releases:end -->
+After.'
+fixture New $'2026-11-14T02:43:49Z\tv1.2.0-1\thttps://github.com/yungSNAT/New/releases/tag/v1.2.0-1\t1234'
+
+fixture New $'2026-11-14T02:43:49Z\tv1]*_&amp;x\thttps://github.com/yungSNAT/New/releases/tag/v1(a)&amp;\t1234'
 readme $'<!-- releases:end -->\nAfter.'
 expect 0 'Markdown and entities in a tag stay literal and a URL keeps its destination' '<!-- releases:start -->
-- 14 Nov 2026: [New v1\]\*\_\&amp;x](https://github.com/yungSNAT/New/releases/tag/v1%28a%29%26amp;)
-- 12 Nov 2026: [Old v0.1.0](https://github.com/yungSNAT/Old/releases/tag/v0.1.0)
+- 14 Nov 2026: [New v1\]\*\_\&amp;x](https://github.com/yungSNAT/New/releases/tag/v1%28a%29%26amp;), 1,234 downloads
+- 12 Nov 2026: [Old v0.1.0](https://github.com/yungSNAT/Old/releases/tag/v0.1.0), 1 download
 <!-- releases:end -->
 After.'
 
-fixture New $'2026-11-14T02:43:49Z\tv1\thttps://github.com/yungSNAT/New/releases/tag/v1 x'
+fixture New $'2026-11-14T02:43:49Z\tv1\thttps://github.com/yungSNAT/New/releases/tag/v1 x\t1234'
 readme $'<!-- releases:end -->\nAfter.'
 expect 1 'a URL with a space fails'
 
-fixture New $'2026-11-14T02:43:49Z\tv1\thttps://example.com/yungSNAT/New/releases/tag/v1'
+fixture New $'2026-11-14T02:43:49Z\tv1\thttps://example.com/yungSNAT/New/releases/tag/v1\t1234'
 readme $'<!-- releases:end -->\nAfter.'
 expect 1 "a URL outside the repository's releases fails"
 
 # jq's @tsv writes a tab or newline inside a field as \t or \n.
-fixture New '2026-11-14T02:43:49Z	v1	https://github.com/yungSNAT/New/releases/tag/v1\nx'
+fixture New '2026-11-14T02:43:49Z	v1	https://github.com/yungSNAT/New/releases/tag/v1\nx	1234'
 readme $'<!-- releases:end -->\nAfter.'
 expect 1 'a URL with an escaped newline fails'
 
-fixture New $'not-a-date\tv1.2.0-1\thttps://github.com/yungSNAT/New/releases/tag/v1.2.0-1'
+fixture New $'not-a-date\tv1.2.0-1\thttps://github.com/yungSNAT/New/releases/tag/v1.2.0-1\t1234'
 readme $'<!-- releases:end -->\nAfter.'
 expect 1 'a release date that does not parse fails'
-fixture New $'2026-11-14T02:43:49Z\tv1.2.0-1\thttps://github.com/yungSNAT/New/releases/tag/v1.2.0-1'
+fixture New $'2026-11-14T02:43:49Z\tv1.2.0-1\thttps://github.com/yungSNAT/New/releases/tag/v1.2.0-1\t1234'
 
 readme 'After.'
 expect 2 'no end marker fails'

@@ -40,7 +40,7 @@ make_site() {
 ## Latest releases
 
 <!-- releases:start -->
-- 14 Nov 2026: [Antifragile v1.0.0](https://github.com/yungSNAT/Antifragile/releases/tag/v1.0.0)
+- 14 Nov 2026: [Antifragile v1.0.0](https://github.com/yungSNAT/Antifragile/releases/tag/v1.0.0), 1,234 downloads
 <!-- releases:end -->
 EOF
 
@@ -408,6 +408,18 @@ expect 1 'duplicate releases:start marker fails'
 make_site stray-inline-marker
 printf '\n<!-- releases:start --> stray\n' >>"$site/README.md"
 expect 1 'stray inline release marker fails'
+
+make_site release-without-count
+sed 's|, 1,234 downloads$||' "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
+expect 1 'release line without a download count fails'
+
+make_site release-bad-count
+sed 's|, 1,234 downloads$|, 1234 downloads|' "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
+expect 1 'release line with an unseparated count fails'
+
+make_site release-one-download
+sed 's|, 1,234 downloads$|, 1 download|' "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
+expect 0 'release line with 1 download passes'
 
 make_site missing-llms-file
 rm "$site/llms.txt"

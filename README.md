@@ -55,18 +55,18 @@ Fixes the forks offer upstream are listed in [FORKS.md](https://github.com/yungS
 
 ## Latest releases
 
-Each repository's latest release, newest first. [A daily workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml) updates this list from GitHub.
+Each repository's latest release, newest first, with its downloads. [A daily workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml) updates this list from GitHub.
 
 <!-- releases:start -->
-- 26 Nov 2026: [Laconic laconic-check-v0.6.1](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.6.1)
-- 24 Nov 2026: [DiogenesLamp v0.1.3](https://github.com/yungSNAT/DiogenesLamp/releases/tag/v0.1.3)
-- 24 Nov 2026: [reformed-agent v0.22.0](https://github.com/yungSNAT/reformed-agent/releases/tag/v0.22.0)
-- 24 Nov 2026: [ApollinaireASCII v0.4.2](https://github.com/yungSNAT/ApollinaireASCII/releases/tag/v0.4.2)
-- 24 Nov 2026: [PascalsLetter fork-v1.2.0-2](https://github.com/yungSNAT/PascalsLetter/releases/tag/fork-v1.2.0-2)
-- 24 Nov 2026: [Alcuin v0.2.0](https://github.com/yungSNAT/Alcuin/releases/tag/v0.2.0)
-- 24 Nov 2026: [BigSister v0.2.0](https://github.com/yungSNAT/BigSister/releases/tag/v0.2.0)
-- 21 Nov 2026: [Puritanical v1.0.0](https://github.com/yungSNAT/Puritanical/releases/tag/v1.0.0)
-- 14 Nov 2026: [PlutarchPages v0.18.2](https://github.com/yungSNAT/PlutarchPages/releases/tag/v0.18.2)
+- 28 Nov 2026: [BigSister v0.2.1](https://github.com/yungSNAT/BigSister/releases/tag/v0.2.1), 34 downloads
+- 28 Nov 2026: [Puritanical v4.0.0](https://github.com/yungSNAT/Puritanical/releases/tag/v4.0.0), 6 downloads
+- 26 Nov 2026: [Laconic laconic-check-v0.6.1](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.6.1), 172 downloads
+- 24 Nov 2026: [DiogenesLamp v0.1.3](https://github.com/yungSNAT/DiogenesLamp/releases/tag/v0.1.3), 34 downloads
+- 24 Nov 2026: [reformed-agent v0.22.0](https://github.com/yungSNAT/reformed-agent/releases/tag/v0.22.0), 63 downloads
+- 24 Nov 2026: [ApollinaireASCII v0.4.2](https://github.com/yungSNAT/ApollinaireASCII/releases/tag/v0.4.2), 296 downloads
+- 24 Nov 2026: [PascalsLetter fork-v1.2.0-2](https://github.com/yungSNAT/PascalsLetter/releases/tag/fork-v1.2.0-2), 1,190 downloads
+- 24 Nov 2026: [Alcuin v0.2.0](https://github.com/yungSNAT/Alcuin/releases/tag/v0.2.0), 160 downloads
+- 14 Nov 2026: [PlutarchPages v0.18.2](https://github.com/yungSNAT/PlutarchPages/releases/tag/v0.18.2), 132 downloads
 <!-- releases:end -->
 
 The banner's lettering and emblem are drawn from Cascadia Mono and Besley glyphs (SIL OFL 1.1).

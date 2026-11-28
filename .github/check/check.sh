@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Checks README.md, llms.txt and (when present) FORKS.md in a yungSNAT profile checkout:
-# 1. releases:start and releases:end markers in README.md are balanced and intact.
+# 1. releases:start and releases:end markers in README.md are balanced and intact,
+#    and each release line between them ends with its download count.
 # 2. Every relative link, self-repo blob/main link, image/srcset path and internal
 #    #fragment anchor target exists.
 # 3. README.md and llms.txt stay in parity in both directions.
@@ -297,6 +298,16 @@ if ! awk -v s="$start" -v e="$end" '
 ' "$readme"; then
   fail "README.md needs one '$start' line followed by one '$end' line, with no stray release markers."
 fi
+
+# 1b. Every release listed between the markers ends with its download count.
+while IFS=$'\t' read -r lineno line; do
+  fail "README.md:$lineno: release line lacks its download count: $line"
+done < <(awk -v s="$start" -v e="$end" '
+  { sub(/\r$/, "") }
+  $0 == s { inside = 1; next }
+  $0 == e { inside = 0; next }
+  inside && /^- / && $0 !~ /\), (0|[1-9][0-9]?[0-9]?(,[0-9][0-9][0-9])*) downloads?$/ { print FNR "\t" $0 }
+' "$readme")
 
 # 2. Every relative link, self-repo blob/main link, image/srcset path and #fragment target exists.
 check_links() {
