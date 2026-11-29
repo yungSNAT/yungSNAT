@@ -43,7 +43,7 @@ if ! awk -v s="$start" -v e="$end" '
   echo "::error::$readme needs one '$start' line followed by one '$end' line." >&2
   exit 2
 fi
-if [ "$(grep -c "$dated" "$readme")" != 1 ]; then
+if [ "$(grep -o "$dated" "$readme" | wc -l)" -ne 1 ]; then
   echo "::error::$readme needs one line with 'counts as of <d Mon yyyy>'." >&2
   exit 2
 fi
@@ -60,7 +60,7 @@ trap 'rm -rf "$work"' EXIT
 # The row update.sh reads: date, tag, URL and the downloads of the files a
 # person installs.
 jq_row='[.published_at, .tag_name, .html_url,
-  ([.assets[] | select(.name | test("\\.(sha256|sha512|sha1|md5|sig|asc|pem|crt|bundle|minisig|sbom|zsync|json|jsonl|yaml|yml|rb|sh)$|(^|[-_])(checksums|SHA256SUMS|SHA512SUMS)(\\.txt)?$") | not) | .download_count] | add // 0)
+  ([.assets[] | select(.name | test("\\.(sha256|sha512|sha1|md5|sig|asc|pem|crt|bundle|minisig|sbom|zsync|json|jsonl|yaml|yml|rb|sh|ps1|txt|cert|sigstore|spdx)$|(^|[-_.])(checksums|SHA256SUMS|SHA512SUMS|SHASUMS256)(\\.txt)?$"; "i") | not) | .download_count] | add // 0)
 ] | @tsv'
 
 while read -r name; do
@@ -110,7 +110,7 @@ uncounted() { sed -e 's/\r$//' -e 's/, [0-9,]* downloads\{0,1\}$//'; }
 old=$(awk -v s="$start" -v e="$end" '{ sub(/\r$/, "") } $0 == e { exit } inside; $0 == s { inside = 1 }' "$readme" | uncounted)
 asof=$(grep -o "$dated" "$readme" | cut -c14-)
 age=$((($(date -u -d "$today" +%s) - $(date -u -d "$asof" +%s)) / 86400))
-if [ "$age" -lt 7 ] && [ "$old" = "$(uncounted <"$work/list")" ]; then
+if [ "$age" -ge 0 ] && [ "$age" -lt 7 ] && [ "$old" = "$(uncounted <"$work/list")" ]; then
   echo 'The release list is unchanged; its counts are rewritten weekly.' >&2
   exit 0
 fi
