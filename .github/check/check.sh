@@ -334,7 +334,7 @@ if ! age=$(awk -v today="$today" '
 ' "$readme"); then
   fail "README.md needs one 'counts as of <d Mon yyyy>' date (and PROFILE_TODAY, if set, needs YYYY-MM-DD)."
 elif [ "$age" -lt 0 ] || [ "$age" -gt 14 ]; then
-  fail "README.md's download counts are dated $age days from $today; the releases workflow writes them each Monday, so more than 14 days (or a future date) means it has stopped."
+  fail "README.md's download counts are dated $age days from $today; the releases workflow writes them weekly, so more than 14 days (or a future date) means it has stopped."
 fi
 
 # 2. Every relative link, self-repo blob/main link, image/srcset path and #fragment target exists.

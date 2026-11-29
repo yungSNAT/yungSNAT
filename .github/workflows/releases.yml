@@ -2,7 +2,7 @@ name: releases
 
 # Keeps the README's 'Latest releases' list current: daily, on demand, and as a
 # test on every change to the script or this file. update.sh rewrites the
-# download counts only on Mondays or when the list itself changed.
+# download counts only when the list itself changed or they are 7 days old.
 on:
   schedule:
     - cron: '17 21 * * *'

@@ -7,9 +7,11 @@
 # the package-manager manifests and install scripts that fetch an archive
 # (which is counted itself).
 # The counts change daily, so the README is rewritten only when the list
-# itself changed (a release or tag) or on a Monday (UTC); a rewrite also sets
-# the README's one 'counts as of <d Mon yyyy>' date. PROFILE_TODAY
-# (YYYY-MM-DD) sets 'today' for tests; it defaults to the UTC date.
+# itself changed (a release or tag) or its 'counts as of' date is 7 or more
+# days old (UTC), so a failed run heals the next day and a manual run works;
+# a rewrite also sets the README's one 'counts as of <d Mon yyyy>' date.
+# PROFILE_TODAY (YYYY-MM-DD) sets 'today' for tests; it defaults to the UTC
+# date.
 # Rows marked '(archived)' are skipped without querying the API; a repository
 # that also has an unmarked row is still listed.
 # A listed repository with no published release is named on stderr and left
@@ -22,7 +24,6 @@ export LC_ALL=C
 readme=${1:?usage: update.sh README.md}
 today=${PROFILE_TODAY:-$(date -u +%F)}
 stamp=$(date -u -d "$today" '+%-d %b %Y')
-weekday=$(date -u -d "$today" +%u)
 dated='counts as of [0-9][0-9]* [A-Z][a-z][a-z] [0-9][0-9][0-9][0-9]'
 script_dir=$(cd "$(dirname "$0")" && pwd)
 bullet_repos="$script_dir/../lib/bullet-repos.awk"
@@ -59,7 +60,7 @@ trap 'rm -rf "$work"' EXIT
 # The row update.sh reads: date, tag, URL and the downloads of the files a
 # person installs.
 jq_row='[.published_at, .tag_name, .html_url,
-  ([.assets[] | select(.name | test("\\.(sha256|sha512|sig|asc|pem|minisig|sbom|zsync|json|jsonl|yaml|yml|rb|sh)$|^(checksums|SHA256SUMS|SHA512SUMS)(\\.txt)?$") | not) | .download_count] | add // 0)
+  ([.assets[] | select(.name | test("\\.(sha256|sha512|sha1|md5|sig|asc|pem|crt|bundle|minisig|sbom|zsync|json|jsonl|yaml|yml|rb|sh)$|(^|[-_])(checksums|SHA256SUMS|SHA512SUMS)(\\.txt)?$") | not) | .download_count] | add // 0)
 ] | @tsv'
 
 while read -r name; do
@@ -104,11 +105,13 @@ sort -r "$work/rows" | while IFS=$'\t' read -r published tag url downloads name;
   printf -- '- %s: [%s](%s), %s %s\n' "$day" "$label" "${url//)/%29}" "$count" "$noun"
 done >"$work/list"
 
-# Between Mondays, keep the README unless the list without its counts changed.
+# Keep the README unless the list without its counts changed or its counts are 7 days old.
 uncounted() { sed -e 's/\r$//' -e 's/, [0-9,]* downloads\{0,1\}$//'; }
 old=$(awk -v s="$start" -v e="$end" '{ sub(/\r$/, "") } $0 == e { exit } inside; $0 == s { inside = 1 }' "$readme" | uncounted)
-if [ "$weekday" != 1 ] && [ "$old" = "$(uncounted <"$work/list")" ]; then
-  echo 'The release list is unchanged; its counts are rewritten on Mondays.' >&2
+asof=$(grep -o "$dated" "$readme" | cut -c14-)
+age=$((($(date -u -d "$today" +%s) - $(date -u -d "$asof" +%s)) / 86400))
+if [ "$age" -lt 7 ] && [ "$old" = "$(uncounted <"$work/list")" ]; then
+  echo 'The release list is unchanged; its counts are rewritten weekly.' >&2
   exit 0
 fi
 
