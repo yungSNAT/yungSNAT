@@ -120,7 +120,7 @@ PROFILE_TODAY=2026-12-05 expect 0 'counts 5 days old are kept when only a count 
 PROFILE_TODAY=2026-12-06 expect 0 'counts 6 days old are kept when only a count changed' "$want_list"
 # A date after today is not 'fresh': the counts are rewritten with today's.
 cp "$work/README.md" "$work/kept"
-sed 's/counts as of 1 Nov 2026/counts as of 30 Dec 2026/' "$work/README.md" >"$work/README.tmp" && mv "$work/README.tmp" "$work/README.md"
+sed 's/counts as of [0-9]* [A-Z][a-z]* 2026/counts as of 30 Dec 2026/' "$work/README.md" >"$work/README.tmp" && mv "$work/README.tmp" "$work/README.md"
 PROFILE_TODAY=2026-12-05 expect 0 'a counts-as-of date after today is rewritten' "$(listed '5 Dec 2026' '2,000 downloads')"
 cp "$work/kept" "$work/README.md"
 PROFILE_TODAY=2026-12-07 expect 0 'counts 7 days old are rewritten with a new date' "$(listed '7 Dec 2026' '2,000 downloads')"
