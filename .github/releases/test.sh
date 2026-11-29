@@ -52,7 +52,7 @@ assets() {
 new_url=https://github.com/yungSNAT/New/releases/tag/v1.2.0-1
 # New's 1,242 downloads leave out its checksums, signatures, certificates,
 # SBOMs and manifests, and count every archive and package kept by name.
-new() { release New 2026-11-14T02:43:49Z v1.2.0-1 "$new_url" "${1:-$(assets new.tar.gz 1000 new.zip 234 new.deb 1 new.msi 1 new.AppImage 1 new.exe 1 new.mcpb 1 new-linux 1 sbom-tool.zip 1 checksums.zip 1 SHA256SUMS 500 checksums.txt 9 proj_1.0_checksums.txt 5 new.zip.sha256 7 new.zip.sha1 2 new.zip.md5 2 new.zip.sig 3 new.zip.pem 3 new.crt 3 x.cosign.bundle 4 new.spdx.json 2 new.cdx.json 2 new.intoto.jsonl 2 new.sigstore.json 2 new.rb 4 new.yaml 1 install.sh 6 new.AppImage.zsync 1)}"; }
+new() { release New 2026-11-14T02:43:49Z v1.2.0-1 "$new_url" "${1:-$(assets new.tar.gz 1000 new.zip 234 new.deb 1 new.msi 1 new.AppImage 1 new.exe 1 new.mcpb 1 new-linux 1 sbom-tool.zip 1 checksums.zip 1 SHA256SUMS 500 checksums.txt 9 proj_1.0_checksums.txt 5 new.zip.sha256 7 new.zip.sha1 2 new.zip.md5 2 new.zip.sig 3 new.zip.pem 3 new.crt 3 x.cosign.bundle 4 new.spdx.json 2 new.cdx.json 2 new.intoto.jsonl 2 new.sigstore.json 2 new.rb 4 new.yaml 1 install.sh 6 new.AppImage.zsync 1 install.ps1 6 sha256sums.txt 3 SHASUMS256.txt 3 pdfcraft-0.18.2.checksums.txt 3 pdfcraft.checksums 3 x.sigstore 2 x.cert 2 x.spdx 2 NEW.ZIP.SHA256 2 Install.SH 2 new.sha512 2 new.asc 2 new.minisig 2 new.sbom 2 new.yml 2 SHA512SUMS 2 checksums 2)}"; }
 release Old 2026-11-12T11:56:41Z v0.1.0 https://github.com/yungSNAT/Old/releases/tag/v0.1.0 "$(assets old.zip 1)"
 new
 fixture Unreleased 404
@@ -118,6 +118,11 @@ new "$(assets new.tar.gz 2000)"
 PROFILE_TODAY=2026-12-05 expect 0 'counts 5 days old are kept when only a count changed' "$want_list"
 [[ $out == *'rewritten weekly'* ]] || { echo 'FAIL the kept count is not explained'; failures=$((failures + 1)); }
 PROFILE_TODAY=2026-12-06 expect 0 'counts 6 days old are kept when only a count changed' "$want_list"
+# A date after today is not 'fresh': the counts are rewritten with today's.
+cp "$work/README.md" "$work/kept"
+sed 's/counts as of 1 Nov 2026/counts as of 30 Dec 2026/' "$work/README.md" >"$work/README.tmp" && mv "$work/README.tmp" "$work/README.md"
+PROFILE_TODAY=2026-12-05 expect 0 'a counts-as-of date after today is rewritten' "$(listed '5 Dec 2026' '2,000 downloads')"
+cp "$work/kept" "$work/README.md"
 PROFILE_TODAY=2026-12-07 expect 0 'counts 7 days old are rewritten with a new date' "$(listed '7 Dec 2026' '2,000 downloads')"
 # A run that fails on the day the counts turn 7 days old leaves them, and the next day's run writes.
 fixture New 500
@@ -224,6 +229,11 @@ expect 2 'no counts-as-of date fails'
 
 readme $'<!-- releases:end -->\nAfter (counts as of 2 Nov 2026).'
 expect 2 'two counts-as-of dates fail'
+
+readme $'<!-- releases:end -->
+After (counts as of 2 Nov 2026).'
+sed -i 's/Releases (counts as of 1 Nov 2026)\./Releases (counts as of 1 Nov 2026, counts as of 2 Oct 2026)./;/After (counts/d' "$work/README.md"
+expect 2 'two dates on one line fail'
 
 readme 'After.'
 expect 2 'no end marker fails'
