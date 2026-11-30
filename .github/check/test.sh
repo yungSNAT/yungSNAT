@@ -474,6 +474,10 @@ make_site counts-dated-twice
 printf '\nOld counts as of 13 Nov 2026.\n' >>"$site/README.md"
 expect 1 'two counts-as-of dates fail'
 
+make_site counts-two-dates-on-one-line
+sed 's|counts as of 14 Nov 2026|counts as of 14 Nov 2026, counts as of 13 Nov 2026|' "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
+expect 1 'two counts-as-of dates on one line fail'
+
 make_site missing-llms-file
 rm "$site/llms.txt"
 expect 2 'missing llms.txt exits 2'
