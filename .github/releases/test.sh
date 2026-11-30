@@ -235,6 +235,10 @@ After (counts as of 2 Nov 2026).'
 sed -i 's/Releases (counts as of 1 Nov 2026)\./Releases (counts as of 1 Nov 2026, counts as of 2 Oct 2026)./;/After (counts/d' "$work/README.md"
 expect 2 'two dates on one line fail'
 
+readme $'<!-- releases:end -->\nAfter.'
+sed -i 's/counts as of 1 Nov 2026/counts as of 31 Feb 2026/' "$work/README.md"
+expect 2 'a counts-as-of date that does not parse fails'
+
 readme 'After.'
 expect 2 'no end marker fails'
 
