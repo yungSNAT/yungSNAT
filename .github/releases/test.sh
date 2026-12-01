@@ -253,9 +253,12 @@ expect 2 'no listed repository fails'
 
 mkdir -p "$work/no-library/releases"
 # Resolve the library from an isolated entry point whilst running the original source.
-printf '%s\n' 'source "$PROFILE_RELEASES_ENTRY"' >"$work/no-library/releases/update.sh"
+cat >"$work/no-library/releases/update.sh" <<'EOF'
+source "$PROFILE_RELEASES_ENTRY"
+EOF
 readme $'<!-- releases:end -->\nAfter.'
-PROFILE_RELEASES_ENTRY="$update" update="$work/no-library/releases/update.sh" expect 2 'missing repository parser fails'
+source_update=$update
+PROFILE_RELEASES_ENTRY="$source_update" update="$work/no-library/releases/update.sh" expect 2 'missing repository parser fails'
 
 [ "$failures" -eq 0 ] || { echo "$failures failed"; exit 1; }
 echo 'all passed'

@@ -76,15 +76,17 @@ printf '# Forks\n' >"$site/FORKS.md"
 expect 0 'a Markdown file can have no link targets'
 
 expect_parser_failure() {
-  local parser=$1 status=$2 title=$3 source_dir fixture
-  source_dir=$(dirname "$check")
+  local parser=$1 status=$2 title=$3 source_check=$check source_dir fixture
+  source_dir=$(dirname "$source_check")
   fixture="$work/parser-$parser"
   mkdir -p "$fixture/check" "$fixture/lib"
   cp "$source_dir/"*.awk "$fixture/check/"
   cp "$source_dir/../lib/"*.awk "$fixture/lib/"
-  printf '%s\n' 'source "$PROFILE_CHECK_ENTRY"' >"$fixture/check/check.sh"
+  cat >"$fixture/check/check.sh" <<'EOF'
+source "$PROFILE_CHECK_ENTRY"
+EOF
   printf '%s\n' 'BEGIN { exit 9 }' >"$fixture/check/$parser"
-  PROFILE_CHECK_ENTRY="$check" check="$fixture/check/check.sh" expect "$status" "$title"
+  PROFILE_CHECK_ENTRY="$source_check" check="$fixture/check/check.sh" expect "$status" "$title"
 }
 
 make_site parser-errors
