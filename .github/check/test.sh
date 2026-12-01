@@ -71,6 +71,27 @@ expect() {
 make_site valid
 expect 0 'valid profile with archived fork omitted from llms.txt passes'
 
+make_site no-links-in-forks
+printf '# Forks\n' >"$site/FORKS.md"
+expect 0 'a Markdown file can have no link targets'
+
+expect_parser_failure() {
+  local parser=$1 status=$2 title=$3 source_dir fixture
+  source_dir=$(dirname "$check")
+  fixture="$work/parser-$parser"
+  mkdir -p "$fixture/check" "$fixture/lib"
+  cp "$source_dir/"*.awk "$fixture/check/"
+  cp "$source_dir/../lib/"*.awk "$fixture/lib/"
+  printf '%s\n' 'source "$PROFILE_CHECK_ENTRY"' >"$fixture/check/check.sh"
+  printf '%s\n' 'BEGIN { exit 9 }' >"$fixture/check/$parser"
+  PROFILE_CHECK_ENTRY="$check" check="$fixture/check/check.sh" expect "$status" "$title"
+}
+
+make_site parser-errors
+expect_parser_failure release-lines.awk 2 'a release-line parser failure fails validation'
+expect_parser_failure link-targets.awk 1 'a link-target parser failure fails validation'
+expect_parser_failure repository-parity.awk 1 'a repository parser failure fails validation'
+
 make_site missing-srcset
 rm "$site/.github/assets/banner-light.svg"
 expect 1 'missing srcset asset fails'

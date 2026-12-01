@@ -35,11 +35,7 @@ start='<!-- releases:start -->'
 end='<!-- releases:end -->'
 
 # Exactly one start marker, then exactly one end marker.
-if ! awk -v s="$start" -v e="$end" '
-  { sub(/\r$/, "") }
-  $0 == s { ns++; if (ne) bad = 1 }
-  $0 == e { ne++ }
-  END { exit !(ns == 1 && ne == 1 && !bad) }' "$readme"; then
+if ! awk -f "$script_dir/../lib/release-markers.awk" -v s="$start" -v e="$end" "$readme"; then
   echo "::error::$readme needs one '$start' line followed by one '$end' line." >&2
   exit 2
 fi
@@ -113,7 +109,7 @@ sort -r "$work/rows" | write_release_list >"$work/list"
 
 # Keep the README unless the list without its counts changed or its counts are 7 days old.
 uncounted() { sed -e 's/\r$//' -e 's/, [0-9,]* downloads\{0,1\}$//'; }
-old=$(awk -v s="$start" -v e="$end" '{ sub(/\r$/, "") } $0 == e { exit } inside; $0 == s { inside = 1 }' "$readme" | uncounted)
+old=$(awk -f "$script_dir/read-release-list.awk" -v s="$start" -v e="$end" "$readme" | uncounted)
 asof=$(grep -o "$dated" "$readme" | cut -c14-)
 if ! asof_s=$(date -u -d "$asof" +%s); then
   echo "::error::$readme has a '$asof' date that does not parse." >&2
@@ -125,15 +121,7 @@ if [ "$age" -ge 0 ] && [ "$age" -lt 7 ] && [ "$old" = "$(uncounted <"$work/list"
   exit 0
 fi
 
-awk -v s="$start" -v e="$end" -v list="$work/list" -v stamp="counts as of $stamp" -v dated="$dated" '
-  { marker = $0; sub(/\r$/, "", marker); sub(dated, stamp) }
-  marker == s {
-    print
-    cr = substr($0, length(s) + 1)
-    while ((getline line < list) > 0) print line cr
-    skip = 1
-    next
-  }
-  marker == e { skip = 0 }
-  !skip' "$readme" >"$work/readme"
+awk -f "$script_dir/write-release-list.awk" \
+  -v s="$start" -v e="$end" -v list="$work/list" -v stamp="counts as of $stamp" -v dated="$dated" \
+  "$readme" >"$work/readme"
 cat "$work/readme" >"$readme"

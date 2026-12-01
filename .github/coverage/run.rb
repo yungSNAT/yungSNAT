@@ -15,7 +15,7 @@ shell_sources = %w[
   .github/check/check.sh
   .github/releases/update.sh
 ]
-awk_sources = Dir.glob('.github/{check,lib}/*.awk')
+awk_sources = Dir.glob('.github/{check,lib,releases}/*.awk')
 ENV['PROFILE_COVERAGE_ROOT'] = root
 ENV['PATH'] = [File.join(__dir__, 'bin'), ENV.fetch('PATH')].join(File::PATH_SEPARATOR)
 

@@ -15,10 +15,12 @@ export LC_ALL=C
 root=${1:-.}
 script_dir=$(cd "$(dirname "$0")" && pwd)
 bullet_repos="$script_dir/../lib/bullet-repos.awk"
+release_markers="$script_dir/../lib/release-markers.awk"
 readme="$root/README.md"
 llms="$root/llms.txt"
 
-for required in "$bullet_repos" "$readme" "$llms"; do
+for required in "$bullet_repos" "$readme" "$llms" "$release_markers" \
+  "$script_dir/"{anchors,link-targets,release-age,release-lines,repository-parity}.awk; do
   if [ ! -f "$required" ]; then
     echo "::error::Missing $required." >&2
     exit 2
@@ -42,25 +44,19 @@ has_anchor() {
 # 1. Exactly one start marker, then one end marker, and no stray release markers.
 start='<!-- releases:start -->'
 end='<!-- releases:end -->'
-if ! awk -v s="$start" -v e="$end" '
-  { sub(/\r$/, "") }
-  $0 == s { ns++; if (ne) bad = 1; next }
-  $0 == e { ne++; next }
-  index($0, "releases:start") || index($0, "releases:end") { bad = 1 }
-  END { exit !(ns == 1 && ne == 1 && !bad) }
-' "$readme"; then
+if ! awk -f "$release_markers" -v s="$start" -v e="$end" -v strict=1 "$readme"; then
   fail "README.md needs one '$start' line followed by one '$end' line, with no stray release markers."
 fi
 
 # 1b. Every line between the markers is a release ending with its download count.
+if ! invalid_releases=$(awk -f "$script_dir/release-lines.awk" -v s="$start" -v e="$end" "$readme"); then
+  echo "::error::Could not validate release rows in README.md." >&2
+  exit 2
+fi
 while IFS=$'\t' read -r lineno line; do
+  [ -n "$lineno" ] || continue
   fail "README.md:$lineno: not a release line ending with its download count: $line"
-done < <(awk -v s="$start" -v e="$end" '
-  { sub(/\r$/, "") }
-  $0 == s { inside = 1; next }
-  $0 == e { inside = 0; next }
-  inside && $0 !~ /^- .*\), (1 download|(0|[2-9]|[1-9][0-9][0-9]?|[1-9][0-9]?[0-9]?(,[0-9][0-9][0-9])+) downloads)$/ { print FNR "\t" $0 }
-' "$readme")
+done < <(printf '%s\n' "$invalid_releases")
 
 # 1c. One 'counts as of <d Mon yyyy>' date, at most 14 days before today (UTC,
 # or PROFILE_TODAY as YYYY-MM-DD), so a stopped releases workflow shows here.
@@ -75,8 +71,13 @@ fi
 check_links() {
   local rel_file=$1
   local full_file="$root/$rel_file"
-  local kind lineno target has_frag frag rel resolved
+  local links kind lineno target has_frag frag rel resolved
+  if ! links=$(awk -f "$script_dir/link-targets.awk" "$full_file"); then
+    fail "Could not scan links in $rel_file."
+    return
+  fi
   while IFS=$'\t' read -r kind lineno target; do
+    [ -n "$lineno" ] || continue
     if [ -z "$target" ]; then
       fail "$rel_file:$lineno: empty $kind target."
       continue
@@ -141,7 +142,7 @@ check_links() {
         esac
       fi
     fi
-  done < <(awk -f "$script_dir/link-targets.awk" "$full_file")
+  done < <(printf '%s\n' "$links")
 }
 
 check_links README.md
@@ -153,11 +154,14 @@ fi
 # 3. README.md and llms.txt list matching yungSNAT repositories in both directions.
 repository_statuses() {
   {
-    awk -f "$bullet_repos" -v prefix=LLMS "$llms"
-    awk -f "$bullet_repos" -v prefix=README "$readme"
+    awk -f "$bullet_repos" -v prefix=LLMS "$llms" &&
+      awk -f "$bullet_repos" -v prefix=README "$readme"
   } | awk -f "$script_dir/repository-parity.awk" - "$llms" "$readme"
 }
 
+if ! statuses=$(repository_statuses); then
+  fail "Could not compare the repository lists in README.md and llms.txt."
+fi
 while IFS=$'\t' read -r status repo; do
   if [ "$status" = EMPTY ]; then
     fail "README.md lists no active yungSNAT repositories."
@@ -166,7 +170,7 @@ while IFS=$'\t' read -r status repo; do
   elif [ "$status" = EXTRA ]; then
     fail "Repository '$repo' in llms.txt is missing from README.md."
   fi
-done < <(repository_statuses)
+done < <(printf '%s\n' "$statuses")
 
 if [ "$failures" -gt 0 ]; then
   exit 1
