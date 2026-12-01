@@ -11,6 +11,8 @@
 
 [Tools](#tools) · [Forks](#forks) · [Releases](#latest-releases)
 
+[![VirusTotal lookup](.github/assets/badges/virustotal.svg)](https://www.virustotal.com/gui/home/search)
+
 </div>
 
 yungSNAT publishes free tools for coding agents, privacy and documents, mostly in Rust.
