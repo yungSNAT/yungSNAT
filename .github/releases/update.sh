@@ -63,47 +63,53 @@ jq_row='[.published_at, .tag_name, .html_url,
   ([.assets[] | select(.name | test("\\.(sha256|sha512|sha1|md5|sig|asc|pem|crt|bundle|minisig|sbom|zsync|json|jsonl|yaml|yml|rb|sh|ps1|txt|cert|sigstore|spdx)$|(^|[-_.])(checksums|SHA256SUMS|SHA512SUMS|SHASUMS256)$"; "i") | not) | .download_count] | add // 0)
 ] | @tsv'
 
-while read -r name; do
-  if out=$(gh api "repos/yungSNAT/$name/releases/latest" --jq "$jq_row" 2>"$work/err"); then
-    printf '%s\t%s\n' "$out" "$name" >>"$work/rows"
-  elif grep -qF '(HTTP 404)' "$work/err" && gh api "repos/yungSNAT/$name" --jq .id >/dev/null; then
-    echo "$name: no published release" >&2
-  else
-    cat "$work/err" >&2
-    echo "::error::Could not read $name's latest release." >&2
-    exit 1
-  fi
-done <<<"$repos"
+fetch_releases() {
+  while read -r name; do
+    if out=$(gh api "repos/yungSNAT/$name/releases/latest" --jq "$jq_row" 2>"$work/err"); then
+      printf '%s\t%s\n' "$out" "$name" >>"$work/rows"
+    elif grep -qF '(HTTP 404)' "$work/err" && gh api "repos/yungSNAT/$name" --jq .id >/dev/null; then
+      echo "$name: no published release" >&2
+    else
+      cat "$work/err" >&2
+      echo "::error::Could not read $name's latest release." >&2
+      exit 1
+    fi
+  done
+}
+fetch_releases <<<"$repos"
 
 touch "$work/rows"
-sort -r "$work/rows" | while IFS=$'\t' read -r published tag url downloads name; do
-  # read merges adjacent tabs, so an empty field leaves the last one empty.
-  if [ -z "$published" ] || [ -z "$tag" ] || [ -z "$url" ] || [ -z "$downloads" ] || [ -z "$name" ]; then
-    echo "::error::A latest release lacks a date, tag, URL or download count: $published $tag $url $downloads $name" >&2
-    exit 1
-  fi
-  if [[ ! $downloads =~ ^[0-9]+$ ]]; then
-    echo "::error::$name's download count is not a whole number: $downloads" >&2
-    exit 1
-  fi
-  # A backslash here is @tsv's escape for a tab or newline in the URL.
-  if [[ $url != "https://github.com/yungSNAT/$name/releases/"* || $url =~ [[:space:]\<\>\\] ]]; then
-    echo "::error::$name's release URL is not a plain link: $url" >&2
-    exit 1
-  fi
-  # An assignment, so a date that does not parse stops the script.
-  day=$(date -u -d "$published" '+%-d %b %Y')
-  # Backslash-escape Markdown and entities in the link text; percent-encode
-  # parentheses and ampersands in the URL.
-  label=$(printf '%s %s' "$name" "$tag" | sed 's/[][\\`*_~<>&]/\\&/g')
-  url=${url//&/%26}
-  url=${url//(/%28}
-  # Thousands separators by hand: LC_ALL=C gives printf none.
-  count=$(printf '%s' "$downloads" | sed -e ':a' -e 's/\([0-9]\)\([0-9]\{3\}\)\($\|,\)/\1,\2\3/' -e 'ta')
-  noun=downloads
-  [ "$downloads" = 1 ] && noun=download
-  printf -- '- %s: [%s](%s), %s %s\n' "$day" "$label" "${url//)/%29}" "$count" "$noun"
-done >"$work/list"
+write_release_list() {
+  while IFS=$'\t' read -r published tag url downloads name; do
+    # read merges adjacent tabs, so an empty field leaves the last one empty.
+    if [ -z "$published" ] || [ -z "$tag" ] || [ -z "$url" ] || [ -z "$downloads" ] || [ -z "$name" ]; then
+      echo "::error::A latest release lacks a date, tag, URL or download count: $published $tag $url $downloads $name" >&2
+      exit 1
+    fi
+    if [[ ! $downloads =~ ^[0-9]+$ ]]; then
+      echo "::error::$name's download count is not a whole number: $downloads" >&2
+      exit 1
+    fi
+    # A backslash here is @tsv's escape for a tab or newline in the URL.
+    if [[ $url != "https://github.com/yungSNAT/$name/releases/"* || $url =~ [[:space:]\<\>\\] ]]; then
+      echo "::error::$name's release URL is not a plain link: $url" >&2
+      exit 1
+    fi
+    # An assignment, so a date that does not parse stops the script.
+    day=$(date -u -d "$published" '+%-d %b %Y')
+    # Backslash-escape Markdown and entities in the link text; percent-encode
+    # parentheses and ampersands in the URL.
+    label=$(printf '%s %s' "$name" "$tag" | sed 's/[][\\`*_~<>&]/\\&/g')
+    url=${url//&/%26}
+    url=${url//(/%28}
+    # Thousands separators by hand: LC_ALL=C gives printf none.
+    count=$(printf '%s' "$downloads" | sed -e ':a' -e 's/\([0-9]\)\([0-9]\{3\}\)\($\|,\)/\1,\2\3/' -e 'ta')
+    noun=downloads
+    [ "$downloads" = 1 ] && noun=download
+    printf -- '- %s: [%s](%s), %s %s\n' "$day" "$label" "${url//)/%29}" "$count" "$noun"
+  done
+}
+sort -r "$work/rows" | write_release_list >"$work/list"
 
 # Keep the README unless the list without its counts changed or its counts are 7 days old.
 uncounted() { sed -e 's/\r$//' -e 's/, [0-9,]* downloads\{0,1\}$//'; }

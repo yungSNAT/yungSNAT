@@ -162,6 +162,40 @@ make_site empty-link
 printf '\n[Empty]()\n' >>"$site/README.md"
 expect 1 'empty markdown link fails'
 
+make_site empty-fragment
+printf '\n[Empty](#)\n' >>"$site/README.md"
+expect 1 'empty in-page fragment fails'
+
+make_site empty-path
+printf '\n[Empty](?view=summary)\n' >>"$site/README.md"
+expect 1 'query without a relative path fails'
+
+make_site empty-file-fragment
+printf '\n[Empty](docs/notes.md#)\n' >>"$site/README.md"
+expect 1 'empty fragment on another Markdown file fails'
+
+make_site uppercase-attributes
+printf '\n<span title="İ" ID="after-title"></span>\n<A NAME="legacy"></A>\n\n[ID](#after-title) [Legacy](#legacy)\n' >>"$site/README.md"
+expect 0 'uppercase anchor attributes survive a preceding Unicode character'
+
+make_site heading-markup-and-symbols
+cat >>"$site/README.md" <<'EOF'
+
+## Portable ¡×€。㈱︐︰！
+## [Linked heading](docs/notes.md) ![Banner](.github/assets/banner.svg)
+
+<span id="unfinished>
+
+[Symbols](#portable-) [Markup](#linked-heading-banner)
+EOF
+printf '\n## Invalid \377 UTF-8\n\n[Tools](#tools)\n' >>"$site/README.md"
+expect 0 'heading markup, Unicode symbols and malformed input preserve valid anchors'
+
+make_site no-active-repositories
+sed -e '/^- \[Antifragile\]/d' -e '/^<a href=/d' "$site/README.md" >"$site/README.tmp"
+mv "$site/README.tmp" "$site/README.md"
+expect 1 'README without an active repository fails'
+
 make_site code-span-ignored
 cat >>"$site/README.md" <<'EOF'
 
@@ -319,17 +353,19 @@ else
   echo 'ok   bullet-repos.awk tracks opening fence delimiter and length'
 fi
 
-cat >"$work/indent-open-4sp.md" <<'EOF'
+cat >"$work/invalid-fence-openers.md" <<'EOF'
     ```
 - [AfterFourSpaceOpener](https://github.com/yungSNAT/AfterFourSpaceOpener)
+```info`with-backtick
+- [AfterBacktickInfo](https://github.com/yungSNAT/AfterBacktickInfo)
 EOF
-indent_open_out=$(awk -f "$bullet_awk" "$work/indent-open-4sp.md")
-if [ "$indent_open_out" != $'active\tAfterFourSpaceOpener' ]; then
-  echo 'FAIL bullet-repos.awk opened a fence on a 4-space-indented delimiter'
-  printf '%s\n' "$indent_open_out" | sed 's/^/     /'
+opener_out=$(awk -f "$bullet_awk" "$work/invalid-fence-openers.md")
+if [ "$opener_out" != $'active\tAfterFourSpaceOpener\nactive\tAfterBacktickInfo' ]; then
+  echo 'FAIL bullet-repos.awk treated an invalid delimiter as a fence opener'
+  printf '%s\n' "$opener_out" | sed 's/^/     /'
   failures=$((failures + 1))
 else
-  echo 'ok   bullet-repos.awk ignores 4-space-indented fence openers'
+  echo 'ok   bullet-repos.awk ignores 4-space indentation and backticks in backtick fence info'
 fi
 
 cat >"$work/indent-close-4sp.md" <<'EOF'
@@ -481,6 +517,42 @@ expect 1 'two counts-as-of dates on one line fail'
 make_site missing-llms-file
 rm "$site/llms.txt"
 expect 2 'missing llms.txt exits 2'
+
+make_site missing-readme
+rm -- "$site/README.md"
+expect 2 'missing README.md exits 2'
+
+cat >"$work/link-targets.md" <<'EOF'
+<img srcset="">
+<img srcset="data:image/png;base64,">
+<img srcset="data:image/png;base64,AAAA 2x">
+<img srcset="data:image/png;base64,AAAA 2x, ">
+<img srcset="banner.svg 1x, ">
+<a href="incomplete
+[blank]:
+[angle](<docs/notes.md>)
+[unclosed](<unfinished
+[nested](images/icon(foo).svg)
+EOF
+printf '%s\n' \
+  $'image\t1\t' \
+  $'image\t2\tdata:image/png;base64' \
+  $'image\t2\t' \
+  $'image\t3\tdata:image/png;base64,AAAA' \
+  $'image\t4\tdata:image/png;base64,AAAA' \
+  $'image\t4\t' \
+  $'image\t5\tbanner.svg' \
+  $'image\t5\t' \
+  $'link\t7\t' \
+  $'link\t8\tdocs/notes.md' \
+  $'link\t10\timages/icon(foo).svg' >"$work/link-targets.expected"
+awk -f "$(dirname "$check")/link-targets.awk" "$work/link-targets.md" >"$work/link-targets.actual"
+if diff -u "$work/link-targets.expected" "$work/link-targets.actual"; then
+  echo 'ok   scanner handles empty source sets and quoted and nested targets'
+else
+  echo 'FAIL link-target scanner returned unexpected targets'
+  failures=$((failures + 1))
+fi
 
 [ "$failures" -eq 0 ] || { echo "$failures failed"; exit 1; }
 echo 'all passed'
