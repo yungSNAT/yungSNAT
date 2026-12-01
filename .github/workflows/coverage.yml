@@ -1,0 +1,63 @@
+name: coverage
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coverage-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  coverage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Bash and AWK coverage tools
+        run: |
+          gem install --user-install --no-document bashcov --version 4.0.3
+          archive="$RUNNER_TEMP/goawk.tar.gz"
+          curl -fsSL --retry 3 'https://github.com/benhoyt/goawk/releases/download/v1.32.0/goawk_v1.32.0_linux_amd64.tar.gz' -o "$archive"
+          printf '%s  %s\n' eda07f45b623ea9a82e9578e69632f79dd52321f2af7ff3b43935be7b805d675 "$archive" | sha256sum --check
+          tar -xzf "$archive" -C "$RUNNER_TEMP" goawk
+          printf '%s\n' "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Run the tests with coverage
+        run: ruby .github/coverage/run.rb "$RUNNER_TEMP/profile-coverage"
+      - name: Keep the coverage reports for Codecov
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: profile-coverage
+          path: ${{ runner.temp }}/profile-coverage/
+          if-no-files-found: error
+          retention-days: 1
+
+  codecov:
+    name: upload coverage to Codecov
+    needs: coverage
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: profile-coverage
+      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          use_oidc: true
+          files: coverage-bash.lcov,coverage-awk.txt
+          disable_search: true
+          fail_ci_if_error: true

@@ -251,5 +251,14 @@ expect 2 'markers out of order fail'
 printf '%s\n' 'counts as of 1 Nov 2026' '<!-- releases:start -->' '<!-- releases:end -->' >"$work/README.md"
 expect 2 'no listed repository fails'
 
+mkdir -p "$work/no-library/releases"
+# Resolve the library from an isolated entry point whilst running the original source.
+cat >"$work/no-library/releases/update.sh" <<'EOF'
+source "$PROFILE_RELEASES_ENTRY"
+EOF
+readme $'<!-- releases:end -->\nAfter.'
+source_update=$update
+PROFILE_RELEASES_ENTRY="$source_update" update="$work/no-library/releases/update.sh" expect 2 'missing repository parser fails'
+
 [ "$failures" -eq 0 ] || { echo "$failures failed"; exit 1; }
 echo 'all passed'
