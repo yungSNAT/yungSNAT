@@ -2,7 +2,7 @@
   <title id="t">BigSister: Find where your coding agent's tokens go, from its own transcripts.</title>
   <defs>
     <linearGradient id="g" x1="0" x2="0" y1="55" y2="84" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FFFFF0"/>
+      <stop offset="0" stop-color="#E5E4E2"/>
       <stop offset="1" stop-color="#E5E4E2"/>
     </linearGradient>
   </defs>
@@ -11,11 +11,11 @@
   <path d="M24 9V23M185 9V23" stroke="#990024" stroke-width="2"/>
   <text x="32" y="20.5" font-family="'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#E5E4E2">yungSNAT/BigSister</text>
   <g font-family="'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="40" font-weight="700">
-    <text x="33" y="87" fill="#745EB1" textLength="216" lengthAdjust="spacingAndGlyphs">BigSister</text>
+    <text x="33" y="87" fill="#23297A" textLength="216" lengthAdjust="spacingAndGlyphs">BigSister</text>
     <text x="30" y="84" fill="url(#g)" textLength="216" lengthAdjust="spacingAndGlyphs">BigSister</text>
   </g>
-  <path d="M30 104H120" stroke="#745EB1" stroke-width="2"/>
-  <path d="M30 123L38 128L30 133" fill="none" stroke="#745EB1" stroke-width="2"/>
+  <path d="M30 104H120" stroke="#E5E4E2" stroke-width="2"/>
+  <path d="M30 123L38 128L30 133" fill="none" stroke="#E5E4E2" stroke-width="2"/>
   <text font-family="Besley, Georgia, Cambria, 'DejaVu Serif', serif" font-size="19" fill="#E5E4E2">
     <tspan x="48" y="134">Find where your coding</tspan>
     <tspan x="48" y="159">agent's tokens go, from</tspan>

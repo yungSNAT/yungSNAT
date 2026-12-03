@@ -3,14 +3,14 @@
   <defs>
     <linearGradient id="g" x1="0" x2="0" y1="47" y2="80" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#66023C"/>
-      <stop offset="1" stop-color="#745EB1"/>
+      <stop offset="1" stop-color="#23297A"/>
     </linearGradient>
   </defs>
-  <rect width="400" height="140" rx="14" fill="#FFFFF0"/>
+  <rect width="400" height="140" rx="14" fill="#E5E4E2"/>
   <rect x="8" y="8" width="384" height="124" rx="10" fill="none" stroke="#66023C" stroke-width="2"/>
   <g font-family="'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="44" font-weight="700">
     <text x="33" y="83" fill="#E5E4E2" textLength="184.8" lengthAdjust="spacingAndGlyphs">Laconic</text>
     <text x="30" y="80" fill="url(#g)" textLength="184.8" lengthAdjust="spacingAndGlyphs">Laconic</text>
   </g>
-  <path d="M30 104H120" stroke="#745EB1" stroke-width="3"/>
+  <path d="M30 104H120" stroke="#23297A" stroke-width="3"/>
 </svg>
