@@ -492,6 +492,12 @@ make_site release-with-escaped-label
 sed '/^- 14 Nov 2026:/s|v1\.0\.0]|v1\\]a]|; /^- 14 Nov 2026:/s|/tag/v1\.0\.0)|/tag/v1%5Da#notes)|' "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
 expect 0 'an escaped release label and a fragment after a real tag pass'
 
+for tag_path in channel/v1 channel%2Fv1; do
+  make_site release-with-slash-in-tag
+  sed "/^- 14 Nov 2026:/s|v1\.0\.0]|channel/v1]|; /^- 14 Nov 2026:/s|/tag/v1\.0\.0)|/tag/$tag_path)|" "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
+  expect 0 "a dated row accepts the tag path $tag_path"
+done
+
 make_site release-crlf
 sed 's/$/\r/' "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
 expect 0 'CRLF README passes'

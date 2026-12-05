@@ -73,10 +73,10 @@ write_release_list() {
     fi
     # An assignment, so a date that does not parse stops the script.
     day=$(date -u -d "$published" '+%-d %b %Y')
-    # Backslash-escape Markdown and entities in the link text; percent-encode
-    # parentheses and ampersands in the URL.
+    # Escape the label and path. Entity-escape suffix ampersands so query separators survive.
     label=$(printf '%s %s' "$name" "$tag" | sed 's/[][\\`*_~<>&]/\\&/g')
-    url=${url//&/%26}
+    suffix=${url#"$path"}
+    url=${path//&/%26}${suffix//&/\&amp;}
     url=${url//(/%28}
     printf -- '- %s: [%s](%s)\n' "$day" "$label" "${url//)/%29}"
   done
