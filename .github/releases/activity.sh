@@ -55,9 +55,8 @@ def month: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","D
 | (.merged | fromdateiso8601 | gmtime) as $t
 | "- \($t[2]) \($t[1] | month) \($t[0]): [\(.repo | escape) #\(.n)](https://github.com/yungSNAT/\(.repo)/pull/\(.n)): \(.title)"'
 
-if ! { gh api -X GET search/issues -f sort=updated -f order=desc -f per_page=100 \
-  -f q='is:pr is:merged is:public user:yungSNAT author:yungSNAT' |
-  jq -r --arg repos "$repos" "$jq_list" >"$work/list"; } 2>"$work/err" || [ ! -s "$work/list" ]; then
+query='is:pr is:merged is:public user:yungSNAT author:yungSNAT'
+if ! { gh api -X GET search/issues -f q="$query" -f sort=updated -f order=desc -f per_page=100 | jq -r --arg repos "$repos" "$jq_list" >"$work/list"; } 2>"$work/err" || [ ! -s "$work/list" ]; then
   cat "$work/err" >&2
   echo "::notice::Could not list recent merged pull requests; the section is unchanged." >&2
   exit 0
