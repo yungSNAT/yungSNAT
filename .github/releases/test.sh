@@ -165,6 +165,12 @@ release New 2026-11-14T02:43:49Z v1 https://github.com/yungSNAT/New/releases/lat
 readme $'<!-- releases:end -->\nAfter.'
 expect 1 'a moving latest-release URL fails'
 
+for target in 'tag/#v1' 'tag/../latest' 'tag/.%2e/latest'; do
+  release New 2026-11-14T02:43:49Z v1 "https://github.com/yungSNAT/New/releases/$target" '[]'
+  readme $'<!-- releases:end -->\nAfter.'
+  expect 1 "a latest release rejects the invalid tag path $target"
+done
+
 release New 2026-11-14T02:43:49Z v1 https://example.com/yungSNAT/New/releases/tag/v1 '[]'
 readme $'<!-- releases:end -->\nAfter.'
 expect 1 "a URL outside the repository's releases fails"

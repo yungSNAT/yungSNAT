@@ -60,8 +60,14 @@ write_release_list() {
       echo "::error::A latest release lacks a date, tag or URL: $published $tag $url $name" >&2
       exit 1
     fi
+    prefix="https://github.com/yungSNAT/$name/releases/tag/"
+    path=${url%%[?#]*}
+    tag_path=${path#"$prefix"}
+    tag_path=${tag_path//%2[eE]/.}
+    tag_path=${tag_path//%2[fF]/\/}
     # A backslash here is @tsv's escape for a tab or newline in the URL.
-    if [[ $url != "https://github.com/yungSNAT/$name/releases/tag/"?* || $url =~ [[:space:]\<\>\\] ]]; then
+    if [[ $path != "$prefix"* || -z $tag_path || $url =~ [[:space:]\<\>\\] ||
+          $tag_path =~ ^/|/$|//|(^|/)\.\.?(/|$) ]]; then
       echo "::error::$name's release URL is not a plain link: $url" >&2
       exit 1
     fi

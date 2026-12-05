@@ -476,6 +476,20 @@ make_site release-with-moving-link
 sed '/^- 14 Nov 2026:/s|/releases/tag/v1\.0\.0)|/releases/latest)|' "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
 expect 1 'a dated release row must link to its tag'
 
+for target in 'tag/#v1' 'tag/../latest' 'tag/.%2e/latest'; do
+  make_site release-with-invalid-tag-path
+  sed "/^- 14 Nov 2026:/s|/releases/tag/v1\.0\.0)|/releases/$target)|" "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
+  expect 1 "a dated release row rejects the invalid tag path $target"
+done
+
+make_site release-with-two-links
+sed '/^- 14 Nov 2026:/s|/tag/v1\.0\.0)$|/latest) [notes](https://github.com/yungSNAT/Antifragile/releases/tag/v1.0.0)|' "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
+expect 1 'a second link cannot supply the first link’s tag URL'
+
+make_site release-with-escaped-label
+sed '/^- 14 Nov 2026:/s|v1\.0\.0]|v1\\]a]|; /^- 14 Nov 2026:/s|/tag/v1\.0\.0)|/tag/v1%5Da#notes)|' "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
+expect 0 'an escaped release label and a fragment after a real tag pass'
+
 make_site release-crlf
 sed 's/$/\r/' "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
 expect 0 'CRLF README passes'
