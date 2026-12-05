@@ -31,6 +31,11 @@ jobs:
           printf '%s\n' "$RUNNER_TEMP" >> "$GITHUB_PATH"
       - name: Run the tests with coverage
         run: ruby .github/coverage/run.rb "$RUNNER_TEMP/profile-coverage"
+      - name: Require 100% Bash and AWK coverage
+        run: |
+          cd "$RUNNER_TEMP/profile-coverage"
+          awk -F, '/^DA:/ { lines++; if ($2 == 0) { print; missed++ } } END { exit (!lines || missed) }' coverage-bash.lcov
+          awk '$1 != "mode:" { blocks++; if ($NF == 0) { print; missed++ } } END { exit (!blocks || missed) }' coverage-awk.txt
       - name: Keep the coverage reports for Codecov
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
