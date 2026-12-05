@@ -310,11 +310,15 @@ expect_warning 'no pull request of a listed repository'
 results
 expect_warning 'no results'
 results "$(item Alpha 1 yungSNAT 2026-11-17T01:00:00Z 'Only one')"
+# A missing tool: a PATH of links to every command on PATH but that one. ln
+# keeps the first link of each name, as PATH lookup would.
+IFS=: read -ra path_dirs <<<"$PATH"
 for tool in gh jq; do
   mkdir -p "$work/no-$tool"
-  for t in awk bash cat cmp cp dirname gh grep jq mktemp rm sed wc; do
-    [ "$t" = "$tool" ] || ln -sf "$(command -v "$t")" "$work/no-$tool/$t"
+  for dir in "${path_dirs[@]}"; do
+    ln -s "$dir"/* "$work/no-$tool/" 2>/dev/null || true
   done
+  rm "$work/no-$tool/$tool"
   PATH="$work/no-$tool" expect_warning "missing $tool"
 done
 
