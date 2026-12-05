@@ -161,6 +161,10 @@ release New 2026-11-14T02:43:49Z v1 'https://github.com/yungSNAT/New/releases/ta
 readme $'<!-- releases:end -->\nAfter.'
 expect 1 'a URL with a space fails'
 
+release New 2026-11-14T02:43:49Z v1 https://github.com/yungSNAT/New/releases/latest '[]'
+readme $'<!-- releases:end -->\nAfter.'
+expect 1 'a moving latest-release URL fails'
+
 release New 2026-11-14T02:43:49Z v1 https://example.com/yungSNAT/New/releases/tag/v1 '[]'
 readme $'<!-- releases:end -->\nAfter.'
 expect 1 "a URL outside the repository's releases fails"

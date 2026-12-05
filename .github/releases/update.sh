@@ -61,7 +61,7 @@ write_release_list() {
       exit 1
     fi
     # A backslash here is @tsv's escape for a tab or newline in the URL.
-    if [[ $url != "https://github.com/yungSNAT/$name/releases/"* || $url =~ [[:space:]\<\>\\] ]]; then
+    if [[ $url != "https://github.com/yungSNAT/$name/releases/tag/"?* || $url =~ [[:space:]\<\>\\] ]]; then
       echo "::error::$name's release URL is not a plain link: $url" >&2
       exit 1
     fi

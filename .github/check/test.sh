@@ -472,6 +472,10 @@ make_site release-with-count
 sed '/^- 14 Nov 2026:/s/$/, 1,234 downloads/' "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
 expect 1 'a download count after a release link fails'
 
+make_site release-with-moving-link
+sed '/^- 14 Nov 2026:/s|/releases/tag/v1\.0\.0)|/releases/latest)|' "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
+expect 1 'a dated release row must link to its tag'
+
 make_site release-crlf
 sed 's/$/\r/' "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
 expect 0 'CRLF README passes'

@@ -56,7 +56,7 @@ Fixes the forks offer upstream are listed in [FORKS.md](https://github.com/yungS
 
 ## Latest releases
 
-The latest published release from each project, newest first.
+The latest published release from each project, newest first. [Release workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml)
 
 <!-- releases:start -->
 - 28 Nov 2026: [BigSister v0.2.1](https://github.com/yungSNAT/BigSister/releases/tag/v0.2.1)
