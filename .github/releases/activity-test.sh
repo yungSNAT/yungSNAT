@@ -98,7 +98,7 @@ results \
   "$(item Alpha 2 yungSNAT 2026-11-20T01:00:00Z 'Second')" \
   "$(item Alpha 3 yungSNAT 2026-11-19T01:00:00Z 'Third')" \
   "$(item Beta 4 yungSNAT 2026-11-18T01:00:00Z 'Fourth')" \
-  "$(item Koal 5 yungSNAT 2026-12-05T01:00:00Z 'A private repository')" \
+  "$(item Hidden 5 yungSNAT 2026-12-05T01:00:00Z 'A private repository')" \
   "$(item Beta 6 'dependabot[bot]' 2026-12-05T02:00:00Z 'Bump a package')" \
   "$(item Beta 7 someone-else 2026-12-05T03:00:00Z 'Another author')" \
   "$(item Beta 8 yungSNAT null 2026-12-05T04:00:00Z 'Closed unmerged')" \
@@ -185,7 +185,7 @@ unchanged 'a response that is not JSON leaves the README unchanged'
 [[ $out == *'::notice::'* ]] || { echo 'FAIL a bad response is not logged'; failures=$((failures + 1)); }
 printf '{"items":[{"number":1,"title":"x","user":{"login":"yungSNAT"},"repository_url":"https://api.github.com/repos/yungSNAT/Alpha","pull_request":{"merged_at":"not-a-date"}}]}\n' >"$FIXTURE"
 unchanged 'a merge date that does not parse leaves the README unchanged'
-results "$(item Koal 1 yungSNAT 2026-12-05T01:00:00Z 'Private only')"
+results "$(item Hidden 1 yungSNAT 2026-12-05T01:00:00Z 'Private only')"
 unchanged 'only private pull requests leave the README unchanged'
 [[ $out == *'::notice::'* ]] || { echo 'FAIL an empty list is not logged'; failures=$((failures + 1)); }
 results
