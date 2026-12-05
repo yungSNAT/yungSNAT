@@ -205,9 +205,10 @@ if ! sed -n '/^Recent work[.]/,$p' "$work/README.md" | cmp -s "$work/want-crlf" 
   failures=$((failures + 1))
 fi
 
-# Hostile titles cannot form a link, image, tag, attribute, maths or autolink
-# (GitHub reads a backslash-escaped dollar as maths; a dollar in a span it does not),
-# and the real profile check passes on the result. Format and bidirectional
+# Hostile titles cannot form a link, image, tag, attribute, maths, autolink or
+# mention, and the real profile check passes on the result. A README rendered
+# by GitHub still reads '\$a\$' as maths and links 'https\://', 'www\.' and
+# 'a\@b.com'; a span around the '$', ':', '.' or '@' stops both. Format and bidirectional
 # characters (U+202E, U+2028, U+200B) become spaces.
 check="$(dirname "$activity")/../check/check.sh"
 results \
@@ -216,7 +217,7 @@ results \
   "$(item Alpha 3 yungSNAT 2026-11-17T06:00:00Z "<a href='docs/x.md'>x</a>")" \
   "$(item Alpha 4 yungSNAT 2026-11-17T05:00:00Z '[x]() [y](#nope) [z]: q.md')" \
   "$(item Alpha 5 yungSNAT 2026-11-17T04:00:00Z "Cost is \$a\$ then \$b\$")" \
-  "$(item Alpha 6 yungSNAT 2026-11-17T03:00:00Z 'See https://example.com/x and WWW.example.org')" \
+  "$(item Alpha 6 yungSNAT 2026-11-17T03:00:00Z 'See https://example.com/x, WWW.example.org, a@b.com, @someone')" \
   "$(item Alpha 7 yungSNAT 2026-11-17T02:00:00Z "Pipe | and \`code\` and \"quotes\"")" \
   "$(item Alpha 8 yungSNAT 2026-11-17T01:00:00Z $'a\xe2\x80\xaeb\xe2\x80\xa8c\xe2\x80\x8bd')"
 readme $'<!-- activity:end -->\nAfter.'
@@ -226,7 +227,7 @@ hostile=$(cat <<'EOF'
 - 17 Nov 2026: [Alpha #3](https://github.com/yungSNAT/Alpha/pull/3): \<a href=\'docs/x.md\'\>x\</a\>
 - 17 Nov 2026: [Alpha #4](https://github.com/yungSNAT/Alpha/pull/4): \[x\]\(\) \[y\]\(#nope\) \[z\]\: q.md
 - 17 Nov 2026: [Alpha #5](https://github.com/yungSNAT/Alpha/pull/5): Cost is <span>$</span>a<span>$</span> then <span>$</span>b<span>$</span>
-- 17 Nov 2026: [Alpha #6](https://github.com/yungSNAT/Alpha/pull/6): See https\://example.com/x and WWW\.example.org
+- 17 Nov 2026: [Alpha #6](https://github.com/yungSNAT/Alpha/pull/6): See https<span>:</span>//example.com/x, WWW<span>.</span>example.org, a<span>@</span>b.com, <span>@</span>someone
 - 17 Nov 2026: [Alpha #7](https://github.com/yungSNAT/Alpha/pull/7): Pipe \| and \`code\` and \"quotes\"
 - 17 Nov 2026: [Alpha #8](https://github.com/yungSNAT/Alpha/pull/8): a b c d
 EOF
@@ -309,6 +310,63 @@ results "$(item Hidden 1 yungSNAT 2026-12-05T01:00:00Z 'Unlisted only')"
 expect_warning 'no pull request of a listed repository'
 results
 expect_warning 'no results'
+: >"$FIXTURE"
+expect_warning 'an empty answer'
+# The last search decides: a server error on the first and a refusal on the
+# second is a permanent failure.
+printf 'FAIL gh: Server Error (HTTP 500)\n' >"$FIXTURE.window"
+printf 'FAIL gh: Bad credentials (HTTP 401)\n' >"$FIXTURE"
+expect_warning 'a server error then a refusal'
+rm "$FIXTURE.window"
+
+# Any answer that is not a complete, well-formed list that proves its rows
+# leaves the README byte for byte as it was, on every branch of the write rule.
+# A partial answer (incomplete_results true, as after a search timeout) proves
+# nothing, so it is refused even when its rows would pass.
+bad="$work/bad"
+mkdir -p "$bad"
+partial() {
+  sed 's/"incomplete_results":false/"incomplete_results":true/' "$FIXTURE" >"$bad/$1"
+}
+eight=()
+for i in 1 2 3 4 5 6 7 8; do
+  eight+=("$(item Alpha "$((50 + i))" yungSNAT "2026-12-05T0$((9 - i)):00:00Z" "Row $i")")
+done
+results "${eight[@]}"
+partial 'partial, every match returned'
+page 2775 "${eight[@]}" "$(item Gamma 60 yungSNAT 2026-11-01T00:00:00Z 'Least recently updated')"
+partial 'partial, the 8th row after the least recently updated'
+results "${eight[@]:0:3}"
+partial 'partial, fewer than 8 with every match returned'
+sed 's/"incomplete_results":false,//' "$bad/partial, every match returned" >"$bad/no incomplete_results"
+page 2775 "${recent[@]}" "${crowded[@]}"
+cp "$FIXTURE" "$bad/unproven"
+results "$(item Hidden 1 yungSNAT 2026-12-05T01:00:00Z 'Unlisted only')"
+cp "$FIXTURE" "$bad/only unlisted"
+results
+cp "$FIXTURE" "$bad/no results"
+printf '{"total_count":"many","incomplete_results":false,"items":[]}\n' >"$bad/a count that is not a number"
+for answer in '' 'null' '{}' '[]' 'not json' '{"items":[]}' 'FAIL gh: Bad credentials (HTTP 401)' 'FAIL gh: Server Error (HTTP 500)'; do
+  printf '%s' "$answer" >"$bad/answer '$answer'"
+done
+for f in "$bad"/*; do
+  cp "$f" "$FIXTURE"
+  readme $'<!-- activity:end -->\nAfter.'
+  cp "$work/README.md" "$work/before"
+  got=0
+  out=$(bash "$activity" "$work/README.md" 2>&1) || got=$?
+  name=${f##*/}
+  if ! cmp -s "$work/README.md" "$work/before"; then
+    echo "FAIL $name: the README changed"
+    failures=$((failures + 1))
+  elif ! { [ "$got" -eq 0 ] && [[ $out == *'::notice::'* ]]; } && ! { [ "$got" -eq 1 ] && [[ $out == *'::warning::'* ]]; }; then
+    echo "FAIL $name: exit $got without its notice or warning"
+    failures=$((failures + 1))
+  else
+    echo "ok   $name leaves the README unchanged"
+  fi
+done
+
 results "$(item Alpha 1 yungSNAT 2026-11-17T01:00:00Z 'Only one')"
 # A missing tool: a PATH of links to every command on PATH but that one. ln
 # keeps the first link of each name, as PATH lookup would.

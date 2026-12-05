@@ -34,7 +34,7 @@ jobs:
         run: |
           bash .github/releases/update.sh README.md
           # A permanent break in the recent work list fails a pull request; the
-          # daily run only warns, so the release list is still committed.
+          # daily run fails in the update job, after the release list commits.
           bash .github/releases/activity.sh README.md || [ "$GITHUB_EVENT_NAME" != pull_request ]
           git diff -- README.md
 
@@ -49,12 +49,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # A permanent break in the recent work list (exit 1) still lets the
+      # release list commit, then fails the run in the last step.
       - name: Build the lists
+        id: lists
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           bash .github/releases/update.sh README.md
-          bash .github/releases/activity.sh README.md || [ "$?" -eq 1 ]
+          bash .github/releases/activity.sh README.md || { [ "$?" -eq 1 ] && echo 'activity=failed' >>"$GITHUB_OUTPUT"; }
       # The contents API commits as GitHub Actions with a verified signature,
       # and refuses the write if README.md changed since the checkout.
       - name: Commit changed lists
@@ -71,3 +74,8 @@ jobs:
             -f sha="$(git rev-parse HEAD:README.md)" \
             -f branch="$GITHUB_REF_NAME" \
             --jq .commit.html_url
+      - name: Fail on a broken recent work list
+        if: steps.lists.outputs.activity == 'failed'
+        run: |
+          echo '::error::The recent work list could not be built; see the warning in Build the lists.'
+          exit 1
