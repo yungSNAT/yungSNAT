@@ -5,8 +5,6 @@ on:
   pull_request:
   push:
     branches: [main]
-  # Weekly, so download counts older than 14 days (a stopped releases
-  # workflow) fail even when nothing is pushed.
   schedule:
     - cron: '43 6 * * 3'
 

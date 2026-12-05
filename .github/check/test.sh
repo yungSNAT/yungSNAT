@@ -6,7 +6,6 @@ check="$(cd "$(dirname "$0")" && pwd)/check.sh"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 failures=0
-export PROFILE_TODAY=2026-11-20
 
 make_site() {
   site="$work/$1"
@@ -40,10 +39,8 @@ make_site() {
 
 ## Latest releases
 
-Releases (counts as of 14 Nov 2026).
-
 <!-- releases:start -->
-- 14 Nov 2026: [Antifragile v1.0.0](https://github.com/yungSNAT/Antifragile/releases/tag/v1.0.0), 1,234 downloads
+- 14 Nov 2026: [Antifragile v1.0.0](https://github.com/yungSNAT/Antifragile/releases/tag/v1.0.0)
 <!-- releases:end -->
 EOF
 
@@ -471,33 +468,9 @@ make_site stray-inline-marker
 printf '\n<!-- releases:start --> stray\n' >>"$site/README.md"
 expect 1 'stray inline release marker fails'
 
-make_site release-without-count
-sed 's|, 1,234 downloads$||' "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
-expect 1 'release line without a download count fails'
-
-make_site release-bad-count
-sed 's|, 1,234 downloads$|, 1234 downloads|' "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
-expect 1 'release line with an unseparated count fails'
-
-make_site release-one-download
-sed 's|, 1,234 downloads$|, 1 download|' "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
-expect 0 'release line with 1 download passes'
-
-make_site release-zero-downloads
-sed 's|, 1,234 downloads$|, 0 downloads|' "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
-expect 0 'release line with 0 downloads passes'
-
-make_site release-one-downloads
-sed 's|, 1,234 downloads$|, 1 downloads|' "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
-expect 1 "release line with '1 downloads' fails"
-
-make_site release-two-download
-sed 's|, 1,234 downloads$|, 2 download|' "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
-expect 1 "release line with '2 download' fails"
-
-make_site release-million
-sed 's|, 1,234 downloads$|, 1,000,000 downloads|' "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
-expect 0 'release line with 1,000,000 downloads passes'
+make_site release-with-count
+sed '/^- 14 Nov 2026:/s/$/, 1,234 downloads/' "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
+expect 1 'a download count after a release link fails'
 
 make_site release-crlf
 sed 's/$/\r/' "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
@@ -506,36 +479,6 @@ expect 0 'CRLF README passes'
 make_site release-other-line
 awk '/releases:start/ { print; print "Some notes."; next } { print }' "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
 expect 1 'a line between the release markers that is not a release fails'
-
-make_site counts-14-days-old
-PROFILE_TODAY=2026-11-28 expect 0 'counts 14 days old pass'
-
-make_site counts-15-days-old
-PROFILE_TODAY=2026-11-29 expect 1 'counts 15 days old fail'
-
-make_site counts-future
-PROFILE_TODAY=2026-11-13 expect 1 'counts dated after today fail'
-
-make_site counts-across-year
-sed 's|counts as of 14 Nov 2026|counts as of 25 Dec 2026|' "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
-PROFILE_TODAY=2027-01-08 expect 0 'counts 14 days old across a new year pass'
-PROFILE_TODAY=2027-01-09 expect 1 'counts 15 days old across a new year fail'
-
-make_site counts-undated
-sed 's|counts as of 14 Nov 2026|counts as of today|' "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
-expect 1 'counts without a date fail'
-
-make_site counts-bad-month
-sed 's|counts as of 14 Nov 2026|counts as of 14 Nox 2026|' "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
-expect 1 'counts with an unknown month fail'
-
-make_site counts-dated-twice
-printf '\nOld counts as of 13 Nov 2026.\n' >>"$site/README.md"
-expect 1 'two counts-as-of dates fail'
-
-make_site counts-two-dates-on-one-line
-sed 's|counts as of 14 Nov 2026|counts as of 14 Nov 2026, counts as of 13 Nov 2026|' "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
-expect 1 'two counts-as-of dates on one line fail'
 
 make_site missing-llms-file
 rm "$site/llms.txt"

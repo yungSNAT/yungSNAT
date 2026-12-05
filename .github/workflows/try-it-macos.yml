@@ -41,10 +41,11 @@ jobs:
             try: |
               eval "$LINE"
               test -f "$HOME/.agents/skills/laconic/SKILL.md"
-          - tool: GhostSoap
-            source: true
-            line: ghostsoap plan --pack start-here
+          - tool: HadesHelm
+            line: cargo run --locked -- plan --pack start-here
             try: |
+              git clone --depth 1 https://github.com/yungSNAT/HadesHelm "$RUNNER_TEMP/HadesHelm"
+              cd "$RUNNER_TEMP/HadesHelm"
               c=0; eval "$LINE" > plan.txt || c=$?; head -n 6 plan.txt
               echo "lines: $(wc -l < plan.txt)"; exit "$c"
           - tool: Alcuin
