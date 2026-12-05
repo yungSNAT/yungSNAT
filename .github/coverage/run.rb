@@ -13,6 +13,7 @@ FileUtils.mkdir_p(report_dir)
 shell_sources = %w[
   .github/actions/changelog-line/check.sh
   .github/check/check.sh
+  .github/releases/activity.sh
   .github/releases/update.sh
 ]
 awk_sources = Dir.glob('.github/{check,lib,releases}/*.awk')
@@ -25,6 +26,7 @@ Dir.mktmpdir('profile-awk-coverage-') do |awk_dir|
     bash .github/actions/changelog-line/test.sh
     bash .github/check/test.sh
     bash .github/releases/test.sh
+    bash .github/releases/activity-test.sh
   SHELL
   status = runner.run
   exit(status.exitstatus || 1) unless status.success?
