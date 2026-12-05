@@ -476,9 +476,11 @@ make_site release-with-moving-link
 sed '/^- 14 Nov 2026:/s|/releases/tag/v1\.0\.0)|/releases/latest)|' "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
 expect 1 'a dated release row must link to its tag'
 
-for target in 'tag/#v1' 'tag/../latest' 'tag/.%2e/latest'; do
+for target in 'tag/#v1' 'tag/../latest' 'tag/.%2e/latest' 'tag/\.\./latest' 'tag/&period;&period;/latest'; do
   make_site release-with-invalid-tag-path
-  sed "/^- 14 Nov 2026:/s|/releases/tag/v1\.0\.0)|/releases/$target)|" "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
+  replacement=${target//\\/\\\\}
+  replacement=${replacement//&/\\&}
+  sed "/^- 14 Nov 2026:/s|/releases/tag/v1\.0\.0)|/releases/$replacement)|" "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
   expect 1 "a dated release row rejects the invalid tag path $target"
 done
 

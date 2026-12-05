@@ -54,6 +54,7 @@ fetch_releases <<<"$repos"
 
 touch "$work/rows"
 write_release_list() {
+  local invalid_tag_path='^/|/$|//|(^|/)\.\.?(/|$)'
   while IFS=$'\t' read -r published tag url name; do
     # read merges adjacent tabs, so an empty field leaves the last one empty.
     if [ -z "$published" ] || [ -z "$tag" ] || [ -z "$url" ] || [ -z "$name" ]; then
@@ -66,8 +67,7 @@ write_release_list() {
     tag_path=${tag_path//%2[eE]/.}
     tag_path=${tag_path//%2[fF]/\/}
     # A backslash here is @tsv's escape for a tab or newline in the URL.
-    if [[ $path != "$prefix"* || -z $tag_path || $url =~ [[:space:]\<\>\\] ||
-          $tag_path =~ ^/|/$|//|(^|/)\.\.?(/|$) ]]; then
+    if [[ $path != "$prefix"* || -z $tag_path || $url =~ [[:space:]\<\>\\] || $tag_path =~ $invalid_tag_path ]]; then
       echo "::error::$name's release URL is not a plain link: $url" >&2
       exit 1
     fi
