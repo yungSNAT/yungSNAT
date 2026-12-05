@@ -70,6 +70,21 @@ The latest published release from each project, newest first. [Release workflow]
 - 14 Nov 2026: [PlutarchPages v0.18.2](https://github.com/yungSNAT/PlutarchPages/releases/tag/v0.18.2)
 <!-- releases:end -->
 
+## Recent work
+
+The most recently merged pull requests across the projects above, newest first. [Same workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml)
+
+<!-- activity:start -->
+- 5 Dec 2026: [ApollinaireASCII #207](https://github.com/yungSNAT/ApollinaireASCII/pull/207): Close a block shape with any shape ending, as Mermaid\'s block lexer does
+- 5 Dec 2026: [reformed-agent #873](https://github.com/yungSNAT/reformed-agent/pull/873): Serve session.list and setup.status in the desktop gateway
+- 5 Dec 2026: [Alcuin #331](https://github.com/yungSNAT/Alcuin/pull/331): Add a Homebrew formula and pin the output schema\'s edge numbers
+- 5 Dec 2026: [Laconic #253](https://github.com/yungSNAT/Laconic/pull/253): Fix the rule reference\'s suppression, --only and profile wording and the…
+- 5 Dec 2026: [reformed-agent #904](https://github.com/yungSNAT/reformed-agent/pull/904): Keep terminal display settings when the configuration file cannot be…
+- 5 Dec 2026: [Alcuin #332](https://github.com/yungSNAT/Alcuin/pull/332): Make timing-dependent test coverage deterministic
+- 5 Dec 2026: [reformed-agent #900](https://github.com/yungSNAT/reformed-agent/pull/900): Read chat prompts from a file or standard input
+- 5 Dec 2026: [reformed-agent #875](https://github.com/yungSNAT/reformed-agent/pull/875): Desktop app\: gateway client
+<!-- activity:end -->
+
 The banner's lettering and emblem are drawn from Cascadia Mono and Besley glyphs (SIL OFL 1.1).
 
 ---
