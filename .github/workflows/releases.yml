@@ -1,6 +1,6 @@
 name: releases
 
-# Refresh the release links daily and on demand. Test changes on pull requests.
+# Refresh the release links and recent merged pull requests daily and on demand. Test changes on pull requests.
 on:
   schedule:
     - cron: '17 21 * * *'
@@ -25,12 +25,17 @@ jobs:
         with:
           persist-credentials: false
       - name: Run the script's tests
-        run: bash .github/releases/test.sh
-      - name: Build the list from the live API
+        run: |
+          bash .github/releases/test.sh
+          bash .github/releases/activity-test.sh
+      - name: Build the lists from the live API
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           bash .github/releases/update.sh README.md
+          # A permanent break in the recent work list fails a pull request; the
+          # daily run fails in the update job, after the release list commits.
+          bash .github/releases/activity.sh README.md || [ "$GITHUB_EVENT_NAME" != pull_request ]
           git diff -- README.md
 
   update:
@@ -44,23 +49,33 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Build the list
+      # A permanent break in the recent work list (exit 1) still lets the
+      # release list commit, then fails the run in the last step.
+      - name: Build the lists
+        id: lists
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash .github/releases/update.sh README.md
+        run: |
+          bash .github/releases/update.sh README.md
+          bash .github/releases/activity.sh README.md || { [ "$?" -eq 1 ] && echo 'activity=failed' >>"$GITHUB_OUTPUT"; }
       # The contents API commits as GitHub Actions with a verified signature,
       # and refuses the write if README.md changed since the checkout.
-      - name: Commit a changed list
+      - name: Commit changed lists
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if git diff --quiet -- README.md; then
-            echo 'The list is current.'
+            echo 'The lists are current.'
             exit 0
           fi
           gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/README.md" \
-            -f message='Update the release list' \
+            -f message='Update the release and recent work lists' \
             -f content="$(base64 -w0 README.md)" \
             -f sha="$(git rev-parse HEAD:README.md)" \
             -f branch="$GITHUB_REF_NAME" \
             --jq .commit.html_url
+      - name: Fail on a broken recent work list
+        if: steps.lists.outputs.activity == 'failed'
+        run: |
+          echo '::error::The recent work list could not be built; see the warning in Build the lists.'
+          exit 1
