@@ -476,7 +476,7 @@ make_site release-with-moving-link
 sed '/^- 14 Nov 2026:/s|/releases/tag/v1\.0\.0)|/releases/latest)|' "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
 expect 1 'a dated release row must link to its tag'
 
-for target in 'tag/#v1' 'tag/../latest' 'tag/.%2e/latest' 'tag/\.\./latest' 'tag/&period;&period;/latest'; do
+for target in 'tag/#v1' 'tag/../latest' 'tag/.%2e/latest' 'tag/\.\./latest' 'tag/&period;&period;/latest' 'tag/&#46;&#46;/latest'; do
   make_site release-with-invalid-tag-path
   replacement=${target//\\/\\\\}
   replacement=${replacement//&/\\&}
@@ -484,17 +484,22 @@ for target in 'tag/#v1' 'tag/../latest' 'tag/.%2e/latest' 'tag/\.\./latest' 'tag
   expect 1 "a dated release row rejects the invalid tag path $target"
 done
 
+make_site release-with-invalid-repository
+sed '/^- 14 Nov 2026:/s|/Antifragile/releases/|/../releases/|' "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
+expect 1 'a dated release row rejects a dot-segment repository'
+
 make_site release-with-two-links
 sed '/^- 14 Nov 2026:/s|/tag/v1\.0\.0)$|/latest) [notes](https://github.com/yungSNAT/Antifragile/releases/tag/v1.0.0)|' "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
 expect 1 'a second link cannot supply the first link’s tag URL'
 
 make_site release-with-escaped-label
-sed '/^- 14 Nov 2026:/s|v1\.0\.0]|v1\\]a]|; /^- 14 Nov 2026:/s|/tag/v1\.0\.0)|/tag/v1%5Da#notes)|' "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
-expect 0 'an escaped release label and a fragment after a real tag pass'
+sed '/^- 14 Nov 2026:/s|v1\.0\.0]|v1\\]a]|; /^- 14 Nov 2026:/s|/tag/v1\.0\.0)|/tag/v1%5Da#release\\-notes)|' "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
+expect 0 'an escaped release label and fragment after a real tag pass'
 
-for tag_path in channel/v1 channel%2Fv1; do
+for tag_path in channel/v1 channel%2Fv1 'channel/R&D'; do
   make_site release-with-slash-in-tag
-  sed "/^- 14 Nov 2026:/s|v1\.0\.0]|channel/v1]|; /^- 14 Nov 2026:/s|/tag/v1\.0\.0)|/tag/$tag_path)|" "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
+  replacement=${tag_path//&/\\&}
+  sed "/^- 14 Nov 2026:/s|/tag/v1\.0\.0)|/tag/$replacement)|" "$site/README.md" >"$site/README.tmp" && mv "$site/README.tmp" "$site/README.md"
   expect 0 "a dated row accepts the tag path $tag_path"
 done
 

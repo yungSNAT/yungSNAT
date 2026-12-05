@@ -171,9 +171,9 @@ for target in 'tag/#v1' 'tag/../latest' 'tag/.%2e/latest'; do
   expect 1 "a latest release rejects the invalid tag path $target"
 done
 
-release New 2026-11-14T02:43:49Z v1.2.0-1 "$new_url?a=1&b=2" '[]'
+release New 2026-11-14T02:43:49Z v1.2.0-1 "$new_url?a=1&b=2#x&y" '[]'
 readme $'<!-- releases:end -->\nAfter.'
-expect 0 'a tag link keeps both query parameters' "$(listed "$new_url?a=1&amp;b=2")"
+expect 0 'a tag link keeps its query parameters and fragment' "$(listed "$new_url?a=1&amp;b=2#x&amp;y")"
 
 for tag_path in channel/v1 channel%2Fv1; do
   tag_url="https://github.com/yungSNAT/New/releases/tag/$tag_path"
