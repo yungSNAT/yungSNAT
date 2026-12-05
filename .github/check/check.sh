@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 # Checks README.md, llms.txt and (when present) FORKS.md in a yungSNAT profile checkout:
-# 1. releases:start and releases:end markers in README.md are balanced and intact,
-#    each line between them is a release ending with its download count, and
-#    the counts' one 'counts as of' date is at most 14 days old.
+# 1. The release markers in README.md enclose dated release links.
 # 2. Every relative link, self-repo blob/main link, image/srcset path and internal
 #    #fragment anchor target exists.
 # 3. README.md and llms.txt stay in parity in both directions.
@@ -20,7 +18,7 @@ readme="$root/README.md"
 llms="$root/llms.txt"
 
 for required in "$bullet_repos" "$readme" "$llms" "$release_markers" \
-  "$script_dir/"{anchors,link-targets,release-age,release-lines,repository-parity}.awk; do
+  "$script_dir/"{anchors,link-targets,release-lines,repository-parity}.awk; do
   if [ ! -f "$required" ]; then
     echo "::error::Missing $required." >&2
     exit 2
@@ -48,24 +46,15 @@ if ! awk -f "$release_markers" -v s="$start" -v e="$end" -v strict=1 "$readme"; 
   fail "README.md needs one '$start' line followed by one '$end' line, with no stray release markers."
 fi
 
-# 1b. Every line between the markers is a release ending with its download count.
+# 1b. Every line between the markers is a dated release link.
 if ! invalid_releases=$(awk -f "$script_dir/release-lines.awk" -v s="$start" -v e="$end" "$readme"); then
   echo "::error::Could not validate release rows in README.md." >&2
   exit 2
 fi
 while IFS=$'\t' read -r lineno line; do
   [ -n "$lineno" ] || continue
-  fail "README.md:$lineno: not a release line ending with its download count: $line"
+  fail "README.md:$lineno: expected a dated release link: $line"
 done < <(printf '%s\n' "$invalid_releases")
-
-# 1c. One 'counts as of <d Mon yyyy>' date, at most 14 days before today (UTC,
-# or PROFILE_TODAY as YYYY-MM-DD), so a stopped releases workflow shows here.
-today=${PROFILE_TODAY:-$(date -u +%Y-%m-%d)}
-if ! age=$(awk -f "$script_dir/release-age.awk" -v today="$today" "$readme"); then
-  fail "README.md needs one 'counts as of <d Mon yyyy>' date (and PROFILE_TODAY, if set, needs YYYY-MM-DD)."
-elif [ "$age" -lt 0 ] || [ "$age" -gt 14 ]; then
-  fail "README.md's download counts are dated $age days from $today; the releases workflow writes them weekly, so more than 14 days (or a future date) means it has stopped."
-fi
 
 # 2. Every relative link, self-repo blob/main link, image/srcset path and #fragment target exists.
 check_links() {

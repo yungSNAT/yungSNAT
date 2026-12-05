@@ -1,17 +1,7 @@
 #!/usr/bin/env bash
 # Rewrites the list between the release markers in a README: the latest
 # published release of each active repository the README lists as
-# '- [Name](https://github.com/yungSNAT/Name)', newest first, dated, with the
-# release's downloads: the sum of its assets' download counts, leaving out
-# checksums, signatures, certificates, SBOMs, provenance, update metadata and
-# the package-manager manifests and install scripts that fetch an archive
-# (which is counted itself).
-# The counts change daily, so the README is rewritten only when the list
-# itself changed (a release or tag) or its 'counts as of' date is 7 or more
-# days old (UTC), so a failed run heals the next day and a manual run works;
-# a rewrite also sets the README's one 'counts as of <d Mon yyyy>' date.
-# PROFILE_TODAY (YYYY-MM-DD) sets 'today' for tests; it defaults to the UTC
-# date.
+# '- [Name](https://github.com/yungSNAT/Name)', newest first.
 # Rows marked '(archived)' are skipped without querying the API; a repository
 # that also has an unmarked row is still listed.
 # A listed repository with no published release is named on stderr and left
@@ -22,9 +12,6 @@ set -euo pipefail
 export LC_ALL=C
 
 readme=${1:?usage: update.sh README.md}
-today=${PROFILE_TODAY:-$(date -u +%F)}
-stamp=$(date -u -d "$today" '+%-d %b %Y')
-dated='counts as of [0-9][0-9]* [A-Z][a-z][a-z] [0-9][0-9][0-9][0-9]'
 script_dir=$(cd "$(dirname "$0")" && pwd)
 bullet_repos="$script_dir/../lib/bullet-repos.awk"
 if [ ! -f "$bullet_repos" ]; then
@@ -39,11 +26,6 @@ if ! awk -f "$script_dir/../lib/release-markers.awk" -v s="$start" -v e="$end" "
   echo "::error::$readme needs one '$start' line followed by one '$end' line." >&2
   exit 2
 fi
-if [ "$(grep -o "$dated" "$readme" | wc -l)" -ne 1 ]; then
-  echo "::error::$readme needs one line with 'counts as of <d Mon yyyy>'." >&2
-  exit 2
-fi
-
 repos=$(awk -f "$bullet_repos" -v only_active=1 "$readme")
 if [ -z "$repos" ]; then
   echo "::error::$readme lists no yungSNAT repository." >&2
@@ -53,11 +35,7 @@ fi
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
-# The row update.sh reads: date, tag, URL and the downloads of the files a
-# person installs.
-jq_row='[.published_at, .tag_name, .html_url,
-  ([.assets[] | select(.name | test("\\.(sha256|sha512|sha1|md5|sig|asc|pem|crt|bundle|minisig|sbom|zsync|json|jsonl|yaml|yml|rb|sh|ps1|txt|cert|sigstore|spdx)$|(^|[-_.])(checksums|SHA256SUMS|SHA512SUMS|SHASUMS256)$"; "i") | not) | .download_count] | add // 0)
-] | @tsv'
+jq_row='[.published_at, .tag_name, .html_url] | @tsv'
 
 fetch_releases() {
   while read -r name; do
@@ -76,52 +54,41 @@ fetch_releases <<<"$repos"
 
 touch "$work/rows"
 write_release_list() {
-  while IFS=$'\t' read -r published tag url downloads name; do
+  local invalid_tag_path='^/|/$|//|(^|/)\.\.?(/|$)'
+  while IFS=$'\t' read -r published tag url name; do
     # read merges adjacent tabs, so an empty field leaves the last one empty.
-    if [ -z "$published" ] || [ -z "$tag" ] || [ -z "$url" ] || [ -z "$downloads" ] || [ -z "$name" ]; then
-      echo "::error::A latest release lacks a date, tag, URL or download count: $published $tag $url $downloads $name" >&2
+    if [ -z "$published" ] || [ -z "$tag" ] || [ -z "$url" ] || [ -z "$name" ]; then
+      echo "::error::A latest release lacks a date, tag or URL: $published $tag $url $name" >&2
       exit 1
     fi
-    if [[ ! $downloads =~ ^[0-9]+$ ]]; then
-      echo "::error::$name's download count is not a whole number: $downloads" >&2
-      exit 1
-    fi
+    prefix="https://github.com/yungSNAT/$name/releases/tag/"
+    path=${url%%[?#]*}
+    tag_path=${path#"$prefix"}
+    tag_path=${tag_path//%2[eE]/.}
+    tag_path=${tag_path//%2[fF]/\/}
     # A backslash here is @tsv's escape for a tab or newline in the URL.
-    if [[ $url != "https://github.com/yungSNAT/$name/releases/"* || $url =~ [[:space:]\<\>\\] ]]; then
+    if [[ $path != "$prefix"* || -z $tag_path || $url =~ [[:space:]\<\>\\] || $tag_path =~ $invalid_tag_path ]]; then
       echo "::error::$name's release URL is not a plain link: $url" >&2
       exit 1
     fi
     # An assignment, so a date that does not parse stops the script.
     day=$(date -u -d "$published" '+%-d %b %Y')
-    # Backslash-escape Markdown and entities in the link text; percent-encode
-    # parentheses and ampersands in the URL.
+    # Escape the label and path. Entity-escape suffix ampersands so query separators survive.
     label=$(printf '%s %s' "$name" "$tag" | sed 's/[][\\`*_~<>&]/\\&/g')
-    url=${url//&/%26}
+    suffix=${url#"$path"}
+    url=${path//&/%26}${suffix//&/\&amp;}
     url=${url//(/%28}
-    # Thousands separators by hand: LC_ALL=C gives printf none.
-    count=$(printf '%s' "$downloads" | sed -e ':a' -e 's/\([0-9]\)\([0-9]\{3\}\)\($\|,\)/\1,\2\3/' -e 'ta')
-    noun=downloads
-    [ "$downloads" = 1 ] && noun=download
-    printf -- '- %s: [%s](%s), %s %s\n' "$day" "$label" "${url//)/%29}" "$count" "$noun"
+    printf -- '- %s: [%s](%s)\n' "$day" "$label" "${url//)/%29}"
   done
 }
 sort -r "$work/rows" | write_release_list >"$work/list"
 
-# Keep the README unless the list without its counts changed or its counts are 7 days old.
-uncounted() { sed -e 's/\r$//' -e 's/, [0-9,]* downloads\{0,1\}$//'; }
-old=$(awk -f "$script_dir/read-release-list.awk" -v s="$start" -v e="$end" "$readme" | uncounted)
-asof=$(grep -o "$dated" "$readme" | cut -c14-)
-if ! asof_s=$(date -u -d "$asof" +%s); then
-  echo "::error::$readme has a '$asof' date that does not parse." >&2
-  exit 2
-fi
-age=$((($(date -u -d "$today" +%s) - asof_s) / 86400))
-if [ "$age" -ge 0 ] && [ "$age" -lt 7 ] && [ "$old" = "$(uncounted <"$work/list")" ]; then
-  echo 'The release list is unchanged; its counts are rewritten weekly.' >&2
+awk -f "$script_dir/read-release-list.awk" -v s="$start" -v e="$end" "$readme" >"$work/old"
+if cmp -s "$work/old" "$work/list"; then
   exit 0
 fi
 
 awk -f "$script_dir/write-release-list.awk" \
-  -v s="$start" -v e="$end" -v list="$work/list" -v stamp="counts as of $stamp" -v dated="$dated" \
+  -v s="$start" -v e="$end" -v list="$work/list" \
   "$readme" >"$work/readme"
 cat "$work/readme" >"$readme"

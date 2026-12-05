@@ -30,30 +30,16 @@ case $answer in
 esac
 EOF
 chmod +x "$work/bin/gh"
-# The README fixture's counts are 29 days old, so every run writes its counts
-# unless a case sets another day.
-export PATH="$work/bin:$PATH" FIXTURES="$work/fixtures" PROFILE_TODAY=2026-11-30
+export PATH="$work/bin:$PATH" FIXTURES="$work/fixtures"
 
 fixture() { printf '%s\n' "$2" >"$FIXTURES/$1"; }
 # release NAME DATE TAG URL ASSETS: ASSETS is a JSON array.
 release() {
   printf '{"published_at":"%s","tag_name":"%s","html_url":"%s","assets":%s}\n' "$2" "$3" "$4" "$5" >"$FIXTURES/$1"
 }
-# assets NAME COUNT ...: a JSON array of assets.
-assets() {
-  local out='' sep=''
-  while [ $# -gt 0 ]; do
-    out+="$sep{\"name\":\"$1\",\"download_count\":$2}"
-    sep=,
-    shift 2
-  done
-  printf '[%s]' "$out"
-}
 new_url=https://github.com/yungSNAT/New/releases/tag/v1.2.0-1
-# New's 1,242 downloads leave out its checksums, signatures, certificates,
-# SBOMs and manifests, and count every archive and package kept by name.
-new() { release New 2026-11-14T02:43:49Z v1.2.0-1 "$new_url" "${1:-$(assets new.tar.gz 1000 new.zip 234 new.deb 1 new.msi 1 new.AppImage 1 new.exe 1 new.mcpb 1 new-linux 1 sbom-tool.zip 1 checksums.zip 1 SHA256SUMS 500 checksums.txt 9 proj_1.0_checksums.txt 5 new.zip.sha256 7 new.zip.sha1 2 new.zip.md5 2 new.zip.sig 3 new.zip.pem 3 new.crt 3 x.cosign.bundle 4 new.spdx.json 2 new.cdx.json 2 new.intoto.jsonl 2 new.sigstore.json 2 new.rb 4 new.yaml 1 install.sh 6 new.AppImage.zsync 1 install.ps1 6 sha256sums.txt 3 SHASUMS256.txt 3 pdfcraft-0.18.2.checksums.txt 3 pdfcraft.checksums 3 x.sigstore 2 x.cert 2 x.spdx 2 NEW.ZIP.SHA256 2 Install.SH 2 new.sha512 2 new.asc 2 new.minisig 2 new.sbom 2 new.yml 2 SHA512SUMS 2 checksums 2 SHASUMS256 2 proj-checksums 2 proj_checksums 2)}"; }
-release Old 2026-11-12T11:56:41Z v0.1.0 https://github.com/yungSNAT/Old/releases/tag/v0.1.0 "$(assets old.zip 1)"
+new() { release New 2026-11-14T02:43:49Z v1.2.0-1 "$new_url" "${1:-[]}"; }
+release Old 2026-11-12T11:56:41Z v0.1.0 https://github.com/yungSNAT/Old/releases/tag/v0.1.0 '[]'
 new
 fixture Unreleased 404
 fixture Archived 500
@@ -71,18 +57,17 @@ readme() {
 
 ## Latest releases
 
-Releases (counts as of 1 Nov 2026).
+Latest releases.
 <!-- releases:start -->
 - stale line
 $1
 EOF
 }
 
-# listed DATE NEW-LINE: the README from the intro on, as update.sh writes it.
 listed() {
-  printf 'Releases (counts as of %s).\n<!-- releases:start -->\n- 14 Nov 2026: [New v1.2.0-1](%s), %s\n- 12 Nov 2026: [Old v0.1.0](https://github.com/yungSNAT/Old/releases/tag/v0.1.0), 1 download\n<!-- releases:end -->\nAfter.' "$1" "${3:-$new_url}" "$2"
+  printf 'Latest releases.\n<!-- releases:start -->\n- 14 Nov 2026: [New %s](%s)\n- 12 Nov 2026: [Old v0.1.0](https://github.com/yungSNAT/Old/releases/tag/v0.1.0)\n<!-- releases:end -->\nAfter.' "${2:-v1.2.0-1}" "${1:-$new_url}"
 }
-want_list=$(listed '30 Nov 2026' '1,242 downloads')
+want_list=$(listed)
 
 # expect: runs update.sh on README.md and compares its exit status; a
 # failure must leave the README unchanged. With a third argument, also
@@ -99,7 +84,7 @@ expect() {
   elif [ "$want" -ne 0 ] && ! cmp -s "$work/README.md" "$work/before"; then
     echo "FAIL $name: the README changed"
     failures=$((failures + 1))
-  elif [ $# -ge 3 ] && [ "$(sed -n '/counts as of/,$p' "$work/README.md")" != "$3" ]; then
+  elif [ $# -ge 3 ] && [ "$(sed -n '/^Latest releases[.]/,$p' "$work/README.md")" != "$3" ]; then
     echo "FAIL $name: README differs"
     sed 's/^/     /' "$work/README.md"
     failures=$((failures + 1))
@@ -113,24 +98,12 @@ expect 0 'newest first, unreleased and duplicate and foreign links left out' "$w
 [[ $out == *'Unreleased: no published release'* ]] || { echo 'FAIL the unreleased repository is not named'; failures=$((failures + 1)); }
 expect 0 'a second run changes nothing' "$want_list"
 
-# The counts stay until the list changes or they are 7 days old.
-new "$(assets new.tar.gz 2000)"
-PROFILE_TODAY=2026-12-05 expect 0 'counts 5 days old are kept when only a count changed' "$want_list"
-[[ $out == *'rewritten weekly'* ]] || { echo 'FAIL the kept count is not explained'; failures=$((failures + 1)); }
-PROFILE_TODAY=2026-12-06 expect 0 'counts 6 days old are kept when only a count changed' "$want_list"
-# A date after today is not 'fresh': the counts are rewritten with today's.
-cp "$work/README.md" "$work/kept"
-sed 's/counts as of [0-9]* [A-Z][a-z]* 2026/counts as of 30 Dec 2026/' "$work/README.md" >"$work/README.tmp" && mv "$work/README.tmp" "$work/README.md"
-PROFILE_TODAY=2026-12-05 expect 0 'a counts-as-of date after today is rewritten' "$(listed '5 Dec 2026' '2,000 downloads')"
-cp "$work/kept" "$work/README.md"
-PROFILE_TODAY=2026-12-07 expect 0 'counts 7 days old are rewritten with a new date' "$(listed '7 Dec 2026' '2,000 downloads')"
-# A run that fails on the day the counts turn 7 days old leaves them, and the next day's run writes.
-fixture New 500
-PROFILE_TODAY=2026-12-14 expect 1 'a failed run on the seventh day leaves the README'
-new "$(assets new.tar.gz 2000)"
-PROFILE_TODAY=2026-12-15 expect 0 'the next day after a failed run writes the counts' "$(listed '15 Dec 2026' '2,000 downloads')"
-release New 2026-11-14T02:43:49Z v1.2.0-1 https://github.com/yungSNAT/New/releases/tag/v1.2.0-2 "$(assets new.tar.gz 2001)"
-PROFILE_TODAY=2026-12-17 expect 0 'two days on, a changed release writes every count and the date' "$(listed '17 Dec 2026' '2,001 downloads' https://github.com/yungSNAT/New/releases/tag/v1.2.0-2)"
+new '[{"name":"new.zip","download_count":2000}]'
+expect 0 'a change in asset downloads leaves the release list unchanged' "$want_list"
+sed '/^- [0-9]/s/$/, 2,000 downloads/' "$work/README.md" >"$work/README.tmp" && mv "$work/README.tmp" "$work/README.md"
+expect 0 'refresh removes existing counts from release rows' "$want_list"
+release New 2026-11-14T02:43:49Z v1.2.0-1 "${new_url}-updated" '[]'
+expect 0 'a changed release link is refreshed' "$(listed "${new_url}-updated")"
 new
 
 readme $'<!-- releases:end -->\nAfter.'
@@ -138,7 +111,7 @@ sed 's/$/\r/' "$work/README.md" >"$work/input-crlf"
 mv "$work/input-crlf" "$work/README.md"
 expect 0 'CRLF markers are accepted'
 sed 's/$/\r/' <<<"$want_list" >"$work/want-crlf"
-if ! sed -n '/counts as of/,$p' "$work/README.md" | cmp -s "$work/want-crlf" -; then
+if ! sed -n '/^Latest releases[.]/,$p' "$work/README.md" | cmp -s "$work/want-crlf" -; then
   echo 'FAIL the CRLF release list was not updated with its original line endings'
   failures=$((failures + 1))
 fi
@@ -175,39 +148,39 @@ release New 2026-11-14T02:43:49Z '' https://github.com/yungSNAT/New/releases/tag
 readme $'<!-- releases:end -->\nAfter.'
 expect 1 'a release with no tag fails'
 
-new null
+release New 2026-11-14T02:43:49Z 'v1]*_&amp;x' 'https://github.com/yungSNAT/New/releases/tag/v1(a)&amp;' '[]'
 readme $'<!-- releases:end -->\nAfter.'
-expect 1 'a release whose assets jq cannot read fails'
-
-new '[{"name":"new.zip","download_count":"12x"}]'
-readme $'<!-- releases:end -->\nAfter.'
-expect 1 'a download count that is not a whole number fails'
-
-# count CASE ASSETS WANT: New's line shows WANT for these assets.
-count() {
-  new "$2"
-  readme $'<!-- releases:end -->\nAfter.'
-  expect 0 "$1" "$(listed '30 Nov 2026' "$3")"
-}
-count 'a release with no assets shows 0 downloads' '[]' '0 downloads'
-count 'a release with only checksums, signatures and an SBOM shows 0 downloads' "$(assets SHA256SUMS 40 new.zip.sha256 9 new.zip.sig 3 new.spdx.json 2)" '0 downloads'
-count '999 has no separator' "$(assets new.zip 999)" '999 downloads'
-count '1000 has one separator' "$(assets new.zip 1000)" '1,000 downloads'
-count '1000000 has two separators' "$(assets new.zip 999999 new.tar.gz 1)" '1,000,000 downloads'
-new
-
-release New 2026-11-14T02:43:49Z 'v1]*_&amp;x' 'https://github.com/yungSNAT/New/releases/tag/v1(a)&amp;' "$(assets new.zip 1234)"
-readme $'<!-- releases:end -->\nAfter.'
-expect 0 'Markdown and entities in a tag stay literal and a URL keeps its destination' 'Releases (counts as of 30 Nov 2026).
+expect 0 'Markdown and entities in a tag stay literal and a URL keeps its destination' 'Latest releases.
 <!-- releases:start -->
-- 14 Nov 2026: [New v1\]\*\_\&amp;x](https://github.com/yungSNAT/New/releases/tag/v1%28a%29%26amp;), 1,234 downloads
-- 12 Nov 2026: [Old v0.1.0](https://github.com/yungSNAT/Old/releases/tag/v0.1.0), 1 download
+- 14 Nov 2026: [New v1\]\*\_\&amp;x](https://github.com/yungSNAT/New/releases/tag/v1%28a%29%26amp;)
+- 12 Nov 2026: [Old v0.1.0](https://github.com/yungSNAT/Old/releases/tag/v0.1.0)
 <!-- releases:end -->
 After.'
 
 release New 2026-11-14T02:43:49Z v1 'https://github.com/yungSNAT/New/releases/tag/v1 x' '[]'
 readme $'<!-- releases:end -->\nAfter.'
 expect 1 'a URL with a space fails'
+
+release New 2026-11-14T02:43:49Z v1 https://github.com/yungSNAT/New/releases/latest '[]'
+readme $'<!-- releases:end -->\nAfter.'
+expect 1 'a moving latest-release URL fails'
+
+for target in 'tag/#v1' 'tag/../latest' 'tag/.%2e/latest'; do
+  release New 2026-11-14T02:43:49Z v1 "https://github.com/yungSNAT/New/releases/$target" '[]'
+  readme $'<!-- releases:end -->\nAfter.'
+  expect 1 "a latest release rejects the invalid tag path $target"
+done
+
+release New 2026-11-14T02:43:49Z v1.2.0-1 "$new_url?a=1&b=2#x&y" '[]'
+readme $'<!-- releases:end -->\nAfter.'
+expect 0 'a tag link keeps its query parameters and fragment' "$(listed "$new_url?a=1&amp;b=2#x&amp;y")"
+
+for tag_path in channel/v1 channel%2Fv1; do
+  tag_url="https://github.com/yungSNAT/New/releases/tag/$tag_path"
+  release New 2026-11-14T02:43:49Z channel/v1 "$tag_url" '[]'
+  readme $'<!-- releases:end -->\nAfter.'
+  expect 0 "a tag link preserves the path $tag_path" "$(listed "$tag_url" channel/v1)"
+done
 
 release New 2026-11-14T02:43:49Z v1 https://example.com/yungSNAT/New/releases/tag/v1 '[]'
 readme $'<!-- releases:end -->\nAfter.'
@@ -223,32 +196,16 @@ readme $'<!-- releases:end -->\nAfter.'
 expect 1 'a release date that does not parse fails'
 new
 
-readme $'<!-- releases:end -->\nAfter.'
-sed '/counts as of/d' "$work/README.md" >"$work/README.tmp" && mv "$work/README.tmp" "$work/README.md"
-expect 2 'no counts-as-of date fails'
-
-readme $'<!-- releases:end -->\nAfter (counts as of 2 Nov 2026).'
-expect 2 'two counts-as-of dates fail'
-
-readme $'<!-- releases:end -->
-After (counts as of 2 Nov 2026).'
-sed -i 's/Releases (counts as of 1 Nov 2026)\./Releases (counts as of 1 Nov 2026, counts as of 2 Oct 2026)./;/After (counts/d' "$work/README.md"
-expect 2 'two dates on one line fail'
-
-readme $'<!-- releases:end -->\nAfter.'
-sed -i 's/counts as of 1 Nov 2026/counts as of 31 Feb 2026/' "$work/README.md"
-expect 2 'a counts-as-of date that does not parse fails'
-
 readme 'After.'
 expect 2 'no end marker fails'
 
 readme $'<!-- releases:end -->\n<!-- releases:end -->'
 expect 2 'two end markers fail'
 
-printf '%s\n' 'counts as of 1 Nov 2026' '<!-- releases:end -->' '- [Old](https://github.com/yungSNAT/Old)' '<!-- releases:start -->' >"$work/README.md"
+printf '%s\n' '<!-- releases:end -->' '- [Old](https://github.com/yungSNAT/Old)' '<!-- releases:start -->' >"$work/README.md"
 expect 2 'markers out of order fail'
 
-printf '%s\n' 'counts as of 1 Nov 2026' '<!-- releases:start -->' '<!-- releases:end -->' >"$work/README.md"
+printf '%s\n' '<!-- releases:start -->' '<!-- releases:end -->' >"$work/README.md"
 expect 2 'no listed repository fails'
 
 mkdir -p "$work/no-library/releases"

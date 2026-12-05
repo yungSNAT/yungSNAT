@@ -1,4 +1,4 @@
-{ marker = $0; sub(/\r$/, "", marker); sub(dated, stamp) }
+{ marker = $0; sub(/\r$/, "", marker) }
 marker == s {
   print
   cr = substr($0, length(s) + 1)
