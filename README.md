@@ -68,14 +68,16 @@ Fixes the forks offer upstream are listed in [FORKS.md](https://github.com/yungS
 The latest published release from each project, newest first. [Release workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml)
 
 <!-- releases:start -->
-- 28 Nov 2026: [BigSister v0.2.1](https://github.com/yungSNAT/BigSister/releases/tag/v0.2.1)
-- 28 Nov 2026: [Puritanical v4.0.0](https://github.com/yungSNAT/Puritanical/releases/tag/v4.0.0)
-- 26 Nov 2026: [Laconic laconic-check-v0.6.1](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.6.1)
-- 24 Nov 2026: [DiogenesLamp v0.1.3](https://github.com/yungSNAT/DiogenesLamp/releases/tag/v0.1.3)
+- 6 Dec 2026: [Laconic laconic-check-v0.8.0](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.8.0)
+- 6 Dec 2026: [HadesHelm v0.1.0](https://github.com/yungSNAT/HadesHelm/releases/tag/v0.1.0)
+- 6 Dec 2026: [BigSister v0.4.0](https://github.com/yungSNAT/BigSister/releases/tag/v0.4.0)
+- 6 Dec 2026: [Puritanical v4.2.0](https://github.com/yungSNAT/Puritanical/releases/tag/v4.2.0)
+- 6 Dec 2026: [GrievousGreps v0.28.0+gg](https://github.com/yungSNAT/GrievousGreps/releases/tag/v0.28.0%2Bgg)
+- 6 Dec 2026: [PascalsLetter fork-v1.2.0-3](https://github.com/yungSNAT/PascalsLetter/releases/tag/fork-v1.2.0-3)
+- 6 Dec 2026: [DiogenesLamp v0.1.4](https://github.com/yungSNAT/DiogenesLamp/releases/tag/v0.1.4)
+- 6 Dec 2026: [ApollinaireASCII v0.5.0](https://github.com/yungSNAT/ApollinaireASCII/releases/tag/v0.5.0)
+- 6 Dec 2026: [Alcuin v0.3.0](https://github.com/yungSNAT/Alcuin/releases/tag/v0.3.0)
 - 24 Nov 2026: [reformed-agent v0.22.0](https://github.com/yungSNAT/reformed-agent/releases/tag/v0.22.0)
-- 24 Nov 2026: [ApollinaireASCII v0.4.2](https://github.com/yungSNAT/ApollinaireASCII/releases/tag/v0.4.2)
-- 24 Nov 2026: [PascalsLetter fork-v1.2.0-2](https://github.com/yungSNAT/PascalsLetter/releases/tag/fork-v1.2.0-2)
-- 24 Nov 2026: [Alcuin v0.2.0](https://github.com/yungSNAT/Alcuin/releases/tag/v0.2.0)
 - 14 Nov 2026: [PlutarchPages v0.18.2](https://github.com/yungSNAT/PlutarchPages/releases/tag/v0.18.2)
 <!-- releases:end -->
 
@@ -84,14 +86,14 @@ The latest published release from each project, newest first. [Release workflow]
 The most recently merged pull requests across the projects above, newest first. [Same workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml)
 
 <!-- activity:start -->
-- 5 Dec 2026: [ApollinaireASCII #207](https://github.com/yungSNAT/ApollinaireASCII/pull/207): Close a block shape with any shape ending, as Mermaid\'s block lexer does
-- 5 Dec 2026: [reformed-agent #873](https://github.com/yungSNAT/reformed-agent/pull/873): Serve session.list and setup.status in the desktop gateway
-- 5 Dec 2026: [Alcuin #331](https://github.com/yungSNAT/Alcuin/pull/331): Add a Homebrew formula and pin the output schema\'s edge numbers
-- 5 Dec 2026: [Laconic #253](https://github.com/yungSNAT/Laconic/pull/253): Fix the rule reference\'s suppression, --only and profile wording and the…
-- 5 Dec 2026: [reformed-agent #904](https://github.com/yungSNAT/reformed-agent/pull/904): Keep terminal display settings when the configuration file cannot be…
-- 5 Dec 2026: [Alcuin #332](https://github.com/yungSNAT/Alcuin/pull/332): Make timing-dependent test coverage deterministic
-- 5 Dec 2026: [reformed-agent #900](https://github.com/yungSNAT/reformed-agent/pull/900): Read chat prompts from a file or standard input
-- 5 Dec 2026: [reformed-agent #875](https://github.com/yungSNAT/reformed-agent/pull/875): Desktop app\: gateway client
+- 6 Dec 2026: [Laconic #268](https://github.com/yungSNAT/Laconic/pull/268): Prepare laconic-check 0.8.0
+- 6 Dec 2026: [HadesHelm #186](https://github.com/yungSNAT/HadesHelm/pull/186): Point the install instructions at the v0.1.0 release archives
+- 6 Dec 2026: [Laconic #266](https://github.com/yungSNAT/Laconic/pull/266): fix\(laconic-check\)\: fail on a clear party replaced or swapped and a…
+- 6 Dec 2026: [BigSister #155](https://github.com/yungSNAT/BigSister/pull/155): Point the README and llms.txt at the v0.4.0 release
+- 6 Dec 2026: [reformed-agent #855](https://github.com/yungSNAT/reformed-agent/pull/855): Plugins\: record provenance and verify plugin files at discovery
+- 6 Dec 2026: [reformed-agent #918](https://github.com/yungSNAT/reformed-agent/pull/918): Port xAI Imagine storage and X Search, and pin the xAI base URL so an…
+- 6 Dec 2026: [reformed-agent #920](https://github.com/yungSNAT/reformed-agent/pull/920): Add the webhook worker\'s worker subcommand and a clean stop on SIGTERM…
+- 6 Dec 2026: [BigSister #154](https://github.com/yungSNAT/BigSister/pull/154): Prepare v0.4.0\: version and release notes
 <!-- activity:end -->
 
 The banner's lettering and emblem are drawn from Cascadia Mono and Besley glyphs (SIL OFL 1.1).
