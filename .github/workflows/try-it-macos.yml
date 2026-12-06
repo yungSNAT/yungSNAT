@@ -70,11 +70,11 @@ jobs:
               exit "$c"
           - tool: BigSister
             source: true
-            line: bigsister all
-            # With no transcripts, the documented result: exit 1, naming each missing folder.
+            line: bigsister all --sample
+            # The built-in sample needs no transcripts: exit 0 and a report that scanned records.
             try: |
               c=0; eval "$LINE" > out.txt 2>&1 || c=$?; cat out.txt
-              [ "$c" -eq 1 ] && grep -qF 'not found: ~/.claude/projects' out.txt
+              [ "$c" -eq 0 ] && [ -s out.txt ] && ! grep -qF 'Nothing scanned' out.txt
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
