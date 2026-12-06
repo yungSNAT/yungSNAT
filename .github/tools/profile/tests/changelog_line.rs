@@ -56,7 +56,7 @@ impl Repo {
     }
 
     /// Stages a file at a path the file system may not allow, straight into the index.
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     fn stage_path(&self, path: &[u8]) {
         use std::os::unix::ffi::OsStrExt;
         let blob = {
@@ -152,7 +152,7 @@ fn shipped_paths() {
 // as it did not for the shell version either.
 #[cfg(target_os = "linux")]
 #[test]
-fn paths_the_file_system_may_refuse() {
+fn a_path_that_is_not_utf8() {
     let r = Repo::new();
     r.stage_path(b"src/\xff.rs");
     r.expect(
@@ -161,6 +161,11 @@ fn paths_the_file_system_may_refuse() {
         true,
         &[],
     );
+}
+
+#[cfg(unix)]
+#[test]
+fn a_newline_in_a_path() {
     let r = Repo::new();
     r.stage_path(b"src/lib_test.rs\nfoo");
     r.expect(

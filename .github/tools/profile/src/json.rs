@@ -35,7 +35,11 @@ impl Value {
 
 /// Parses one JSON value, allowing surrounding whitespace.
 pub fn parse(text: &[u8]) -> Result<Value, String> {
-    let mut p = Parser { b: text, i: 0 };
+    let mut p = Parser {
+        b: text,
+        i: 0,
+        depth: 0,
+    };
     let v = p.value()?;
     p.ws();
     if p.i == p.b.len() {
@@ -45,9 +49,13 @@ pub fn parse(text: &[u8]) -> Result<Value, String> {
     }
 }
 
+/// Deeper nesting is refused rather than allowed to overflow the stack.
+const MAX_DEPTH: usize = 128;
+
 struct Parser<'a> {
     b: &'a [u8],
     i: usize,
+    depth: usize,
 }
 
 impl Parser<'_> {
@@ -72,8 +80,19 @@ impl Parser<'_> {
     fn value(&mut self) -> Result<Value, String> {
         self.ws();
         match self.b.get(self.i) {
-            Some(b'{') => self.object(),
-            Some(b'[') => self.array(),
+            Some(&open @ (b'{' | b'[')) => {
+                if self.depth == MAX_DEPTH {
+                    return Err(self.fail("nested too deeply"));
+                }
+                self.depth += 1;
+                let v = if open == b'{' {
+                    self.object()
+                } else {
+                    self.array()
+                };
+                self.depth -= 1;
+                v
+            }
             Some(b'"') => self.string().map(Value::Str),
             _ if self.eat(b"null") => Ok(Value::Null),
             _ if self.eat(b"true") => Ok(Value::Bool(true)),
@@ -233,6 +252,22 @@ mod tests {
             parse(br#""\ud800\u0041""#).unwrap().as_str(),
             Some("\u{fffd}A")
         );
+    }
+
+    #[test]
+    fn caps_nesting_at_128() {
+        let nested = |open: &str, close: &str, n: usize| open.repeat(n) + &close.repeat(n);
+        assert!(parse(nested("[", "]", 128).as_bytes()).is_ok());
+        assert!(parse(nested("{\"a\":", "}", 127).replace(":}", ":{}}").as_bytes()).is_ok());
+        assert_eq!(
+            parse(nested("[", "]", 129).as_bytes()).unwrap_err(),
+            "invalid JSON at byte 128: nested too deeply"
+        );
+        assert_eq!(
+            parse(nested("{\"a\":", "}", 129).as_bytes()).unwrap_err(),
+            "invalid JSON at byte 640: nested too deeply"
+        );
+        assert!(parse(nested("[", "]", 1_000_000).as_bytes()).is_err());
     }
 
     #[test]

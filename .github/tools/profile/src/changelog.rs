@@ -2,7 +2,8 @@
 //! EXCLUDE) without adding a non-blank line to CHANGELOG.md. The patterns are
 //! POSIX extended regular expressions, matched by grep as before.
 
-use std::io::{Read, Write};
+use std::hash::BuildHasher;
+use std::io::Write;
 use std::path::Path;
 use std::process::{Command, Stdio};
 
@@ -120,10 +121,7 @@ fn check(
         return Ok(0);
     }
     // File names are untrusted: stop workflow commands whilst printing them.
-    let mut bytes = [0u8; 16];
-    let random = std::fs::File::open("/dev/urandom").and_then(|mut f| f.read_exact(&mut bytes));
-    random.map_err(|_| 1u8)?;
-    let token: String = bytes.iter().map(|b| format!("{b:02x}")).collect();
+    let token = stop_token();
     let names: Vec<u8> = list
         .iter()
         .map(|&b| if b == 0 { b'\n' } else { b })
@@ -137,4 +135,26 @@ fn check(
     )
     .ok();
     Ok(1)
+}
+
+/// A token no file name can predict: a hash of the time and process id under
+/// the standard library's randomly keyed hasher. Needs no OS random device,
+/// so the failure message prints on every platform.
+fn stop_token() -> String {
+    let nanos = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |d| d.as_nanos());
+    let hash = std::collections::hash_map::RandomState::new().hash_one((nanos, std::process::id()));
+    format!("{hash:016x}")
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn stop_tokens_are_hex_and_differ() {
+        let (a, b) = (super::stop_token(), super::stop_token());
+        assert_eq!(a.len(), 16);
+        assert!(a.bytes().all(|c| c.is_ascii_hexdigit()), "{a}");
+        assert_ne!(a, b);
+    }
 }
