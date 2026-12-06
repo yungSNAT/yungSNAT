@@ -56,6 +56,21 @@ fn changelog_line_reads_its_environment() {
     let t = Temp::new();
     let (code, _, err) = profile(&["changelog-line"], &t.0, None);
     assert_eq!((code, err.as_str()), (127, "BASE: BASE is required\n"));
+
+    // No git to run: the status of a command that cannot start.
+    let out = Command::new(env!("CARGO_BIN_EXE_profile"))
+        .arg("changelog-line")
+        .current_dir(&t.0)
+        .env("PATH", t.path("no-tools"))
+        .envs([
+            ("BASE", "a"),
+            ("HEAD", "b"),
+            ("SHIPPED", "^src/"),
+            ("HEADING", "## x"),
+        ])
+        .output()
+        .unwrap();
+    assert_eq!(out.status.code(), Some(127));
 }
 
 #[cfg(unix)]

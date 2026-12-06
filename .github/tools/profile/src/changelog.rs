@@ -9,13 +9,12 @@ use std::process::{Command, Stdio};
 /// Runs a command in `dir`, feeding it `input`; its stderr passes through.
 /// Gives the exit status (127 if it cannot start) and stdout.
 fn pipe(dir: &Path, program: &str, args: &[&str], input: &[u8]) -> Result<(i32, Vec<u8>), u8> {
-    let mut child = Command::new(program)
-        .args(args)
+    let mut cmd = Command::new(program);
+    cmd.args(args)
         .current_dir(dir)
         .stdin(Stdio::piped())
-        .stdout(Stdio::piped())
-        .spawn()
-        .map_err(|_| 127u8)?;
+        .stdout(Stdio::piped());
+    let mut child = cmd.spawn().map_err(|_| 127u8)?;
     let mut stdin = child.stdin.take().expect("piped stdin");
     std::thread::scope(|s| {
         s.spawn(move || stdin.write_all(input));
@@ -47,20 +46,14 @@ pub fn run(
     out: &mut dyn Write,
     err: &mut dyn Write,
 ) -> u8 {
-    let mut vars = Vec::new();
-    for name in ["BASE", "HEAD", "SHIPPED", "HEADING"] {
-        match env(name).filter(|v| !v.is_empty()) {
-            Some(v) => vars.push(v),
-            None => {
-                writeln!(err, "{name}: {name} is required").ok();
-                return 127;
-            }
-        }
+    let vars =
+        ["BASE", "HEAD", "SHIPPED", "HEADING"].map(|name| (name, env(name).unwrap_or_default()));
+    if let Some((name, _)) = vars.iter().find(|(_, v)| v.is_empty()) {
+        writeln!(err, "{name}: {name} is required").ok();
+        return 127;
     }
+    let [base, head, shipped, heading] = vars.map(|(_, v)| v);
     let exclude = env("EXCLUDE").unwrap_or_default();
-    let [base, head, shipped, heading] = &vars[..] else {
-        unreachable!()
-    };
     // grep reads a newline in a pattern as 2 patterns, and an empty one matches
     // everything, so a YAML block scalar's trailing newline would void the check.
     if shipped.contains('\n') || exclude.contains('\n') {
@@ -71,7 +64,7 @@ pub fn run(
         .ok();
         return 2;
     }
-    match check(dir, base, head, shipped, &exclude, heading, out) {
+    match check(dir, &base, &head, &shipped, &exclude, &heading, out) {
         Ok(code) | Err(code) => code,
     }
 }
@@ -128,9 +121,8 @@ fn check(
     }
     // File names are untrusted: stop workflow commands whilst printing them.
     let mut bytes = [0u8; 16];
-    std::fs::File::open("/dev/urandom")
-        .and_then(|mut f| f.read_exact(&mut bytes))
-        .map_err(|_| 1u8)?;
+    let random = std::fs::File::open("/dev/urandom").and_then(|mut f| f.read_exact(&mut bytes));
+    random.map_err(|_| 1u8)?;
     let token: String = bytes.iter().map(|b| format!("{b:02x}")).collect();
     let names: Vec<u8> = list
         .iter()

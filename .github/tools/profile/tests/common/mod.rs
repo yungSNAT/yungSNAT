@@ -1,5 +1,8 @@
 #![allow(dead_code)]
 
+pub mod activity;
+pub mod site;
+
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicUsize, Ordering};
 

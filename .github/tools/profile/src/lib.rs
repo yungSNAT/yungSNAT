@@ -9,9 +9,11 @@ use std::path::Path;
 use std::process::Command;
 
 pub mod activity;
+mod anchors;
 pub mod changelog;
 pub mod check;
 pub mod json;
+mod links;
 pub mod releases;
 
 /// What a `gh` call printed and whether it succeeded.
