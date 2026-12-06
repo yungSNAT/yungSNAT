@@ -56,7 +56,7 @@ impl Repo {
     }
 
     /// Stages a file at a path the file system may not allow, straight into the index.
-    #[cfg(unix)]
+    #[cfg(target_os = "linux")]
     fn stage_path(&self, path: &[u8]) {
         use std::os::unix::ffi::OsStrExt;
         let blob = {
@@ -163,7 +163,9 @@ fn a_path_that_is_not_utf8() {
     );
 }
 
-#[cfg(unix)]
+// GNU grep only: macOS grep reports no shipped path for this name, as it did
+// for the shell version too.
+#[cfg(target_os = "linux")]
 #[test]
 fn a_newline_in_a_path() {
     let r = Repo::new();
