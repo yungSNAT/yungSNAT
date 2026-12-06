@@ -7,8 +7,7 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
-      - .github/lib/**
-      - .github/releases/**
+      - .github/tools/profile/**
       - .github/workflows/releases.yml
 
 permissions:
@@ -24,18 +23,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Run the script's tests
-        run: |
-          bash .github/releases/test.sh
-          bash .github/releases/activity-test.sh
+      - name: Run the tool's tests
+        run: cargo test --quiet --locked --manifest-path .github/tools/profile/Cargo.toml
       - name: Build the lists from the live API
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          bash .github/releases/update.sh README.md
+          profile=(cargo run --quiet --locked --manifest-path .github/tools/profile/Cargo.toml --)
+          "${profile[@]}" releases README.md
           # A permanent break in the recent work list fails a pull request; the
           # daily run fails in the update job, after the release list commits.
-          bash .github/releases/activity.sh README.md || [ "$GITHUB_EVENT_NAME" != pull_request ]
+          "${profile[@]}" activity README.md || [ "$GITHUB_EVENT_NAME" != pull_request ]
           git diff -- README.md
 
   update:
@@ -56,8 +54,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          bash .github/releases/update.sh README.md
-          bash .github/releases/activity.sh README.md || { [ "$?" -eq 1 ] && echo 'activity=failed' >>"$GITHUB_OUTPUT"; }
+          profile=(cargo run --quiet --locked --manifest-path .github/tools/profile/Cargo.toml --)
+          "${profile[@]}" releases README.md
+          "${profile[@]}" activity README.md || { [ "$?" -eq 1 ] && echo 'activity=failed' >>"$GITHUB_OUTPUT"; }
       # The contents API commits as GitHub Actions with a verified signature,
       # and refuses the write if README.md changed since the checkout.
       - name: Commit changed lists

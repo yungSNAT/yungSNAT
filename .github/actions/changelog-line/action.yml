@@ -32,4 +32,8 @@ runs:
         SHIPPED: ${{ inputs.shipped }}
         EXCLUDE: ${{ inputs.exclude }}
         HEADING: ${{ inputs.heading }}
-      run: bash "$GITHUB_ACTION_PATH/check.sh"
+      # Built from the action's own folder, so the caller's toolchain file does not apply.
+      run: |
+        target="$RUNNER_TEMP/changelog-line-target"
+        (cd "$GITHUB_ACTION_PATH/../../tools/profile" && CARGO_TARGET_DIR="$target" cargo build --quiet --locked)
+        "$target/debug/profile" changelog-line

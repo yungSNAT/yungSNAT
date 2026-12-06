@@ -21,22 +21,21 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Install Bash and AWK coverage tools
+      - name: Install the coverage tools
         run: |
-          gem install --user-install --no-document bashcov --version 4.0.3
-          archive="$RUNNER_TEMP/goawk.tar.gz"
-          curl -fsSL --retry 3 'https://github.com/benhoyt/goawk/releases/download/v1.32.0/goawk_v1.32.0_linux_amd64.tar.gz' -o "$archive"
-          printf '%s  %s\n' eda07f45b623ea9a82e9578e69632f79dd52321f2af7ff3b43935be7b805d675 "$archive" | sha256sum --check
-          tar -xzf "$archive" -C "$RUNNER_TEMP" goawk
-          printf '%s\n' "$RUNNER_TEMP" >> "$GITHUB_PATH"
+          rustup component add llvm-tools-preview
+          archive="$RUNNER_TEMP/cargo-llvm-cov.tar.gz"
+          curl -fsSL --retry 3 'https://github.com/taiki-e/cargo-llvm-cov/releases/download/v0.9.3/cargo-llvm-cov-x86_64-unknown-linux-gnu.tar.gz' -o "$archive"
+          printf '%s  %s\n' 101c2f4e78b964ee777cec857550d8d55d317547d9b7cc9aaff2245bd2046e17 "$archive" | sha256sum --check
+          tar -xzf "$archive" -C "$HOME/.cargo/bin" cargo-llvm-cov
       - name: Run the tests with coverage
-        run: ruby .github/coverage/run.rb "$RUNNER_TEMP/profile-coverage"
-      - name: Require 100% Bash and AWK coverage
+        working-directory: .github/tools/profile
         run: |
-          cd "$RUNNER_TEMP/profile-coverage"
-          awk -F, '/^DA:/ { lines++; if ($2 == 0) { print; missed++ } } END { exit (!lines || missed) }' coverage-bash.lcov
-          awk '$1 != "mode:" { blocks++; if ($NF == 0) { print; missed++ } } END { exit (!blocks || missed) }' coverage-awk.txt
-      - name: Keep the coverage reports for Codecov
+          mkdir -p "$RUNNER_TEMP/profile-coverage"
+          cargo llvm-cov --locked --lcov --output-path "$RUNNER_TEMP/profile-coverage/lcov.info"
+      - name: Require 100% line coverage
+        run: awk -F, '/^DA:/ { lines++; if ($2 == 0) { print; missed++ } } END { exit (!lines || missed) }' "$RUNNER_TEMP/profile-coverage/lcov.info"
+      - name: Keep the coverage report for Codecov
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: profile-coverage
@@ -63,6 +62,6 @@ jobs:
       - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           use_oidc: true
-          files: coverage-bash.lcov,coverage-awk.txt
+          files: lcov.info
           disable_search: true
           fail_ci_if_error: true

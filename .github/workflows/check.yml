@@ -13,7 +13,8 @@ permissions:
 
 jobs:
   check:
-    # macOS runs the same scripts under its own awk, sed and realpath.
+    # macOS runs the same checks on its own file system, where the temporary
+    # folder is a symbolic link.
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest]
@@ -23,7 +24,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Run the validator's tests
-        run: bash .github/check/test.sh
+      - name: Run the tool's tests
+        run: cargo test --quiet --locked --manifest-path .github/tools/profile/Cargo.toml
       - name: Check README.md and llms.txt
-        run: bash .github/check/check.sh
+        run: cargo run --quiet --locked --manifest-path .github/tools/profile/Cargo.toml -- check

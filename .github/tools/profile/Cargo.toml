@@ -1,0 +1,13 @@
+[package]
+name = "profile"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+publish = false
+description = "Keeps the yungSNAT profile README current and checks it."
+
+# No dependencies: the scheduled workflows build this crate on every run.
+
+[profile.release]
+lto = true
+codegen-units = 1
