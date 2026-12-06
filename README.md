@@ -9,7 +9,7 @@
 
 <div align="center">
 
-[Tools](#tools) · [Forks](#forks) · [Releases](#latest-releases)
+[Start here](#start-here) · [Coding-agent tools](#coding-agent-tools) · [Documents, privacy and more](#documents-privacy-and-more) · [Releases](#latest-releases)
 
 [![VirusTotal lookup](.github/assets/badges/virustotal.svg)](https://www.virustotal.com/gui/home/search)
 
@@ -18,7 +18,17 @@
 yungSNAT publishes free tools for coding agents, privacy and documents, mostly in Rust.
 These are personal projects; professional projects are on [ryanduguid](https://github.com/ryanduguid).
 
-## Tools
+## Start here
+
+Rust tools for running coding agents and seeing what they do. Try these 3 first:
+
+1. **[Reformed Agent](https://github.com/yungSNAT/reformed-agent)**: a Rust port of [Hermes Agent](https://github.com/NousResearch/hermes-agent), built on [Hermes Agent Ultra](https://github.com/sheawinkler/hermes-agent-ultra). It needs no Python or Node.js; tools that call another program, such as FFmpeg, still need that program. Unpack the archive for your system from the [latest release](https://github.com/yungSNAT/reformed-agent/releases/latest) and run `./hermes --version` and `./hermes tools list` in its folder: neither needs an API key.
+2. **[BigSister](https://github.com/yungSNAT/BigSister)**: shows where a coding agent spends its tokens, from the transcripts it saves on your machine. Install the [latest release](https://github.com/yungSNAT/BigSister/releases/latest), then run `bigsister all --sample` for a full report on built-in synthetic sessions before you read your own.
+3. **[Laconic](https://github.com/yungSNAT/Laconic)**: lints prose for Australian English house style and checks that an edit kept its facts. [Try it in your browser](https://yungsnat.github.io/Laconic/): your text never leaves the page.
+
+Star the tool you use, or follow this account for new releases.
+
+## Coding-agent tools
 
 <p>
 <a href="https://github.com/yungSNAT/Puritanical"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset=".github/assets/cards/puritanical-phone-light.svg"><source media="(max-width: 600px)" srcset=".github/assets/cards/puritanical-phone.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/puritanical-light.svg"><img src=".github/assets/cards/puritanical.svg" width="49%" alt="Puritanical card: No accretions: the smallest correct change, verified."></picture></a>
@@ -29,28 +39,27 @@ These are personal projects; professional projects are on [ryanduguid](https://g
 - [Laconic](https://github.com/yungSNAT/Laconic): answer-first output and an AI-text humaniser in Australian English, for coding agents. Try `npx skills add yungSNAT/laconic --global --agent "*" --yes`. Or [check text in your browser](https://yungsnat.github.io/Laconic/). [![Laconic latest release](https://badgen.net/github/release/yungSNAT/Laconic/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/Laconic/releases/latest)
 
 <p>
-<a href="https://github.com/yungSNAT/HadesHelm"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset=".github/assets/cards/hadeshelm-phone-light.svg"><source media="(max-width: 600px)" srcset=".github/assets/cards/hadeshelm-phone.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/hadeshelm-light.svg"><img src=".github/assets/cards/hadeshelm.svg" width="49%" alt="HadesHelm card: Privacy Act requests to data brokers, sent by you."></picture></a>
 <a href="https://github.com/yungSNAT/Alcuin"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset=".github/assets/cards/alcuin-phone-light.svg"><source media="(max-width: 600px)" srcset=".github/assets/cards/alcuin-phone.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/alcuin-light.svg"><img src=".github/assets/cards/alcuin.svg" width="49%" alt="Alcuin card: Ask ChatGPT about your code; keep every answer."></picture></a>
-</p>
-
-- [HadesHelm](https://github.com/yungSNAT/HadesHelm): prepare Australian Privacy Act requests to data brokers, for you to send from your own mailbox, and track deadlines and replies. Try `cargo run --locked -- plan --pack start-here` in a clone ([install](https://github.com/yungSNAT/HadesHelm#install), [site](https://yungsnat.github.io/HadesHelm/)).
-- [Alcuin](https://github.com/yungSNAT/Alcuin): ask ChatGPT, or the OpenAI or Azure OpenAI API, about your source files from a CLI or MCP server, and keep each answer. Try `alcuin --dry-run summary --files-report -p "Review this module" --file src/lib.rs` ([install](https://github.com/yungSNAT/Alcuin#install)). [![Alcuin latest release](https://badgen.net/github/release/yungSNAT/Alcuin/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/Alcuin/releases/latest)
-
-<p>
-<a href="https://github.com/yungSNAT/DiogenesLamp"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset=".github/assets/cards/diogeneslamp-phone-light.svg"><source media="(max-width: 600px)" srcset=".github/assets/cards/diogeneslamp-phone.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/diogeneslamp-light.svg"><img src=".github/assets/cards/diogeneslamp.svg" width="49%" alt="DiogenesLamp card: Every Yupoo catalogue on one searchable page."></picture></a>
 <a href="https://github.com/yungSNAT/BigSister"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset=".github/assets/cards/bigsister-phone-light.svg"><source media="(max-width: 600px)" srcset=".github/assets/cards/bigsister-phone.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/bigsister-light.svg"><img src=".github/assets/cards/bigsister.svg" width="49%" alt="BigSister card: Find where your coding agent's tokens go, from its own transcripts."></picture></a>
 </p>
 
-- [DiogenesLamp](https://github.com/yungSNAT/DiogenesLamp): browse Yupoo catalogues on one searchable local page, covers and metadata only. Try `lamp demo` ([install](https://github.com/yungSNAT/DiogenesLamp#install)). [![DiogenesLamp latest release](https://badgen.net/github/release/yungSNAT/DiogenesLamp/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/DiogenesLamp/releases/latest)
-- [BigSister](https://github.com/yungSNAT/BigSister): find where a coding agent's tokens go, from the transcripts Claude Code, Codex, pi, OpenCode, Gemini CLI, Qwen Code, Antigravity and Cline save on your machine, plus OTLP/JSON traces. Try `bigsister all` ([install](https://github.com/yungSNAT/BigSister#install)). [![BigSister latest release](https://badgen.net/github/release/yungSNAT/BigSister/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/BigSister/releases/latest)
-
-## Forks
-
-- [PlutarchPages](https://github.com/yungSNAT/PlutarchPages): a pure Rust PDF workbench, from PdfCraft. [![PlutarchPages latest release](https://badgen.net/github/release/yungSNAT/PlutarchPages/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/PlutarchPages/releases/latest)
+- [Alcuin](https://github.com/yungSNAT/Alcuin): ask ChatGPT, or the OpenAI or Azure OpenAI API, about your source files from a CLI or MCP server, and keep each answer. Try `alcuin --dry-run summary --files-report -p "Review this module" --file src/lib.rs` ([install](https://github.com/yungSNAT/Alcuin#install)). [![Alcuin latest release](https://badgen.net/github/release/yungSNAT/Alcuin/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/Alcuin/releases/latest)
+- [BigSister](https://github.com/yungSNAT/BigSister): find where a coding agent's tokens go, from the transcripts Claude Code, Codex, pi, OpenCode, Gemini CLI, Qwen Code, Antigravity and Cline save on your machine, plus OTLP/JSON traces. Try `bigsister all --sample` ([install](https://github.com/yungSNAT/BigSister#install)). [![BigSister latest release](https://badgen.net/github/release/yungSNAT/BigSister/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/BigSister/releases/latest)
+- [reformed-agent](https://github.com/yungSNAT/reformed-agent): a Rust-first autonomous agent runtime, from Hermes Agent Ultra. [![reformed-agent latest release](https://badgen.net/github/release/yungSNAT/reformed-agent/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/reformed-agent/releases/latest)
 - [PascalsLetter](https://github.com/yungSNAT/PascalsLetter): a distribution of RTK, which compresses command output before a coding agent reads it. [![PascalsLetter latest release](https://badgen.net/github/release/yungSNAT/PascalsLetter/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/PascalsLetter/releases/latest)
 - [GrievousGreps](https://github.com/yungSNAT/GrievousGreps): a distribution of Trail-Code, a code graph that shows a coding agent what a change reaches before it edits.
+
+## Documents, privacy and more
+
+<p>
+<a href="https://github.com/yungSNAT/HadesHelm"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset=".github/assets/cards/hadeshelm-phone-light.svg"><source media="(max-width: 600px)" srcset=".github/assets/cards/hadeshelm-phone.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/hadeshelm-light.svg"><img src=".github/assets/cards/hadeshelm.svg" width="49%" alt="HadesHelm card: Privacy Act requests to data brokers, sent by you."></picture></a>
+<a href="https://github.com/yungSNAT/DiogenesLamp"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset=".github/assets/cards/diogeneslamp-phone-light.svg"><source media="(max-width: 600px)" srcset=".github/assets/cards/diogeneslamp-phone.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/diogeneslamp-light.svg"><img src=".github/assets/cards/diogeneslamp.svg" width="49%" alt="DiogenesLamp card: Every Yupoo catalogue on one searchable page."></picture></a>
+</p>
+
+- [HadesHelm](https://github.com/yungSNAT/HadesHelm): prepare Australian Privacy Act requests to data brokers, for you to send from your own mailbox, and track deadlines and replies. Try `cargo run --locked -- plan --pack start-here` in a clone ([install](https://github.com/yungSNAT/HadesHelm#install), [site](https://yungsnat.github.io/HadesHelm/)).
+- [DiogenesLamp](https://github.com/yungSNAT/DiogenesLamp): browse Yupoo catalogues on one searchable local page, covers and metadata only. Try `lamp demo` ([install](https://github.com/yungSNAT/DiogenesLamp#install)). [![DiogenesLamp latest release](https://badgen.net/github/release/yungSNAT/DiogenesLamp/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/DiogenesLamp/releases/latest)
+- [PlutarchPages](https://github.com/yungSNAT/PlutarchPages): a pure Rust PDF workbench, from PdfCraft. [![PlutarchPages latest release](https://badgen.net/github/release/yungSNAT/PlutarchPages/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/PlutarchPages/releases/latest)
 - [ApollinaireASCII](https://github.com/yungSNAT/ApollinaireASCII): a Rust library, CLI and browser editor for ASCII art, block lettering and animation, from RASCII. [Try the editor](https://yungsnat.github.io/ApollinaireASCII/). [![ApollinaireASCII latest release](https://badgen.net/github/release/yungSNAT/ApollinaireASCII/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/ApollinaireASCII/releases/latest)
-- [reformed-agent](https://github.com/yungSNAT/reformed-agent): a Rust-first autonomous agent runtime, from Hermes Agent Ultra. [![reformed-agent latest release](https://badgen.net/github/release/yungSNAT/reformed-agent/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/reformed-agent/releases/latest)
 
 Fixes the forks offer upstream are listed in [FORKS.md](https://github.com/yungSNAT/yungSNAT/blob/main/FORKS.md).
 
