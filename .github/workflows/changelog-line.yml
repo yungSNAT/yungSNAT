@@ -5,11 +5,13 @@ on:
   pull_request:
     paths:
       - .github/actions/changelog-line/**
+      - .github/tools/profile/**
       - .github/workflows/changelog-line.yml
   push:
     branches: [main]
     paths:
       - .github/actions/changelog-line/**
+      - .github/tools/profile/**
       - .github/workflows/changelog-line.yml
 
 permissions:
@@ -24,11 +26,11 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Run the script's tests
-        run: bash .github/actions/changelog-line/test.sh
+      - name: Run the check's tests
+        run: cargo test --quiet --locked --manifest-path .github/tools/profile/Cargo.toml --test changelog_line
       # The action itself, through action.yml, over github.sha's first parent
-      # and github.sha (on a pull request, the base tip and the merge). test.sh
-      # covers the exit statuses; these steps prove the wiring.
+      # and github.sha (on a pull request, the base tip and the merge). The tests
+      # cover the exit statuses; these steps prove the wiring.
       - name: Run the action with nothing shipped
         uses: ./.github/actions/changelog-line
         with:
