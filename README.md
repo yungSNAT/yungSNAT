@@ -68,9 +68,9 @@ Fixes the forks offer upstream are listed in [FORKS.md](https://github.com/yungS
 The latest published release from each project, newest first. [Release workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml)
 
 <!-- releases:start -->
-- 6 Dec 2026: [Laconic laconic-check-v0.8.0](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.8.0)
+- 7 Dec 2026: [Laconic laconic-check-v0.9.0](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.9.0)
+- 6 Dec 2026: [BigSister v0.5.0](https://github.com/yungSNAT/BigSister/releases/tag/v0.5.0)
 - 6 Dec 2026: [HadesHelm v0.1.0](https://github.com/yungSNAT/HadesHelm/releases/tag/v0.1.0)
-- 6 Dec 2026: [BigSister v0.4.0](https://github.com/yungSNAT/BigSister/releases/tag/v0.4.0)
 - 6 Dec 2026: [Puritanical v4.2.0](https://github.com/yungSNAT/Puritanical/releases/tag/v4.2.0)
 - 6 Dec 2026: [GrievousGreps v0.28.0+gg](https://github.com/yungSNAT/GrievousGreps/releases/tag/v0.28.0%2Bgg)
 - 6 Dec 2026: [PascalsLetter fork-v1.2.0-3](https://github.com/yungSNAT/PascalsLetter/releases/tag/fork-v1.2.0-3)
@@ -86,14 +86,14 @@ The latest published release from each project, newest first. [Release workflow]
 The most recently merged pull requests across the projects above, newest first. [Same workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml)
 
 <!-- activity:start -->
-- 6 Dec 2026: [Laconic #268](https://github.com/yungSNAT/Laconic/pull/268): Prepare laconic-check 0.8.0
-- 6 Dec 2026: [HadesHelm #186](https://github.com/yungSNAT/HadesHelm/pull/186): Point the install instructions at the v0.1.0 release archives
-- 6 Dec 2026: [Laconic #266](https://github.com/yungSNAT/Laconic/pull/266): fix\(laconic-check\)\: fail on a clear party replaced or swapped and a…
-- 6 Dec 2026: [BigSister #155](https://github.com/yungSNAT/BigSister/pull/155): Point the README and llms.txt at the v0.4.0 release
-- 6 Dec 2026: [reformed-agent #855](https://github.com/yungSNAT/reformed-agent/pull/855): Plugins\: record provenance and verify plugin files at discovery
-- 6 Dec 2026: [reformed-agent #918](https://github.com/yungSNAT/reformed-agent/pull/918): Port xAI Imagine storage and X Search, and pin the xAI base URL so an…
-- 6 Dec 2026: [reformed-agent #920](https://github.com/yungSNAT/reformed-agent/pull/920): Add the webhook worker\'s worker subcommand and a clean stop on SIGTERM…
-- 6 Dec 2026: [BigSister #154](https://github.com/yungSNAT/BigSister/pull/154): Prepare v0.4.0\: version and release notes
+- 7 Dec 2026: [Laconic #271](https://github.com/yungSNAT/Laconic/pull/271): Prepare laconic-check 0.9.0
+- 7 Dec 2026: [Laconic #270](https://github.com/yungSNAT/Laconic/pull/270): fix\(laconic-check\)\: tighten changed-name detection, serial-comma clauses…
+- 7 Dec 2026: [BigSister #158](https://github.com/yungSNAT/BigSister/pull/158): docs\: update README and llms.txt references to v0.5.0
+- 6 Dec 2026: [BigSister #157](https://github.com/yungSNAT/BigSister/pull/157): Prepare v0.5.0\: version and release notes
+- 6 Dec 2026: [reformed-agent #927](https://github.com/yungSNAT/reformed-agent/pull/927): audit\: ignore unmaintained desktop transitive advisories until upgrade
+- 6 Dec 2026: [BigSister #156](https://github.com/yungSNAT/BigSister/pull/156): fix\(cli\)\: count only problem pipe runs for --fail-on pipes
+- 6 Dec 2026: [Puritanical #79](https://github.com/yungSNAT/Puritanical/pull/79): Measure abi.rs host coverage and clarify dry-run summary output
+- 6 Dec 2026: [Puritanical #78](https://github.com/yungSNAT/Puritanical/pull/78): Configure <span>@</span>yungsnat/puritanical for OIDC trusted publishing on npm
 <!-- activity:end -->
 
 The banner's lettering and emblem are drawn from Cascadia Mono and Besley glyphs (SIL OFL 1.1).
