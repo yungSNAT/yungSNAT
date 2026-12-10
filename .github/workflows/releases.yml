@@ -38,41 +38,108 @@ jobs:
 
   update:
     needs: test
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: write
+      issues: write
+      pull-requests: read
+    env:
+      BRANCH: automation/recent-releases
+      TITLE: The README's release list is ready to update
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          persist-credentials: false
+          ref: main
+          persist-credentials: true
       # A permanent break in the recent work list (exit 1) still lets the
-      # release list commit, then fails the run in the last step.
+      # release list update the branch, then fails the run in the last step.
       - name: Build the lists
         id: lists
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          echo "built=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           profile=(cargo run --quiet --locked --manifest-path .github/tools/profile/Cargo.toml --)
           "${profile[@]}" releases README.md
           "${profile[@]}" activity README.md || { [ "$?" -eq 1 ] && echo 'activity=failed' >>"$GITHUB_OUTPUT"; }
-      # The contents API commits as GitHub Actions with a verified signature,
-      # and refuses the write if README.md changed since the checkout.
-      - name: Commit changed lists
+      # main's rules require pull request checks, so publish updates to one
+      # automation branch and track it in one issue until merged.
+      - name: Push branch and update tracking issue
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          COMPARE_URL: ${{ github.server_url }}/${{ github.repository }}/compare/main...automation/recent-releases?expand=1
+          BUILT: ${{ steps.lists.outputs.built }}
         run: |
+          set -euo pipefail
+          if ! main=$(git ls-remote --exit-code origin refs/heads/main); then
+            echo "::error::Could not read main."
+            exit 1
+          fi
+          if [ "${main%%$'\t'*}" != "$BUILT" ]; then
+            echo "::error::main moved past $BUILT after the build."
+            exit 1
+          fi
+          number=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number,title \
+            --jq 'map(select(.title == env.TITLE)) | .[0].number // empty')
+          pr=$(gh pr list --head "$BRANCH" --state open --json number,isCrossRepository \
+            --jq 'map(select(.isCrossRepository | not)) | .[0].number // empty')
+          remote=""
+          if git ls-remote --exit-code --heads origin "refs/heads/$BRANCH" > /dev/null; then
+            git fetch -q --depth 2 origin "refs/heads/$BRANCH"
+            remote=$(git rev-parse FETCH_HEAD)
+          else
+            status=$?
+            if [ "$status" -ne 2 ]; then
+              echo "::error::Could not read $BRANCH (git ls-remote exited $status)."
+              exit 1
+            fi
+          fi
+          if [ -n "$pr" ]; then
+            if git diff --quiet -- README.md; then
+              echo "::error::Pull request #$pr from $BRANCH is no longer needed: main already lists the latest releases."
+              exit 1
+            fi
+            if [ -n "$remote" ] && git diff --quiet "$remote" -- README.md; then
+              echo "::notice::Pull request #$pr from $BRANCH already holds the latest release list."
+              exit 0
+            fi
+            echo "::error::Pull request #$pr from $BRANCH is out of date. Close it so the next run can refresh the branch."
+            exit 1
+          fi
           if git diff --quiet -- README.md; then
             echo 'The lists are current.'
+            if [ -n "$number" ]; then
+              gh issue close "$number" --comment "main lists the latest releases as of $RUN_URL."
+            fi
             exit 0
           fi
-          gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/README.md" \
-            -f message='Update the release and recent work lists' \
-            -f content="$(base64 -w0 README.md)" \
-            -f sha="$(git rev-parse HEAD:README.md)" \
-            -f branch="$GITHUB_REF_NAME" \
-            --jq .commit.html_url
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "docs(readme): refresh release and recent work lists" -- README.md
+          if [ -n "$remote" ] &&
+            [ "$(git rev-parse "$remote^")" = "$(git rev-parse HEAD^)" ] &&
+            git diff --quiet "$remote" HEAD; then
+            echo "$BRANCH already holds this change."
+          else
+            git push --force-with-lease="refs/heads/$BRANCH:$remote" origin "HEAD:refs/heads/$BRANCH"
+          fi
+          if [ -z "$number" ]; then
+            {
+              echo "The README's release or recent work list is behind. Open the pull request from \`$BRANCH\`:"
+              echo
+              echo "$COMPARE_URL"
+              echo
+              echo "The branch changes only the generated blocks in README.md. A later run closes this issue once main is current."
+              echo
+              echo "Found by $RUN_URL"
+            } > "$RUNNER_TEMP/body.md"
+            gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
+          fi
       - name: Fail on a broken recent work list
         if: steps.lists.outputs.activity == 'failed'
         run: |
