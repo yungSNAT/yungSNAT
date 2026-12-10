@@ -2,7 +2,6 @@
 
 mod common;
 
-use common::Temp;
 use common::site::*;
 
 #[test]
@@ -223,6 +222,7 @@ fn appended_readme_lines() {
 #[cfg(unix)]
 #[test]
 fn symlinks() {
+    use common::Temp;
     use std::os::unix::fs::symlink;
     let outside = Temp::new();
     outside.write("outside.md", "outside\n");
