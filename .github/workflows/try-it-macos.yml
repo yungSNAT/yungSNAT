@@ -1,9 +1,10 @@
 name: try-it-macos
 
 # Runs each tool's try-it line from the README on macOS, after the install its
-# README gives for macOS: the Rust tools from source, as none publishes a macOS
-# build yet, and the skills through npx or a clone. Each line must appear in the README as
-# written here. On demand, and as a test of every change to the README or this file.
+# README gives for macOS: Alcuin and BigSister installed from source, HadesHelm
+# run via cargo in a clone, and the skills through npx or a clone. Each line
+# must appear in the README as written here. On demand, and as a test of every
+# change to the README or this file.
 on:
   workflow_dispatch:
   pull_request:
