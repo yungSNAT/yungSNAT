@@ -9,55 +9,75 @@
 
 <div align="center">
 
-[Start here](#start-here) · [Coding-agent tools](#coding-agent-tools) · [Documents, privacy and more](#documents-privacy-and-more) · [Releases](#latest-releases)
+[Start here](#start-here) · [Choose a tool](#choose-a-tool) · [Coding-agent tools](#coding-agent-tools) · [Writing, documents and privacy](#writing-documents-and-privacy) · [Install and verify](#install-and-verify) · [Releases](#latest-releases)
 
 [![VirusTotal lookup](.github/assets/badges/virustotal.svg)](https://www.virustotal.com/gui/home/search)
 
 </div>
 
-yungSNAT publishes free tools for coding agents, privacy and documents, mostly in Rust.
-These are personal projects. For professional projects, see [ryanduguid](https://github.com/ryanduguid).
+**yungSNAT** publishes 8 free, open source, local-first tools for coding agents, writing, PDF documents and Australian privacy, written mainly in Rust by [Ryan Duguid](https://github.com/ryanduguid). Every binary runs on your own machine with no hidden telemetry; browser tools run client-side in WebAssembly. These are personal open source projects. For Australian accounting software, see [ryanduguid](https://github.com/ryanduguid).
 
 ## Start here
 
-These 3 tools run coding agents, track token use and check prose.
+These 3 tools run autonomous coding agents without Python or Node.js, measure local token waste and lint Australian English prose.
 
-1. **[Reformed Agent](https://github.com/yungSNAT/reformed-agent)**: a Rust port of [Hermes Agent](https://github.com/NousResearch/hermes-agent), built on [Hermes Agent Ultra](https://github.com/sheawinkler/hermes-agent-ultra). It needs no Python or Node.js; tools that call another program, such as FFmpeg, still need that program. Unpack the archive for your system from the [v0.22.0 release](https://github.com/yungSNAT/reformed-agent/releases/tag/v0.22.0) and run `./hermes --version` and `./hermes tools list` in its folder: neither needs an API key.
-2. **[BigSister](https://github.com/yungSNAT/BigSister)**: shows where a coding agent spends its tokens, from the transcripts it saves on your machine. Install the [latest release](https://github.com/yungSNAT/BigSister/releases/latest), then run `bigsister all --sample` for a full report on built-in synthetic sessions before you read your own.
+1. **[Reformed Agent](https://github.com/yungSNAT/reformed-agent)**: a Rust port of [Hermes Agent](https://github.com/NousResearch/hermes-agent), built on [Hermes Agent Ultra](https://github.com/sheawinkler/hermes-agent-ultra). It ships as standalone binaries and needs no Python or Node.js runtime; tools that call an external program, such as FFmpeg, still need that program. Unpack the archive for your system from the [latest release](https://github.com/yungSNAT/reformed-agent/releases/latest) and run `./hermes --version` and `./hermes tools list` in its folder: neither needs an API key.
+2. **[BigSister](https://github.com/yungSNAT/BigSister)**: reports where a coding agent spends tokens and checks, directly from local transcripts without printing message text. Install the [latest release](https://github.com/yungSNAT/BigSister/releases/latest) or `brew install yungSNAT/tap/bigsister`, then run `bigsister all --sample` on built-in synthetic sessions before reading your own.
 3. **[Laconic](https://github.com/yungSNAT/Laconic)**: lints prose for Australian English house style and checks that an edit kept its facts. [Try it in your browser](https://yungsnat.github.io/Laconic/): your text never leaves the page.
 
-Star the tool you use, or follow this account for new releases.
+## Choose a tool
+
+| What you want to do | Tool |
+| --- | --- |
+| Run an autonomous coding agent in Rust without Python or Node.js | [Reformed Agent](https://github.com/yungSNAT/reformed-agent) |
+| Audit token waste from Claude Code, Codex, Antigravity or Copilot logs | [BigSister](https://github.com/yungSNAT/BigSister) |
+| Keep coding agents to the smallest verified diff with no bloat | [Puritanical](https://github.com/yungSNAT/Puritanical) |
+| Get a ChatGPT or OpenAI second-opinion code review via CLI or MCP | [Alcuin](https://github.com/yungSNAT/Alcuin) |
+| Lint prose in Australian English and verify edits keep facts | [Laconic](https://github.com/yungSNAT/Laconic) |
+| Prepare Australian Privacy Act data-broker requests from your own email | [HadesHelm](https://github.com/yungSNAT/HadesHelm) |
+| Read, edit, OCR and permanently redact PDFs offline in Rust | [PlutarchPages](https://github.com/yungSNAT/PlutarchPages) |
+| Create ASCII art, block lettering and animations in CLI or browser | [ApollinaireASCII](https://github.com/yungSNAT/ApollinaireASCII) |
 
 ## Coding-agent tools
 
 <p>
-<a href="https://github.com/yungSNAT/Puritanical"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset=".github/assets/cards/puritanical-phone-light.svg"><source media="(max-width: 600px)" srcset=".github/assets/cards/puritanical-phone.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/puritanical-light.svg"><img src=".github/assets/cards/puritanical.svg" width="49%" alt="Puritanical card: No accretions: the smallest correct change, verified."></picture></a>
-<a href="https://github.com/yungSNAT/Laconic"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset=".github/assets/cards/laconic-phone-light.svg"><source media="(max-width: 600px)" srcset=".github/assets/cards/laconic-phone.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/laconic-light.svg"><img src=".github/assets/cards/laconic.svg" width="49%" alt="Laconic card: Answer first. Built to keep facts. Australian English."></picture></a>
-</p>
-
-- [Puritanical](https://github.com/yungSNAT/Puritanical): the smallest correct change, verified. Rules and skills for 13 coding agents (including Claude Code, Codex and Gemini CLI), forked from Chisle. Try `node bin/install.js --only codex --dry-run` in a clone ([install](https://github.com/yungSNAT/Puritanical#install)), then drop `--dry-run` to install. [![Puritanical latest release](https://badgen.net/github/release/yungSNAT/Puritanical/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/Puritanical/releases/latest)
-- [Laconic](https://github.com/yungSNAT/Laconic): answer-first output and an AI-text humaniser in Australian English, for coding agents. Try `npx skills add yungSNAT/laconic --global --agent "*" --yes`. Or [check text in your browser](https://yungsnat.github.io/Laconic/). [![Laconic latest release](https://badgen.net/github/release/yungSNAT/Laconic/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/Laconic/releases/latest)
-
-<p>
-<a href="https://github.com/yungSNAT/Alcuin"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset=".github/assets/cards/alcuin-phone-light.svg"><source media="(max-width: 600px)" srcset=".github/assets/cards/alcuin-phone.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/alcuin-light.svg"><img src=".github/assets/cards/alcuin.svg" width="49%" alt="Alcuin card: Ask ChatGPT about your code; keep every answer."></picture></a>
+<a href="https://github.com/yungSNAT/reformed-agent"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset=".github/assets/cards/reformed-agent-phone-light.svg"><source media="(max-width: 600px)" srcset=".github/assets/cards/reformed-agent-phone.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/reformed-agent-light.svg"><img src=".github/assets/cards/reformed-agent.svg" width="49%" alt="Reformed Agent card: A Rust port of Hermes Agent that runs without Python or Node.js."></picture></a>
 <a href="https://github.com/yungSNAT/BigSister"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset=".github/assets/cards/bigsister-phone-light.svg"><source media="(max-width: 600px)" srcset=".github/assets/cards/bigsister-phone.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/bigsister-light.svg"><img src=".github/assets/cards/bigsister.svg" width="49%" alt="BigSister card: Find where your coding agent's tokens go, from its own transcripts."></picture></a>
 </p>
 
-- [Alcuin](https://github.com/yungSNAT/Alcuin): ask ChatGPT, or the OpenAI or Azure OpenAI API, about your source files from a CLI or MCP server, and keep each answer. Try `alcuin --dry-run summary --files-report -p "Review this module" --file src/lib.rs` ([install](https://github.com/yungSNAT/Alcuin#install)). [![Alcuin latest release](https://badgen.net/github/release/yungSNAT/Alcuin/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/Alcuin/releases/latest)
-- [BigSister](https://github.com/yungSNAT/BigSister): find where a coding agent's tokens go, from the transcripts Claude Code, Codex, pi, OpenCode, Gemini CLI, Qwen Code, Antigravity desktop and Cline save on your machine, plus OTLP/JSON traces. Try `bigsister all --sample` ([install](https://github.com/yungSNAT/BigSister#install)). [![BigSister latest release](https://badgen.net/github/release/yungSNAT/BigSister/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/BigSister/releases/latest)
-- [reformed-agent](https://github.com/yungSNAT/reformed-agent): a Rust-first autonomous agent runtime, from Hermes Agent Ultra. [![reformed-agent latest release](https://badgen.net/github/release/yungSNAT/reformed-agent/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/reformed-agent/releases/latest)
+<p>
+<a href="https://github.com/yungSNAT/Puritanical"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset=".github/assets/cards/puritanical-phone-light.svg"><source media="(max-width: 600px)" srcset=".github/assets/cards/puritanical-phone.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/puritanical-light.svg"><img src=".github/assets/cards/puritanical.svg" width="49%" alt="Puritanical card: No accretions: the smallest correct change, verified."></picture></a>
+<a href="https://github.com/yungSNAT/Alcuin"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset=".github/assets/cards/alcuin-phone-light.svg"><source media="(max-width: 600px)" srcset=".github/assets/cards/alcuin-phone.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/alcuin-light.svg"><img src=".github/assets/cards/alcuin.svg" width="49%" alt="Alcuin card: Ask ChatGPT about your code; keep every answer."></picture></a>
+</p>
 
-## Documents, privacy and more
+- [reformed-agent](https://github.com/yungSNAT/reformed-agent): autonomous coding-agent runtime written in Rust, ported from Hermes Agent via Hermes Agent Ultra. Includes CLI, TUI, MCP client and server, skills, cron automation and local desktop gateway with no Python or Node.js runtime required ([releases](https://github.com/yungSNAT/reformed-agent/releases/latest)). [![reformed-agent latest release](https://badgen.net/github/release/yungSNAT/reformed-agent/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/reformed-agent/releases/latest)
+- [BigSister](https://github.com/yungSNAT/BigSister): local token forensics for Claude Code, Codex, Antigravity desktop, Copilot VS Code, Copilot App, pi, OpenCode, Gemini CLI, Qwen Code, Cline and OTLP/JSON traces. Never prints message text and makes no network calls unless `--prices-update` is passed. Try `bigsister all --sample` ([install](https://github.com/yungSNAT/BigSister#install)). [![BigSister latest release](https://badgen.net/github/release/yungSNAT/BigSister/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/BigSister/releases/latest)
+- [Puritanical](https://github.com/yungSNAT/Puritanical): rules and skills for 13 coding agents (including Claude Code, Codex, Antigravity and Hermes Agent) that enforce the smallest verified change and block speculative bloat, forked from Chisle. Try `node bin/install.js --only codex --dry-run` in a clone ([install](https://github.com/yungSNAT/Puritanical#install)), then drop `--dry-run` to install. [![Puritanical latest release](https://badgen.net/github/release/yungSNAT/Puritanical/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/Puritanical/releases/latest)
+- [Alcuin](https://github.com/yungSNAT/Alcuin): Rust CLI and MCP server for asking ChatGPT, OpenAI or Azure OpenAI to review source files and saving each answer as a durable local session. Try `alcuin --dry-run summary --files-report -p "Review this module" --file src/lib.rs` ([install](https://github.com/yungSNAT/Alcuin#install)). [![Alcuin latest release](https://badgen.net/github/release/yungSNAT/Alcuin/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/Alcuin/releases/latest)
+
+## Writing, documents and privacy
 
 <p>
+<a href="https://github.com/yungSNAT/Laconic"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset=".github/assets/cards/laconic-phone-light.svg"><source media="(max-width: 600px)" srcset=".github/assets/cards/laconic-phone.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/laconic-light.svg"><img src=".github/assets/cards/laconic.svg" width="49%" alt="Laconic card: Answer first. Built to keep facts. Australian English."></picture></a>
 <a href="https://github.com/yungSNAT/HadesHelm"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset=".github/assets/cards/hadeshelm-phone-light.svg"><source media="(max-width: 600px)" srcset=".github/assets/cards/hadeshelm-phone.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/hadeshelm-light.svg"><img src=".github/assets/cards/hadeshelm.svg" width="49%" alt="HadesHelm card: Privacy Act requests to data brokers, sent by you."></picture></a>
 </p>
 
-- [HadesHelm](https://github.com/yungSNAT/HadesHelm): prepare Australian Privacy Act requests to data brokers, for you to send from your own mailbox, and track deadlines and replies. Try `cargo run --locked -- plan --pack start-here` in a clone ([install](https://github.com/yungSNAT/HadesHelm#install), [site](https://yungsnat.github.io/HadesHelm/)). [![HadesHelm latest release](https://badgen.net/github/release/yungSNAT/HadesHelm/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/HadesHelm/releases/latest)
-- [PlutarchPages](https://github.com/yungSNAT/PlutarchPages): a pure Rust PDF workbench, from PdfCraft. [![PlutarchPages latest release](https://badgen.net/github/release/yungSNAT/PlutarchPages/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/PlutarchPages/releases/latest)
-- [ApollinaireASCII](https://github.com/yungSNAT/ApollinaireASCII): a Rust library, CLI and browser editor for ASCII art, block lettering and animation, from RASCII. [Try the editor](https://yungsnat.github.io/ApollinaireASCII/). [![ApollinaireASCII latest release](https://badgen.net/github/release/yungSNAT/ApollinaireASCII/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/ApollinaireASCII/releases/latest)
+<p>
+<a href="https://github.com/yungSNAT/PlutarchPages"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset=".github/assets/cards/plutarchpages-phone-light.svg"><source media="(max-width: 600px)" srcset=".github/assets/cards/plutarchpages-phone.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/plutarchpages-light.svg"><img src=".github/assets/cards/plutarchpages.svg" width="49%" alt="PlutarchPages card: Read, organise and secure PDFs locally, in pure Rust."></picture></a>
+<a href="https://github.com/yungSNAT/ApollinaireASCII"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset=".github/assets/cards/apollinaireascii-phone-light.svg"><source media="(max-width: 600px)" srcset=".github/assets/cards/apollinaireascii-phone.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/apollinaireascii-light.svg"><img src=".github/assets/cards/apollinaireascii.svg" width="49%" alt="ApollinaireASCII card: Static art, lettering and animation in real ASCII text."></picture></a>
+</p>
 
-See [public forks and upstream contributions](https://github.com/yungSNAT/yungSNAT/blob/main/FORKS.md) for the directory listings and earlier proposals.
+- [Laconic](https://github.com/yungSNAT/Laconic): Australian English prose linter (`laconic-check`), fact-preserving edit verifier and AI writing skill for Claude Code, Codex, Antigravity and Hermes Agent. Try `npx skills add yungSNAT/laconic --global --agent "*" --yes`, or [check text in your browser](https://yungsnat.github.io/Laconic/). [![Laconic latest release](https://badgen.net/github/release/yungSNAT/Laconic/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/Laconic/releases/latest)
+- [HadesHelm](https://github.com/yungSNAT/HadesHelm): local-first Australian Privacy Act CLI (formerly GhostSoap) that prepares data-broker access, correction and removal requests for you to send from your own mailbox, tracks deadlines and replies, and exports tamper-evident OAIC escalation bundles. Try `cargo run --locked -- plan --pack start-here` in a clone ([install](https://github.com/yungSNAT/HadesHelm#install), [site](https://yungsnat.github.io/HadesHelm/)). [![HadesHelm latest release](https://badgen.net/github/release/yungSNAT/HadesHelm/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/HadesHelm/releases/latest)
+- [PlutarchPages](https://github.com/yungSNAT/PlutarchPages): pure Rust desktop PDF reader and editor for macOS, Windows, Linux, FreeBSD and the web, built on PdfCraft. Organises, splits, combines, OCRs and redacts PDFs locally without uploading documents ([downloads](https://github.com/yungSNAT/PlutarchPages/releases/latest)). [![PlutarchPages latest release](https://badgen.net/github/release/yungSNAT/PlutarchPages/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/PlutarchPages/releases/latest)
+- [ApollinaireASCII](https://github.com/yungSNAT/ApollinaireASCII): Rust library, CLI and WebAssembly browser editor for static ASCII art, block lettering and animations, built on RASCII. [Try the browser editor](https://yungsnat.github.io/ApollinaireASCII/). [![ApollinaireASCII latest release](https://badgen.net/github/release/yungSNAT/ApollinaireASCII/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/ApollinaireASCII/releases/latest)
+
+## Install and verify
+
+- **Homebrew (macOS and Linux):** tap once with `brew tap yungSNAT/tap`, then install `alcuin`, `bigsister` or `hadeshelm` (for example `brew install yungSNAT/tap/bigsister`).
+- **Prebuilt binaries:** each repository's latest release publishes archives for Linux, macOS and Windows alongside `SHA256SUMS`, SBOMs and signed GitHub provenance attestations where configured.
+- **No-install web tools:** [Laconic](https://yungsnat.github.io/Laconic/) and [ApollinaireASCII](https://yungsnat.github.io/ApollinaireASCII/) run locally in the browser via WebAssembly.
+- **Upstream contributions:** see [public forks and upstream contributions](https://github.com/yungSNAT/yungSNAT/blob/main/FORKS.md) for directory listings and earlier proposals.
 
 ## Latest releases
 
@@ -79,14 +99,14 @@ The latest published release from each project, newest first. [Release workflow]
 The most recently merged pull requests across the projects above, newest first. [Same workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml)
 
 <!-- activity:start -->
-- 10 Dec 2026: [reformed-agent #1003](https://github.com/yungSNAT/reformed-agent/pull/1003): feat\(tools\)\: add hardened Git checkpoint primitives \(T3C PR 09\)
-- 10 Dec 2026: [reformed-agent #1012](https://github.com/yungSNAT/reformed-agent/pull/1012): feat\(agent\)\: add durable subagent continuation, execution budgets and…
-- 10 Dec 2026: [reformed-agent #1005](https://github.com/yungSNAT/reformed-agent/pull/1005): feat\(auth\)\: add narrowing-only authorization grants and secret-safe…
-- 10 Dec 2026: [reformed-agent #1013](https://github.com/yungSNAT/reformed-agent/pull/1013): Cover terminal recovery, session resume and model selection
-- 10 Dec 2026: [BigSister #172](https://github.com/yungSNAT/BigSister/pull/172): feat\(adapters\)\: add Copilot VS Code and Copilot App SQLite adapters \(A2\)
-- 9 Dec 2026: [reformed-agent #1010](https://github.com/yungSNAT/reformed-agent/pull/1010): Cover browser commands and malformed DevTools replies
-- 9 Dec 2026: [reformed-agent #1000](https://github.com/yungSNAT/reformed-agent/pull/1000): feat\(telemetry\)\: emit OpenTelemetry GenAI semantic attributes on LLM and…
-- 9 Dec 2026: [reformed-agent #1002](https://github.com/yungSNAT/reformed-agent/pull/1002): feat\(handoff\)\: add pure deterministic budgeted handoff builder \(T3C-2\)
+- 11 Dec 2026: [reformed-agent #1056](https://github.com/yungSNAT/reformed-agent/pull/1056): ci\: split ready-only jobs into ci-ready.yml and narrow test-only macOS…
+- 11 Dec 2026: [reformed-agent #1046](https://github.com/yungSNAT/reformed-agent/pull/1046): test\(config\)\: close remaining line coverage gaps in hermes-config
+- 11 Dec 2026: [ApollinaireASCII #220](https://github.com/yungSNAT/ApollinaireASCII/pull/220): chore\(release\)\: prepare v0.6.0
+- 11 Dec 2026: [BigSister #174](https://github.com/yungSNAT/BigSister/pull/174): chore\(release\)\: prepare v0.6.0
+- 10 Dec 2026: [reformed-agent #1037](https://github.com/yungSNAT/reformed-agent/pull/1037): test\(tools\)\: cover remaining hermes-tools part A branches
+- 10 Dec 2026: [reformed-agent #1036](https://github.com/yungSNAT/reformed-agent/pull/1036): test\(tools\)\: cover remaining root hermes-tools branches
+- 10 Dec 2026: [reformed-agent #1050](https://github.com/yungSNAT/reformed-agent/pull/1050): test\(hermes-cli\)\: close line coverage gaps in sub-modules
+- 10 Dec 2026: [reformed-agent #1051](https://github.com/yungSNAT/reformed-agent/pull/1051): test\(hermes-cli\)\: close line coverage gaps in commands part C
 <!-- activity:end -->
 
 The banner's lettering and emblem are drawn from Cascadia Mono and Besley glyphs (SIL OFL 1.1).
