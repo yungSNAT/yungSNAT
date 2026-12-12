@@ -15,11 +15,11 @@
 
 </div>
 
-**yungSNAT** publishes 8 free, open source, local-first tools for coding agents, writing, PDF documents and Australian privacy, written mainly in Rust by [Ryan Duguid](https://github.com/ryanduguid). Every binary runs on your own machine with no hidden telemetry; browser tools run client-side in WebAssembly. These are personal open source projects. For Australian accounting software, see [ryanduguid](https://github.com/ryanduguid).
+**yungSNAT** publishes 8 free, open source, local-first tools for coding agents, writing, PDF documents and Australian privacy, written mainly in Rust by [Ryan Duguid](https://github.com/ryanduguid). Run the command line tools locally or try the writing and ASCII editors in your browser. Some features, such as model requests, use external services. For Australian accounting software, see [ryanduguid](https://github.com/ryanduguid).
 
 ## Start here
 
-These 3 tools run autonomous coding agents without Python or Node.js, measure local token waste and lint Australian English prose.
+Start with Reformed Agent to run a coding agent, BigSister to find wasted tokens or Laconic to check Australian English.
 
 1. **[Reformed Agent](https://github.com/yungSNAT/reformed-agent)**: a Rust port of [Hermes Agent](https://github.com/NousResearch/hermes-agent), built on [Hermes Agent Ultra](https://github.com/sheawinkler/hermes-agent-ultra). It ships as standalone binaries and needs no Python or Node.js runtime; tools that call an external program, such as FFmpeg, still need that program. Unpack the archive for your system from the [latest release](https://github.com/yungSNAT/reformed-agent/releases/latest) and run `./hermes --version` and `./hermes tools list` in its folder: neither needs an API key.
 2. **[BigSister](https://github.com/yungSNAT/BigSister)**: reports where a coding agent spends tokens and checks, directly from local transcripts without printing message text. Install the [latest release](https://github.com/yungSNAT/BigSister/releases/latest) or `brew install yungSNAT/tap/bigsister`, then run `bigsister all --sample` on built-in synthetic sessions before reading your own.
@@ -74,24 +74,24 @@ These 3 tools run autonomous coding agents without Python or Node.js, measure lo
 
 ## Install and verify
 
-- **Homebrew (macOS and Linux):** tap once with `brew tap yungSNAT/tap`, then install `alcuin`, `bigsister` or `hadeshelm` (for example `brew install yungSNAT/tap/bigsister`).
-- **Prebuilt binaries:** each repository's latest release publishes archives for Linux, macOS and Windows alongside `SHA256SUMS`, SBOMs and signed GitHub provenance attestations where configured.
-- **No-install web tools:** [Laconic](https://yungsnat.github.io/Laconic/) and [ApollinaireASCII](https://yungsnat.github.io/ApollinaireASCII/) run locally in the browser via WebAssembly.
-- **Upstream contributions:** see [public forks and upstream contributions](https://github.com/yungSNAT/yungSNAT/blob/main/FORKS.md) for directory listings and earlier proposals.
+- **Install with Homebrew** on macOS or Linux. Run `brew tap yungSNAT/tap` once, then install `alcuin`, `bigsister` or `hadeshelm`. For example, run `brew install yungSNAT/tap/bigsister`.
+- **Download a binary** from the [latest release](#latest-releases) for your tool. Check the operating system and architecture in the filename. Compare the SHA-256 digest of the download with its checksum file or manifest. Available installers and attestations vary by project.
+- **Try the browser tools** without installing anything. [Laconic](https://yungsnat.github.io/Laconic/) and [ApollinaireASCII](https://yungsnat.github.io/ApollinaireASCII/) run locally in the browser via WebAssembly.
+- **Browse [public forks and upstream contributions](https://github.com/yungSNAT/yungSNAT/blob/main/FORKS.md)** for directory listings and earlier proposals.
 
 ## Latest releases
 
 The latest published release from each project, newest first. [Release workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml)
 
 <!-- releases:start -->
-- 7 Dec 2026: [Laconic laconic-check-v0.9.0](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.9.0)
-- 6 Dec 2026: [BigSister v0.5.0](https://github.com/yungSNAT/BigSister/releases/tag/v0.5.0)
-- 6 Dec 2026: [HadesHelm v0.1.0](https://github.com/yungSNAT/HadesHelm/releases/tag/v0.1.0)
+- 12 Dec 2026: [Alcuin v0.3.1](https://github.com/yungSNAT/Alcuin/releases/tag/v0.3.1)
+- 12 Dec 2026: [HadesHelm v0.2.0](https://github.com/yungSNAT/HadesHelm/releases/tag/v0.2.0)
+- 12 Dec 2026: [Laconic laconic-check-v0.10.0](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.10.0)
+- 12 Dec 2026: [BigSister v0.6.1](https://github.com/yungSNAT/BigSister/releases/tag/v0.6.1)
+- 12 Dec 2026: [PlutarchPages v0.22.0](https://github.com/yungSNAT/PlutarchPages/releases/tag/v0.22.0)
+- 11 Dec 2026: [ApollinaireASCII v0.6.0](https://github.com/yungSNAT/ApollinaireASCII/releases/tag/v0.6.0)
 - 6 Dec 2026: [Puritanical v4.2.0](https://github.com/yungSNAT/Puritanical/releases/tag/v4.2.0)
-- 6 Dec 2026: [ApollinaireASCII v0.5.0](https://github.com/yungSNAT/ApollinaireASCII/releases/tag/v0.5.0)
-- 6 Dec 2026: [Alcuin v0.3.0](https://github.com/yungSNAT/Alcuin/releases/tag/v0.3.0)
 - 24 Nov 2026: [reformed-agent v0.22.0](https://github.com/yungSNAT/reformed-agent/releases/tag/v0.22.0)
-- 14 Nov 2026: [PlutarchPages v0.18.2](https://github.com/yungSNAT/PlutarchPages/releases/tag/v0.18.2)
 <!-- releases:end -->
 
 ## Recent work
@@ -99,14 +99,14 @@ The latest published release from each project, newest first. [Release workflow]
 The most recently merged pull requests across the projects above, newest first. [Same workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml)
 
 <!-- activity:start -->
-- 11 Dec 2026: [reformed-agent #1056](https://github.com/yungSNAT/reformed-agent/pull/1056): ci\: split ready-only jobs into ci-ready.yml and narrow test-only macOS…
-- 11 Dec 2026: [reformed-agent #1046](https://github.com/yungSNAT/reformed-agent/pull/1046): test\(config\)\: close remaining line coverage gaps in hermes-config
-- 11 Dec 2026: [ApollinaireASCII #220](https://github.com/yungSNAT/ApollinaireASCII/pull/220): chore\(release\)\: prepare v0.6.0
-- 11 Dec 2026: [BigSister #174](https://github.com/yungSNAT/BigSister/pull/174): chore\(release\)\: prepare v0.6.0
-- 10 Dec 2026: [reformed-agent #1037](https://github.com/yungSNAT/reformed-agent/pull/1037): test\(tools\)\: cover remaining hermes-tools part A branches
-- 10 Dec 2026: [reformed-agent #1036](https://github.com/yungSNAT/reformed-agent/pull/1036): test\(tools\)\: cover remaining root hermes-tools branches
-- 10 Dec 2026: [reformed-agent #1050](https://github.com/yungSNAT/reformed-agent/pull/1050): test\(hermes-cli\)\: close line coverage gaps in sub-modules
-- 10 Dec 2026: [reformed-agent #1051](https://github.com/yungSNAT/reformed-agent/pull/1051): test\(hermes-cli\)\: close line coverage gaps in commands part C
+- 12 Dec 2026: [ApollinaireASCII #224](https://github.com/yungSNAT/ApollinaireASCII/pull/224): Document all 15 Mermaid diagram types with a tested XY chart
+- 12 Dec 2026: [ApollinaireASCII #223](https://github.com/yungSNAT/ApollinaireASCII/pull/223): Update the Homebrew formula to v0.6.0 and fix Neovim extraction on…
+- 12 Dec 2026: [reformed-agent #1111](https://github.com/yungSNAT/reformed-agent/pull/1111): test\(cli\)\: close Wave 1I coverage misses in hermes-cli
+- 12 Dec 2026: [reformed-agent #1110](https://github.com/yungSNAT/reformed-agent/pull/1110): test\(workspace\)\: close Wave 1I coverage misses in gateway,…
+- 12 Dec 2026: [Alcuin #357](https://github.com/yungSNAT/Alcuin/pull/357): chore\(release\)\: prepare v0.3.1 and refresh install-action pin
+- 12 Dec 2026: [Laconic #283](https://github.com/yungSNAT/Laconic/pull/283): chore\(release\)\: prepare laconic-check v0.10.0
+- 12 Dec 2026: [HadesHelm #196](https://github.com/yungSNAT/HadesHelm/pull/196): chore\(release\)\: prepare v0.2.0 and pin release-policy v0.12.1
+- 12 Dec 2026: [BigSister #180](https://github.com/yungSNAT/BigSister/pull/180): chore\(release\)\: prepare v0.6.1 and pin release-policy v0.12.1
 <!-- activity:end -->
 
 The banner's lettering and emblem are drawn from Cascadia Mono and Besley glyphs (SIL OFL 1.1).
