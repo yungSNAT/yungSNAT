@@ -84,14 +84,14 @@ These 3 tools run autonomous coding agents without Python or Node.js, measure lo
 The latest published release from each project, newest first. [Release workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml)
 
 <!-- releases:start -->
-- 7 Dec 2026: [Laconic laconic-check-v0.9.0](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.9.0)
-- 6 Dec 2026: [BigSister v0.5.0](https://github.com/yungSNAT/BigSister/releases/tag/v0.5.0)
-- 6 Dec 2026: [HadesHelm v0.1.0](https://github.com/yungSNAT/HadesHelm/releases/tag/v0.1.0)
+- 12 Dec 2026: [Alcuin v0.3.1](https://github.com/yungSNAT/Alcuin/releases/tag/v0.3.1)
+- 12 Dec 2026: [HadesHelm v0.2.0](https://github.com/yungSNAT/HadesHelm/releases/tag/v0.2.0)
+- 12 Dec 2026: [Laconic laconic-check-v0.10.0](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.10.0)
+- 12 Dec 2026: [BigSister v0.6.1](https://github.com/yungSNAT/BigSister/releases/tag/v0.6.1)
+- 12 Dec 2026: [PlutarchPages v0.22.0](https://github.com/yungSNAT/PlutarchPages/releases/tag/v0.22.0)
+- 11 Dec 2026: [ApollinaireASCII v0.6.0](https://github.com/yungSNAT/ApollinaireASCII/releases/tag/v0.6.0)
 - 6 Dec 2026: [Puritanical v4.2.0](https://github.com/yungSNAT/Puritanical/releases/tag/v4.2.0)
-- 6 Dec 2026: [ApollinaireASCII v0.5.0](https://github.com/yungSNAT/ApollinaireASCII/releases/tag/v0.5.0)
-- 6 Dec 2026: [Alcuin v0.3.0](https://github.com/yungSNAT/Alcuin/releases/tag/v0.3.0)
 - 24 Nov 2026: [reformed-agent v0.22.0](https://github.com/yungSNAT/reformed-agent/releases/tag/v0.22.0)
-- 14 Nov 2026: [PlutarchPages v0.18.2](https://github.com/yungSNAT/PlutarchPages/releases/tag/v0.18.2)
 <!-- releases:end -->
 
 ## Recent work
@@ -99,14 +99,14 @@ The latest published release from each project, newest first. [Release workflow]
 The most recently merged pull requests across the projects above, newest first. [Same workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml)
 
 <!-- activity:start -->
-- 11 Dec 2026: [reformed-agent #1056](https://github.com/yungSNAT/reformed-agent/pull/1056): ci\: split ready-only jobs into ci-ready.yml and narrow test-only macOS…
-- 11 Dec 2026: [reformed-agent #1046](https://github.com/yungSNAT/reformed-agent/pull/1046): test\(config\)\: close remaining line coverage gaps in hermes-config
-- 11 Dec 2026: [ApollinaireASCII #220](https://github.com/yungSNAT/ApollinaireASCII/pull/220): chore\(release\)\: prepare v0.6.0
-- 11 Dec 2026: [BigSister #174](https://github.com/yungSNAT/BigSister/pull/174): chore\(release\)\: prepare v0.6.0
-- 10 Dec 2026: [reformed-agent #1037](https://github.com/yungSNAT/reformed-agent/pull/1037): test\(tools\)\: cover remaining hermes-tools part A branches
-- 10 Dec 2026: [reformed-agent #1036](https://github.com/yungSNAT/reformed-agent/pull/1036): test\(tools\)\: cover remaining root hermes-tools branches
-- 10 Dec 2026: [reformed-agent #1050](https://github.com/yungSNAT/reformed-agent/pull/1050): test\(hermes-cli\)\: close line coverage gaps in sub-modules
-- 10 Dec 2026: [reformed-agent #1051](https://github.com/yungSNAT/reformed-agent/pull/1051): test\(hermes-cli\)\: close line coverage gaps in commands part C
+- 12 Dec 2026: [Alcuin #357](https://github.com/yungSNAT/Alcuin/pull/357): chore\(release\)\: prepare v0.3.1 and refresh install-action pin
+- 12 Dec 2026: [Laconic #283](https://github.com/yungSNAT/Laconic/pull/283): chore\(release\)\: prepare laconic-check v0.10.0
+- 12 Dec 2026: [HadesHelm #196](https://github.com/yungSNAT/HadesHelm/pull/196): chore\(release\)\: prepare v0.2.0 and pin release-policy v0.12.1
+- 12 Dec 2026: [BigSister #180](https://github.com/yungSNAT/BigSister/pull/180): chore\(release\)\: prepare v0.6.1 and pin release-policy v0.12.1
+- 12 Dec 2026: [reformed-agent #1109](https://github.com/yungSNAT/reformed-agent/pull/1109): test\(windows\)\: close all 26 remaining Windows-only coverage misses
+- 12 Dec 2026: [reformed-agent #1106](https://github.com/yungSNAT/reformed-agent/pull/1106): fix\(agent\)\: harden Vertex AI OAuth, metadata, and single-flight token…
+- 12 Dec 2026: [reformed-agent #1108](https://github.com/yungSNAT/reformed-agent/pull/1108): chore\(release\)\: prepare v0.23.0
+- 12 Dec 2026: [BigSister #177](https://github.com/yungSNAT/BigSister/pull/177): docs\(benchmark\)\: publish post-#176 offline transcript scan benchmark
 <!-- activity:end -->
 
 The banner's lettering and emblem are drawn from Cascadia Mono and Besley glyphs (SIL OFL 1.1).
