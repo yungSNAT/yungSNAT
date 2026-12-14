@@ -85,14 +85,14 @@ Start with Reformed Agent to run a coding agent, BigSister to find wasted tokens
 The latest published release from each project, newest first. [Release workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml)
 
 <!-- releases:start -->
+- 13 Dec 2026: [Puritanical v4.2.2](https://github.com/yungSNAT/Puritanical/releases/tag/v4.2.2)
+- 13 Dec 2026: [HadesHelm v0.3.0](https://github.com/yungSNAT/HadesHelm/releases/tag/v0.3.0)
+- 13 Dec 2026: [reformed-agent v0.23.1](https://github.com/yungSNAT/reformed-agent/releases/tag/v0.23.1)
 - 12 Dec 2026: [Alcuin v0.3.1](https://github.com/yungSNAT/Alcuin/releases/tag/v0.3.1)
-- 12 Dec 2026: [HadesHelm v0.2.0](https://github.com/yungSNAT/HadesHelm/releases/tag/v0.2.0)
 - 12 Dec 2026: [Laconic laconic-check-v0.10.0](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.10.0)
 - 12 Dec 2026: [BigSister v0.6.1](https://github.com/yungSNAT/BigSister/releases/tag/v0.6.1)
 - 12 Dec 2026: [PlutarchPages v0.22.0](https://github.com/yungSNAT/PlutarchPages/releases/tag/v0.22.0)
 - 11 Dec 2026: [ApollinaireASCII v0.6.0](https://github.com/yungSNAT/ApollinaireASCII/releases/tag/v0.6.0)
-- 6 Dec 2026: [Puritanical v4.2.0](https://github.com/yungSNAT/Puritanical/releases/tag/v4.2.0)
-- 24 Nov 2026: [reformed-agent v0.22.0](https://github.com/yungSNAT/reformed-agent/releases/tag/v0.22.0)
 <!-- releases:end -->
 
 ## Recent work
@@ -100,14 +100,14 @@ The latest published release from each project, newest first. [Release workflow]
 The most recently merged pull requests across the projects above, newest first. [Same workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml)
 
 <!-- activity:start -->
-- 12 Dec 2026: [ApollinaireASCII #224](https://github.com/yungSNAT/ApollinaireASCII/pull/224): Document all 15 Mermaid diagram types with a tested XY chart
-- 12 Dec 2026: [ApollinaireASCII #223](https://github.com/yungSNAT/ApollinaireASCII/pull/223): Update the Homebrew formula to v0.6.0 and fix Neovim extraction on…
-- 12 Dec 2026: [reformed-agent #1111](https://github.com/yungSNAT/reformed-agent/pull/1111): test\(cli\)\: close Wave 1I coverage misses in hermes-cli
-- 12 Dec 2026: [reformed-agent #1110](https://github.com/yungSNAT/reformed-agent/pull/1110): test\(workspace\)\: close Wave 1I coverage misses in gateway,…
-- 12 Dec 2026: [Alcuin #357](https://github.com/yungSNAT/Alcuin/pull/357): chore\(release\)\: prepare v0.3.1 and refresh install-action pin
-- 12 Dec 2026: [Laconic #283](https://github.com/yungSNAT/Laconic/pull/283): chore\(release\)\: prepare laconic-check v0.10.0
-- 12 Dec 2026: [HadesHelm #196](https://github.com/yungSNAT/HadesHelm/pull/196): chore\(release\)\: prepare v0.2.0 and pin release-policy v0.12.1
-- 12 Dec 2026: [BigSister #180](https://github.com/yungSNAT/BigSister/pull/180): chore\(release\)\: prepare v0.6.1 and pin release-policy v0.12.1
+- 14 Dec 2026: [Laconic #293](https://github.com/yungSNAT/Laconic/pull/293): Add proofreading rules to laconic-check lint
+- 14 Dec 2026: [reformed-agent #1148](https://github.com/yungSNAT/reformed-agent/pull/1148): ci\: run the full test suite on Linux arm64
+- 14 Dec 2026: [reformed-agent #1146](https://github.com/yungSNAT/reformed-agent/pull/1146): fix\(agent\)\: point the truncated summary footer at the line the cut is on
+- 14 Dec 2026: [reformed-agent #1128](https://github.com/yungSNAT/reformed-agent/pull/1128): build\(photon\)\: clear the sidecar\'s 6 dependency alerts
+- 14 Dec 2026: [reformed-agent #1140](https://github.com/yungSNAT/reformed-agent/pull/1140): fix\(upstream-sync\)\: skip SQLite\'s checkpoint when a queue call closes…
+- 14 Dec 2026: [BigSister #186](https://github.com/yungSNAT/BigSister/pull/186): docs\(benchmark\)\: re-check the v0.6.1 release against both tools
+- 14 Dec 2026: [reformed-agent #1127](https://github.com/yungSNAT/reformed-agent/pull/1127): fix\(build\)\: keep the embedded revision fresh in linked worktrees
+- 14 Dec 2026: [reformed-agent #1137](https://github.com/yungSNAT/reformed-agent/pull/1137): ci\(release\)\: publish a signed multi-arch container image to GHCR
 <!-- activity:end -->
 
 The banner's lettering and emblem are drawn from Cascadia Mono and Besley glyphs (SIL OFL 1.1).
