@@ -13,7 +13,9 @@ on:
 permissions:
   contents: read
 
-concurrency: releases
+concurrency:
+  group: releases-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:
@@ -26,19 +28,21 @@ jobs:
       - name: Run the tool's tests
         run: cargo test --quiet --locked --manifest-path .github/tools/profile/Cargo.toml
       - name: Build the lists from the live API
+        # Scheduled and manual runs build both lists in the update job.
+        if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           profile=(cargo run --quiet --locked --manifest-path .github/tools/profile/Cargo.toml --)
           "${profile[@]}" releases README.md
-          # A permanent break in the recent work list fails a pull request; the
-          # daily run fails in the update job, after the release list commits.
           "${profile[@]}" activity README.md || [ "$GITHUB_EVENT_NAME" != pull_request ]
           git diff -- README.md
 
   update:
     needs: test
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    # Only writers share a queue. Each rebuilds the lists from current main.
+    concurrency: releases
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

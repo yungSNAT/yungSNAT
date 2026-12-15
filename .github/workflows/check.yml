@@ -5,11 +5,16 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Recheck generated release rows even in weeks without a push to main.
   schedule:
     - cron: '43 6 * * 3'
 
 permissions:
   contents: read
+
+concurrency:
+  group: check-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
