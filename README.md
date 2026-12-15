@@ -82,13 +82,13 @@ Start with Reformed Agent to run a coding agent, BigSister to find wasted tokens
 The latest published release from each project, newest first. [Release workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml)
 
 <!-- releases:start -->
-- 13 Dec 2026: [Puritanical v4.2.2](https://github.com/yungSNAT/Puritanical/releases/tag/v4.2.2)
+- 15 Dec 2026: [BigSister v0.7.0](https://github.com/yungSNAT/BigSister/releases/tag/v0.7.0)
+- 15 Dec 2026: [PlutarchPages v0.22.1](https://github.com/yungSNAT/PlutarchPages/releases/tag/v0.22.1)
+- 15 Dec 2026: [ApollinaireASCII v0.7.0](https://github.com/yungSNAT/ApollinaireASCII/releases/tag/v0.7.0)
+- 15 Dec 2026: [Puritanical v4.3.0](https://github.com/yungSNAT/Puritanical/releases/tag/v4.3.0)
+- 14 Dec 2026: [reformed-agent v0.24.0](https://github.com/yungSNAT/reformed-agent/releases/tag/v0.24.0)
+- 14 Dec 2026: [Laconic laconic-check-v0.11.0](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.11.0)
 - 13 Dec 2026: [HadesHelm v0.3.0](https://github.com/yungSNAT/HadesHelm/releases/tag/v0.3.0)
-- 13 Dec 2026: [reformed-agent v0.23.1](https://github.com/yungSNAT/reformed-agent/releases/tag/v0.23.1)
-- 12 Dec 2026: [Laconic laconic-check-v0.10.0](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.10.0)
-- 12 Dec 2026: [BigSister v0.6.1](https://github.com/yungSNAT/BigSister/releases/tag/v0.6.1)
-- 12 Dec 2026: [PlutarchPages v0.22.0](https://github.com/yungSNAT/PlutarchPages/releases/tag/v0.22.0)
-- 11 Dec 2026: [ApollinaireASCII v0.6.0](https://github.com/yungSNAT/ApollinaireASCII/releases/tag/v0.6.0)
 <!-- releases:end -->
 
 ## Recent work
@@ -96,14 +96,14 @@ The latest published release from each project, newest first. [Release workflow]
 The most recently merged pull requests across the projects above, newest first. [Same workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml)
 
 <!-- activity:start -->
-- 14 Dec 2026: [Laconic #293](https://github.com/yungSNAT/Laconic/pull/293): Add proofreading rules to laconic-check lint
-- 14 Dec 2026: [reformed-agent #1148](https://github.com/yungSNAT/reformed-agent/pull/1148): ci\: run the full test suite on Linux arm64
-- 14 Dec 2026: [reformed-agent #1146](https://github.com/yungSNAT/reformed-agent/pull/1146): fix\(agent\)\: point the truncated summary footer at the line the cut is on
-- 14 Dec 2026: [reformed-agent #1128](https://github.com/yungSNAT/reformed-agent/pull/1128): build\(photon\)\: clear the sidecar\'s 6 dependency alerts
-- 14 Dec 2026: [reformed-agent #1140](https://github.com/yungSNAT/reformed-agent/pull/1140): fix\(upstream-sync\)\: skip SQLite\'s checkpoint when a queue call closes…
-- 14 Dec 2026: [BigSister #186](https://github.com/yungSNAT/BigSister/pull/186): docs\(benchmark\)\: re-check the v0.6.1 release against both tools
-- 14 Dec 2026: [reformed-agent #1127](https://github.com/yungSNAT/reformed-agent/pull/1127): fix\(build\)\: keep the embedded revision fresh in linked worktrees
-- 14 Dec 2026: [reformed-agent #1137](https://github.com/yungSNAT/reformed-agent/pull/1137): ci\(release\)\: publish a signed multi-arch container image to GHCR
+- 15 Dec 2026: [reformed-agent #1230](https://github.com/yungSNAT/reformed-agent/pull/1230): refactor\(agent\)\: unify blocking and streaming agent loops into shared…
+- 15 Dec 2026: [Puritanical #97](https://github.com/yungSNAT/Puritanical/pull/97): feat\(installer\)\: wire optional native Rust hooks and add PORTING.md
+- 15 Dec 2026: [reformed-agent #1247](https://github.com/yungSNAT/reformed-agent/pull/1247): docs\(readme\)\: remove literal sudo prefixes from package-manager examples
+- 15 Dec 2026: [reformed-agent #1232](https://github.com/yungSNAT/reformed-agent/pull/1232): feat\(cli\)\: add deepseek-v4.1-flash-1214 to OpenRouter and Nous curated…
+- 15 Dec 2026: [HadesHelm #229](https://github.com/yungSNAT/HadesHelm/pull/229): chore\(release\)\: prepare v0.3.1
+- 15 Dec 2026: [Laconic #303](https://github.com/yungSNAT/Laconic/pull/303): Keep attached qualifiers when checking names in preserve and diff
+- 15 Dec 2026: [PlutarchPages #356](https://github.com/yungSNAT/PlutarchPages/pull/356): chore\(release\)\: bump workspace version to 0.23.0
+- 15 Dec 2026: [reformed-agent #1246](https://github.com/yungSNAT/reformed-agent/pull/1246): chore\(security\)\: static-scanner allowlist hygiene, shell-free git…
 <!-- activity:end -->
 
 The banner's lettering and emblem are drawn from Cascadia Mono and Besley glyphs (SIL OFL 1.1).
