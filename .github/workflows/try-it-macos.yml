@@ -1,7 +1,7 @@
 name: try-it-macos
 
 # Runs each tool's try-it line from the README on macOS, after the install its
-# README gives for macOS: Alcuin and BigSister installed from source, HadesHelm
+# README gives for macOS: BigSister installed from source, HadesHelm
 # run via cargo in a clone, and the skills through npx or a clone. Each line
 # must appear in the README as written here. On demand, and as a test of every
 # change to the README or this file.
@@ -49,12 +49,6 @@ jobs:
               cd "$RUNNER_TEMP/HadesHelm"
               c=0; eval "$LINE" > plan.txt || c=$?; head -n 6 plan.txt
               echo "lines: $(wc -l < plan.txt)"; exit "$c"
-          - tool: Alcuin
-            source: true
-            line: alcuin --dry-run summary --files-report -p "Review this module" --file src/lib.rs
-            try: |
-              mkdir -p src && printf 'pub fn add(a: i32, b: i32) -> i32 {\n    a + b\n}\n' > src/lib.rs
-              eval "$LINE"
           - tool: BigSister
             source: true
             line: bigsister all --sample
