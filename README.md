@@ -16,7 +16,7 @@
 
 </div>
 
-**yungSNAT** publishes 8 free, open source, local-first tools for coding agents, writing, PDF documents and Australian privacy, written mainly in Rust by [Ryan Duguid](https://github.com/ryanduguid). Run the command line tools locally or try the writing and ASCII editors in your browser. Some features, such as model requests, use external services. For Australian accounting software, see [ryanduguid](https://github.com/ryanduguid).
+**yungSNAT** publishes 7 free, open source, local-first tools for coding agents, writing, PDF documents and Australian privacy, written mainly in Rust by [Ryan Duguid](https://github.com/ryanduguid). Run the command line tools locally or try the writing and ASCII editors in your browser. Some features, such as model requests, use external services. For Australian accounting software, see [ryanduguid](https://github.com/ryanduguid).
 
 ## Start here
 
@@ -33,7 +33,6 @@ Start with Reformed Agent to run a coding agent, BigSister to find wasted tokens
 | Run an autonomous coding agent in Rust without Python or Node.js | [Reformed Agent](https://github.com/yungSNAT/reformed-agent) |
 | Audit token waste from Claude Code, Codex, Antigravity or Copilot logs | [BigSister](https://github.com/yungSNAT/BigSister) |
 | Keep coding agents to the smallest verified diff with no bloat | [Puritanical](https://github.com/yungSNAT/Puritanical) |
-| Get a ChatGPT or OpenAI second-opinion code review via CLI or MCP | [Alcuin](https://github.com/yungSNAT/Alcuin) |
 | Lint prose in Australian English and verify edits keep facts | [Laconic](https://github.com/yungSNAT/Laconic) |
 | Prepare Australian Privacy Act data-broker requests from your own email | [HadesHelm](https://github.com/yungSNAT/HadesHelm) |
 | Read, edit, OCR and permanently redact PDFs offline in Rust | [PlutarchPages](https://github.com/yungSNAT/PlutarchPages) |
@@ -48,13 +47,11 @@ Start with Reformed Agent to run a coding agent, BigSister to find wasted tokens
 
 <p>
 <a href="https://github.com/yungSNAT/Puritanical"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset=".github/assets/cards/puritanical-phone-light.svg"><source media="(max-width: 600px)" srcset=".github/assets/cards/puritanical-phone.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/puritanical-light.svg"><img src=".github/assets/cards/puritanical.svg" width="49%" alt="Puritanical card: No accretions: the smallest correct change, verified."></picture></a>
-<a href="https://github.com/yungSNAT/Alcuin"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset=".github/assets/cards/alcuin-phone-light.svg"><source media="(max-width: 600px)" srcset=".github/assets/cards/alcuin-phone.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/alcuin-light.svg"><img src=".github/assets/cards/alcuin.svg" width="49%" alt="Alcuin card: Ask ChatGPT about your code; keep every answer."></picture></a>
 </p>
 
 - [reformed-agent](https://github.com/yungSNAT/reformed-agent): autonomous coding-agent runtime written in Rust, ported from Hermes Agent via Hermes Agent Ultra. Includes CLI, TUI, MCP client and server, skills, cron automation and local desktop gateway with no Python or Node.js runtime required ([releases](https://github.com/yungSNAT/reformed-agent/releases/latest)). [![reformed-agent latest release](https://badgen.net/github/release/yungSNAT/reformed-agent/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/reformed-agent/releases/latest)
 - [BigSister](https://github.com/yungSNAT/BigSister): local token forensics for Claude Code, Codex, Antigravity desktop, Copilot VS Code, Copilot App, pi, OpenCode, Gemini CLI, Qwen Code, Cline and OTLP/JSON traces. Never prints message text and makes no network calls unless `--prices-update` is passed. Try `bigsister all --sample` ([install](https://github.com/yungSNAT/BigSister#install)). [![BigSister latest release](https://badgen.net/github/release/yungSNAT/BigSister/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/BigSister/releases/latest)
 - [Puritanical](https://github.com/yungSNAT/Puritanical): rules and skills for 13 coding agents (including Claude Code, Codex, Antigravity and Hermes Agent) that enforce the smallest verified change and block speculative bloat, forked from Chisle. Try `node bin/install.js --only codex --dry-run` in a clone ([install](https://github.com/yungSNAT/Puritanical#install)), then drop `--dry-run` to install. [![Puritanical latest release](https://badgen.net/github/release/yungSNAT/Puritanical/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/Puritanical/releases/latest)
-- [Alcuin](https://github.com/yungSNAT/Alcuin): Rust CLI and MCP server for asking ChatGPT, OpenAI or Azure OpenAI to review source files and saving each answer as a durable local session. Try `alcuin --dry-run summary --files-report -p "Review this module" --file src/lib.rs` ([install](https://github.com/yungSNAT/Alcuin#install)). [![Alcuin latest release](https://badgen.net/github/release/yungSNAT/Alcuin/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/Alcuin/releases/latest)
 
 ## Writing, documents and privacy
 
@@ -75,7 +72,7 @@ Start with Reformed Agent to run a coding agent, BigSister to find wasted tokens
 
 ## Install and verify
 
-- **Install with Homebrew** on macOS or Linux. Run `brew tap yungSNAT/tap` once, then install `alcuin`, `bigsister` or `hadeshelm`. For example, run `brew install yungSNAT/tap/bigsister`.
+- **Install with Homebrew** on macOS or Linux. Run `brew tap yungSNAT/tap` once, then install `bigsister`, `hadeshelm` or `laconic-check`. For example, run `brew install yungSNAT/tap/bigsister`.
 - **Download a binary** from the [latest release](#latest-releases) for your tool. Check the operating system and architecture in the filename. Compare the SHA-256 digest of the download with its checksum file or manifest. Available installers and attestations vary by project.
 - **Try the browser tools** without installing anything. [Laconic](https://yungsnat.github.io/Laconic/) and [ApollinaireASCII](https://yungsnat.github.io/ApollinaireASCII/) run locally in the browser via WebAssembly.
 - **Browse [public forks and upstream contributions](https://github.com/yungSNAT/yungSNAT/blob/main/FORKS.md)** for directory listings and earlier proposals.
@@ -88,7 +85,6 @@ The latest published release from each project, newest first. [Release workflow]
 - 13 Dec 2026: [Puritanical v4.2.2](https://github.com/yungSNAT/Puritanical/releases/tag/v4.2.2)
 - 13 Dec 2026: [HadesHelm v0.3.0](https://github.com/yungSNAT/HadesHelm/releases/tag/v0.3.0)
 - 13 Dec 2026: [reformed-agent v0.23.1](https://github.com/yungSNAT/reformed-agent/releases/tag/v0.23.1)
-- 12 Dec 2026: [Alcuin v0.3.1](https://github.com/yungSNAT/Alcuin/releases/tag/v0.3.1)
 - 12 Dec 2026: [Laconic laconic-check-v0.10.0](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.10.0)
 - 12 Dec 2026: [BigSister v0.6.1](https://github.com/yungSNAT/BigSister/releases/tag/v0.6.1)
 - 12 Dec 2026: [PlutarchPages v0.22.0](https://github.com/yungSNAT/PlutarchPages/releases/tag/v0.22.0)
