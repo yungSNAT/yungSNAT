@@ -25,7 +25,7 @@ jobs:
         run: |
           rustup component add llvm-tools-preview
           archive="$RUNNER_TEMP/cargo-llvm-cov.tar.gz"
-          curl -fsSL --proto-redir '=https' --retry 3 'https://github.com/taiki-e/cargo-llvm-cov/releases/download/v0.9.3/cargo-llvm-cov-x86_64-unknown-linux-gnu.tar.gz' -o "$archive"
+          curl --proto '=https' --proto-redir '=https' -fsSL --retry 3 'https://github.com/taiki-e/cargo-llvm-cov/releases/download/v0.9.3/cargo-llvm-cov-x86_64-unknown-linux-gnu.tar.gz' -o "$archive"
           printf '%s  %s\n' 101c2f4e78b964ee777cec857550d8d55d317547d9b7cc9aaff2245bd2046e17 "$archive" | sha256sum --check
           tar -xzf "$archive" -C "$HOME/.cargo/bin" cargo-llvm-cov
       - name: Run the tests with coverage
