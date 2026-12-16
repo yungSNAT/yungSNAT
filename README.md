@@ -82,13 +82,13 @@ Start with Reformed Agent to run a coding agent, BigSister to find wasted tokens
 The latest published release from each project, newest first. [Release workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml)
 
 <!-- releases:start -->
+- 16 Dec 2026: [reformed-agent v0.25.0](https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.0)
+- 16 Dec 2026: [Laconic laconic-check-v0.12.0](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.12.0)
+- 15 Dec 2026: [Puritanical v4.4.0](https://github.com/yungSNAT/Puritanical/releases/tag/v4.4.0)
+- 15 Dec 2026: [PlutarchPages v0.23.0](https://github.com/yungSNAT/PlutarchPages/releases/tag/v0.23.0)
+- 15 Dec 2026: [HadesHelm v0.3.1](https://github.com/yungSNAT/HadesHelm/releases/tag/v0.3.1)
 - 15 Dec 2026: [BigSister v0.7.0](https://github.com/yungSNAT/BigSister/releases/tag/v0.7.0)
-- 15 Dec 2026: [PlutarchPages v0.22.1](https://github.com/yungSNAT/PlutarchPages/releases/tag/v0.22.1)
 - 15 Dec 2026: [ApollinaireASCII v0.7.0](https://github.com/yungSNAT/ApollinaireASCII/releases/tag/v0.7.0)
-- 15 Dec 2026: [Puritanical v4.3.0](https://github.com/yungSNAT/Puritanical/releases/tag/v4.3.0)
-- 14 Dec 2026: [reformed-agent v0.24.0](https://github.com/yungSNAT/reformed-agent/releases/tag/v0.24.0)
-- 14 Dec 2026: [Laconic laconic-check-v0.11.0](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.11.0)
-- 13 Dec 2026: [HadesHelm v0.3.0](https://github.com/yungSNAT/HadesHelm/releases/tag/v0.3.0)
 <!-- releases:end -->
 
 ## Recent work
@@ -96,14 +96,14 @@ The latest published release from each project, newest first. [Release workflow]
 The most recently merged pull requests across the projects above, newest first. [Same workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml)
 
 <!-- activity:start -->
-- 15 Dec 2026: [reformed-agent #1230](https://github.com/yungSNAT/reformed-agent/pull/1230): refactor\(agent\)\: unify blocking and streaming agent loops into shared…
-- 15 Dec 2026: [Puritanical #97](https://github.com/yungSNAT/Puritanical/pull/97): feat\(installer\)\: wire optional native Rust hooks and add PORTING.md
-- 15 Dec 2026: [reformed-agent #1247](https://github.com/yungSNAT/reformed-agent/pull/1247): docs\(readme\)\: remove literal sudo prefixes from package-manager examples
-- 15 Dec 2026: [reformed-agent #1232](https://github.com/yungSNAT/reformed-agent/pull/1232): feat\(cli\)\: add deepseek-v4.1-flash-1214 to OpenRouter and Nous curated…
-- 15 Dec 2026: [HadesHelm #229](https://github.com/yungSNAT/HadesHelm/pull/229): chore\(release\)\: prepare v0.3.1
-- 15 Dec 2026: [Laconic #303](https://github.com/yungSNAT/Laconic/pull/303): Keep attached qualifiers when checking names in preserve and diff
-- 15 Dec 2026: [PlutarchPages #356](https://github.com/yungSNAT/PlutarchPages/pull/356): chore\(release\)\: bump workspace version to 0.23.0
-- 15 Dec 2026: [reformed-agent #1246](https://github.com/yungSNAT/reformed-agent/pull/1246): chore\(security\)\: static-scanner allowlist hygiene, shell-free git…
+- 16 Dec 2026: [PlutarchPages #368](https://github.com/yungSNAT/PlutarchPages/pull/368): Test form event limits and click-only requests
+- 16 Dec 2026: [PlutarchPages #366](https://github.com/yungSNAT/PlutarchPages/pull/366): Test document commands, form handling and platform fallbacks
+- 16 Dec 2026: [reformed-agent #1302](https://github.com/yungSNAT/reformed-agent/pull/1302): chore\(release\)\: prepare v0.25.0 and check every image before publication
+- 16 Dec 2026: [PlutarchPages #362](https://github.com/yungSNAT/PlutarchPages/pull/362): Resolve indirect PDF image dimensions in page and reading order
+- 16 Dec 2026: [reformed-agent #1290](https://github.com/yungSNAT/reformed-agent/pull/1290): Read queued gateway replies after the owner closes on macOS
+- 16 Dec 2026: [PlutarchPages #364](https://github.com/yungSNAT/PlutarchPages/pull/364): Test form data, document checks and redaction edge cases
+- 16 Dec 2026: [reformed-agent #1264](https://github.com/yungSNAT/reformed-agent/pull/1264): fix\(ci\)\: keep mutation shards within the job budget
+- 16 Dec 2026: [Laconic #313](https://github.com/yungSNAT/Laconic/pull/313): Update ICU case mapping and keep the Python 3.15 evaluation results
 <!-- activity:end -->
 
 The banner's lettering and emblem are drawn from Cascadia Mono and Besley glyphs (SIL OFL 1.1).
