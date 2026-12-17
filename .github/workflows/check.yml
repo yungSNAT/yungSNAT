@@ -5,11 +5,17 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Recheck generated release rows even in weeks without a push to main.
   schedule:
     - cron: '43 6 * * 3'
 
 permissions:
   contents: read
+  attestations: read
+
+concurrency:
+  group: check-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
@@ -28,3 +34,24 @@ jobs:
         run: cargo test --quiet --locked --manifest-path .github/tools/profile/Cargo.toml
       - name: Check README.md and llms.txt
         run: cargo run --quiet --locked --manifest-path .github/tools/profile/Cargo.toml -- check
+      - name: Test the README commands against the latest Reformed Agent release
+        if: runner.os == 'Linux' && github.event_name != 'push'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          grep -Fq "\`./reformed --version\` and \`./reformed tools list\`" README.md
+          repo=yungSNAT/reformed-agent
+          archive=reformed-agent-linux-x86_64.tar.gz
+          cd "$(mktemp -d)"
+          tag=$(gh api "repos/$repo/releases/latest" --jq .tag_name)
+          [[ "$tag" == v[0-9]* ]]
+          gh release download "$tag" --repo "$repo" --pattern "$archive"
+          gh attestation verify "$archive" --repo "$repo" \
+            --signer-workflow "$repo/.github/workflows/release.yml" --source-ref "refs/tags/$tag"
+          unset GH_TOKEN
+          tar -xzf "$archive" reformed
+          ./reformed --version
+          ./reformed tools list > tools.txt
+          test -s tools.txt

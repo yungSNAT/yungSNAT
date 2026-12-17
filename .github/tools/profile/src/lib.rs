@@ -4,7 +4,8 @@
 //! the recent work list, `check [ROOT]` validates README.md, llms.txt and
 //! FORKS.md, and `changelog-line` backs the changelog-line action.
 
-use std::io::Write;
+use std::fs;
+use std::io::{self, Write};
 use std::path::Path;
 use std::process::Command;
 
@@ -167,7 +168,7 @@ pub fn update_section(
     build: &mut BuildList,
 ) -> u8 {
     let shown = readme.display();
-    let Ok(text) = std::fs::read(readme) else {
+    let Ok(text) = fs::read(readme) else {
         writeln!(err, "::error::Could not read {shown}.").ok();
         return 2;
     };
@@ -189,12 +190,37 @@ pub fn update_section(
         Err(code) => return code,
     };
     if let Some(new) = replace_section(&text, start, end, &list)
-        && let Err(e) = std::fs::write(readme, new)
+        && let Err(e) = replace_readme(readme, &text, &new)
     {
         writeln!(err, "::error::Could not write {shown}: {e}").ok();
         return 1;
     }
     0
+}
+
+fn replace_readme(path: &Path, original: &[u8], new: &[u8]) -> io::Result<()> {
+    let metadata = path.symlink_metadata()?;
+    if !metadata.is_file() || metadata.permissions().readonly() {
+        return Err(io::Error::other("expected a writable regular file"));
+    }
+    // One sibling per destination serialises the content check and replacement.
+    let mut pending = path.as_os_str().to_owned();
+    pending.push(".profile.tmp");
+    let mut file = fs::File::create_new(&pending)?;
+    let result = (|| {
+        file.set_permissions(metadata.permissions())?;
+        file.write_all(new)?;
+        file.sync_all()?;
+        drop(file);
+        if fs::read(path)? != original {
+            return Err(io::Error::other("file changed during refresh"));
+        }
+        fs::rename(&pending, path)
+    })();
+    if result.is_err() {
+        let _ = fs::remove_file(pending);
+    }
+    result
 }
 
 fn is_name_byte(b: u8) -> bool {

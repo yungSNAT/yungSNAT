@@ -454,6 +454,96 @@ fn every_release_unpublished_empties_the_list() {
     );
 }
 
+#[test]
+fn a_refresh_replaces_the_readme_without_truncating_the_old_file() {
+    let t = Temp::new();
+    readme(&t, END_AFTER);
+    let old = t.read("README.md");
+    std::fs::hard_link(t.path("README.md"), t.path("previous")).unwrap();
+    expect(
+        &t,
+        &mut Stub::new(),
+        0,
+        "atomic refresh",
+        Some(&want_list()),
+    );
+    assert_eq!(t.read("previous"), old);
+    assert_eq!(std::fs::read_dir(&t.0).unwrap().count(), 2);
+}
+
+#[test]
+fn a_refresh_leaves_an_existing_temporary_file_alone() {
+    let t = Temp::new();
+    readme(&t, END_AFTER);
+    let pending = "README.md.profile.tmp";
+    t.write(pending, "other write");
+    expect(&t, &mut Stub::new(), 1, "staging file already exists", None);
+    assert_eq!(t.read(pending), "other write");
+}
+
+#[test]
+fn only_one_writer_can_refresh_the_same_snapshot() {
+    let t = Temp::new();
+    readme(&t, END_AFTER);
+    let ready = std::sync::Barrier::new(2);
+    let refresh = |line: &str| {
+        profile::update_section(
+            &t.path("README.md"),
+            profile::releases::START,
+            profile::releases::END,
+            &mut Vec::new(),
+            &mut |_, _| {
+                ready.wait();
+                Ok(vec![line.into()])
+            },
+        )
+    };
+    let winner = std::thread::scope(|scope| {
+        let first = scope.spawn(|| refresh("First list"));
+        let second = refresh("Second list");
+        match (first.join().unwrap(), second) {
+            (0, 1) => "First list",
+            (1, 0) => "Second list",
+            codes => panic!("unexpected refresh results {codes:?}"),
+        }
+    });
+    assert!(t.read("README.md").contains(winner));
+    assert_eq!(std::fs::read_dir(&t.0).unwrap().count(), 1);
+}
+
+#[cfg(unix)]
+#[test]
+fn a_refresh_does_not_replace_a_symlink_or_write_through_it() {
+    let t = Temp::new();
+    readme(&t, END_AFTER);
+    std::fs::rename(t.path("README.md"), t.path("target")).unwrap();
+    std::os::unix::fs::symlink("target", t.path("README.md")).unwrap();
+    expect(&t, &mut Stub::new(), 1, "symlink", None);
+    assert!(t.path("README.md").is_symlink());
+}
+
+#[test]
+fn a_refresh_preserves_an_edit_made_while_fetching_the_list() {
+    let t = Temp::new();
+    readme(&t, END_AFTER);
+    let old = t.read("README.md");
+    let mut err = Vec::new();
+    let code = profile::update_section(
+        &t.path("README.md"),
+        profile::releases::START,
+        profile::releases::END,
+        &mut err,
+        &mut |_, _| {
+            t.append("README.md", "New edit");
+            Ok(vec!["New list".into()])
+        },
+    );
+    assert_eq!(code, 1);
+    assert!(String::from_utf8(err).unwrap().contains("Could not write"));
+    assert_eq!(t.read("README.md"), format!("{old}New edit"));
+    assert_eq!(std::fs::read_dir(&t.0).unwrap().count(), 1);
+}
+
 #[cfg(unix)]
 #[test]
 fn a_readme_that_cannot_be_written_fails() {
