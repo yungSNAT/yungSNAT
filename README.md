@@ -82,13 +82,13 @@ Start with Reformed Agent to run a coding agent, BigSister to find wasted tokens
 The latest published release from each project, newest first. [Release workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml)
 
 <!-- releases:start -->
-- 13 Dec 2026: [Puritanical v4.2.2](https://github.com/yungSNAT/Puritanical/releases/tag/v4.2.2)
-- 13 Dec 2026: [HadesHelm v0.3.0](https://github.com/yungSNAT/HadesHelm/releases/tag/v0.3.0)
-- 13 Dec 2026: [reformed-agent v0.23.1](https://github.com/yungSNAT/reformed-agent/releases/tag/v0.23.1)
-- 12 Dec 2026: [Laconic laconic-check-v0.10.0](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.10.0)
-- 12 Dec 2026: [BigSister v0.6.1](https://github.com/yungSNAT/BigSister/releases/tag/v0.6.1)
-- 12 Dec 2026: [PlutarchPages v0.22.0](https://github.com/yungSNAT/PlutarchPages/releases/tag/v0.22.0)
-- 11 Dec 2026: [ApollinaireASCII v0.6.0](https://github.com/yungSNAT/ApollinaireASCII/releases/tag/v0.6.0)
+- 17 Dec 2026: [Puritanical v4.4.1](https://github.com/yungSNAT/Puritanical/releases/tag/v4.4.1)
+- 17 Dec 2026: [Laconic laconic-check-v0.12.1](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.12.1)
+- 17 Dec 2026: [reformed-agent v0.25.2](https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.2)
+- 15 Dec 2026: [PlutarchPages v0.23.0](https://github.com/yungSNAT/PlutarchPages/releases/tag/v0.23.0)
+- 15 Dec 2026: [HadesHelm v0.3.1](https://github.com/yungSNAT/HadesHelm/releases/tag/v0.3.1)
+- 15 Dec 2026: [BigSister v0.7.0](https://github.com/yungSNAT/BigSister/releases/tag/v0.7.0)
+- 15 Dec 2026: [ApollinaireASCII v0.7.0](https://github.com/yungSNAT/ApollinaireASCII/releases/tag/v0.7.0)
 <!-- releases:end -->
 
 ## Recent work
@@ -96,14 +96,14 @@ The latest published release from each project, newest first. [Release workflow]
 The most recently merged pull requests across the projects above, newest first. [Same workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml)
 
 <!-- activity:start -->
-- 14 Dec 2026: [Laconic #293](https://github.com/yungSNAT/Laconic/pull/293): Add proofreading rules to laconic-check lint
-- 14 Dec 2026: [reformed-agent #1148](https://github.com/yungSNAT/reformed-agent/pull/1148): ci\: run the full test suite on Linux arm64
-- 14 Dec 2026: [reformed-agent #1146](https://github.com/yungSNAT/reformed-agent/pull/1146): fix\(agent\)\: point the truncated summary footer at the line the cut is on
-- 14 Dec 2026: [reformed-agent #1128](https://github.com/yungSNAT/reformed-agent/pull/1128): build\(photon\)\: clear the sidecar\'s 6 dependency alerts
-- 14 Dec 2026: [reformed-agent #1140](https://github.com/yungSNAT/reformed-agent/pull/1140): fix\(upstream-sync\)\: skip SQLite\'s checkpoint when a queue call closes…
-- 14 Dec 2026: [BigSister #186](https://github.com/yungSNAT/BigSister/pull/186): docs\(benchmark\)\: re-check the v0.6.1 release against both tools
-- 14 Dec 2026: [reformed-agent #1127](https://github.com/yungSNAT/reformed-agent/pull/1127): fix\(build\)\: keep the embedded revision fresh in linked worktrees
-- 14 Dec 2026: [reformed-agent #1137](https://github.com/yungSNAT/reformed-agent/pull/1137): ci\(release\)\: publish a signed multi-arch container image to GHCR
+- 17 Dec 2026: [Puritanical #108](https://github.com/yungSNAT/Puritanical/pull/108): chore\(release\)\: prepare v4.4.1
+- 17 Dec 2026: [Puritanical #104](https://github.com/yungSNAT/Puritanical/pull/104): test\: isolate missing tools from the Windows search path
+- 17 Dec 2026: [Laconic #321](https://github.com/yungSNAT/Laconic/pull/321): chore\(release\)\: prepare laconic-check v0.12.1
+- 17 Dec 2026: [ApollinaireASCII #233](https://github.com/yungSNAT/ApollinaireASCII/pull/233): ci\: install cargo-fuzz from the verified Linux release
+- 17 Dec 2026: [Puritanical #107](https://github.com/yungSNAT/Puritanical/pull/107): fix\(installer\)\: report existing project rules as skipped in --dry-run
+- 17 Dec 2026: [Puritanical #106](https://github.com/yungSNAT/Puritanical/pull/106): fix\(windows\)\: keep shipped PowerShell scripts pure ASCII
+- 17 Dec 2026: [Laconic #320](https://github.com/yungSNAT/Laconic/pull/320): fix\(lint\)\: recognise WHATWG --!\> HTML comment closing markers
+- 17 Dec 2026: [ApollinaireASCII #240](https://github.com/yungSNAT/ApollinaireASCII/pull/240): docs\: align README table Mermaid diagram count with 19 supported kinds
 <!-- activity:end -->
 
 The banner's lettering and emblem are drawn from Cascadia Mono and Besley glyphs (SIL OFL 1.1).
