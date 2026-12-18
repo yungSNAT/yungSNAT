@@ -96,14 +96,14 @@ The latest published release from each project, newest first. [Release workflow]
 The most recently merged pull requests across the projects above, newest first. [Same workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml)
 
 <!-- activity:start -->
-- 17 Dec 2026: [Puritanical #108](https://github.com/yungSNAT/Puritanical/pull/108): chore\(release\)\: prepare v4.4.1
-- 17 Dec 2026: [Puritanical #104](https://github.com/yungSNAT/Puritanical/pull/104): test\: isolate missing tools from the Windows search path
-- 17 Dec 2026: [Laconic #321](https://github.com/yungSNAT/Laconic/pull/321): chore\(release\)\: prepare laconic-check v0.12.1
-- 17 Dec 2026: [ApollinaireASCII #233](https://github.com/yungSNAT/ApollinaireASCII/pull/233): ci\: install cargo-fuzz from the verified Linux release
-- 17 Dec 2026: [Puritanical #107](https://github.com/yungSNAT/Puritanical/pull/107): fix\(installer\)\: report existing project rules as skipped in --dry-run
-- 17 Dec 2026: [Puritanical #106](https://github.com/yungSNAT/Puritanical/pull/106): fix\(windows\)\: keep shipped PowerShell scripts pure ASCII
-- 17 Dec 2026: [Laconic #320](https://github.com/yungSNAT/Laconic/pull/320): fix\(lint\)\: recognise WHATWG --!\> HTML comment closing markers
-- 17 Dec 2026: [ApollinaireASCII #240](https://github.com/yungSNAT/ApollinaireASCII/pull/240): docs\: align README table Mermaid diagram count with 19 supported kinds
+- 18 Dec 2026: [reformed-agent #1277](https://github.com/yungSNAT/reformed-agent/pull/1277): refactor\(gateway\)\: expose 35 source files to mutation testing
+- 17 Dec 2026: [ApollinaireASCII #242](https://github.com/yungSNAT/ApollinaireASCII/pull/242): fix\(diagram\)\: handle quoted delimiters and \<br\> labels, with punctuation…
+- 17 Dec 2026: [Puritanical #109](https://github.com/yungSNAT/Puritanical/pull/109): docs\(readme\)\: add OpenSSF Best Practices badge
+- 17 Dec 2026: [Laconic #322](https://github.com/yungSNAT/Laconic/pull/322): docs\(readme\)\: add OpenSSF Best Practices badge
+- 17 Dec 2026: [BigSister #209](https://github.com/yungSNAT/BigSister/pull/209): feat\(cache\)\: classify cache rebuild reasons and track median warm-read…
+- 17 Dec 2026: [HadesHelm #236](https://github.com/yungSNAT/HadesHelm/pull/236): docs\(readme\)\: add OpenSSF Best Practices badge
+- 17 Dec 2026: [BigSister #208](https://github.com/yungSNAT/BigSister/pull/208): docs\: add CONTRIBUTING.md and OpenSSF Best Practices badge
+- 17 Dec 2026: [ApollinaireASCII #241](https://github.com/yungSNAT/ApollinaireASCII/pull/241): docs\(readme\)\: add OpenSSF Best Practices badge
 <!-- activity:end -->
 
 The banner's lettering and emblem are drawn from Cascadia Mono and Besley glyphs (SIL OFL 1.1).
