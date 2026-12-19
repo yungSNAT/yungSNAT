@@ -287,6 +287,29 @@ fn release_markers_and_rows() {
 }
 
 #[test]
+fn llms_release_links_match_the_release_list() {
+    let url = "https://github.com/yungSNAT/Antifragile/releases/tag/v1.0.0";
+    let cases = [
+        (0, "the listed release passes", format!("\nSee [v1.0.0]({url}).\n")),
+        (0, "a query, fragment or full stop is ignored", format!("\nSee {url}#notes or {url}?x=1. Also <{url}>.\n")),
+        (0, "a release link in code or a fence is ignored", "\n`https://github.com/yungSNAT/Antifragile/releases/tag/v0.9.0`\n```\nhttps://github.com/yungSNAT/Antifragile/releases/tag/v0.9.0\n```\n".into()),
+        (1, "an older release fails", "\nSee https://github.com/yungSNAT/Antifragile/releases/tag/v0.9.0.\n".into()),
+        (1, "a release of an unlisted repository fails", "\n- [OldFork](https://github.com/yungSNAT/OldFork/releases/tag/v2.0.0)\n".into()),
+    ];
+    for (code, name, llms) in cases {
+        let t = site();
+        t.append("llms.txt", &llms);
+        let out = expect(&t, code, name);
+        if code == 1 {
+            assert!(
+                out.contains("is not in README.md's release list."),
+                "{name}: {out}"
+            );
+        }
+    }
+}
+
+#[test]
 fn missing_files_exit_2() {
     let t = site();
     std::fs::remove_file(t.path("llms.txt")).unwrap();
