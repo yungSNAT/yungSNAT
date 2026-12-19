@@ -4,7 +4,8 @@
 //! Rows marked '(archived)' are skipped without querying the API; a repository
 //! that also has an unmarked row is still listed.
 //! A listed repository with no published release is named on stderr and left
-//! out; any other API failure stops the run before the README is written.
+//! out. If none has one, or any other API failure occurs, the run stops before
+//! the README is written.
 
 use std::io::Write;
 use std::path::Path;
@@ -21,6 +22,14 @@ pub fn run(readme: &Path, gh: &mut dyn FnMut(&[String]) -> GhOutput, err: &mut d
             rows.push(fetch(name, gh, err)?);
         }
         let mut rows: Vec<String> = rows.into_iter().flatten().collect();
+        if rows.is_empty() {
+            writeln!(
+                err,
+                "::error::No listed repository has a published release."
+            )
+            .ok();
+            return Err(1);
+        }
         rows.sort_unstable_by(|a, b| b.as_bytes().cmp(a.as_bytes()));
         rows.iter().map(|row| format_row(row, err)).collect()
     })

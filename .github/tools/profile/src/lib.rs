@@ -102,7 +102,7 @@ pub fn contains(hay: &[u8], needle: &[u8]) -> bool {
 }
 
 /// The lines between the markers, carriage returns removed.
-fn section(text: &[u8], start: &str, end: &str) -> Vec<Vec<u8>> {
+pub(crate) fn section(text: &[u8], start: &str, end: &str) -> Vec<Vec<u8>> {
     let mut inside = false;
     let mut got = Vec::new();
     for line in lines(text).into_iter().map(strip_cr) {

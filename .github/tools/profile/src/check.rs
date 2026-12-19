@@ -3,6 +3,7 @@
 //! 2. Every relative link, self-repo blob/main link, image/srcset path and
 //!    internal #fragment anchor target exists.
 //! 3. README.md and llms.txt stay in parity in both directions.
+//! 4. Every release llms.txt links appears in README.md's release list.
 
 use std::io::Write;
 use std::path::Path;
@@ -10,7 +11,7 @@ use std::path::Path;
 pub use crate::anchors::has_anchor;
 use crate::links::check_links;
 pub use crate::links::link_targets;
-use crate::{bullet_repos, lines, markers_ok, releases, strip_cr};
+use crate::{bullet_repos, lines, markers_ok, releases, section, strip_cr};
 
 const REPO_URL: &[u8] = b"https://github.com/yungSNAT/";
 
@@ -68,6 +69,21 @@ pub fn run(root: &Path, out: &mut dyn Write, err: &mut dyn Write) -> u8 {
     }
     // 3. README.md and llms.txt list matching repositories in both directions.
     parity(readme, llms, &mut report);
+    // 4. Every release llms.txt links is the one the README's release list shows.
+    let listed: Vec<_> = section(readme, releases::START, releases::END)
+        .iter()
+        .flat_map(|line| release_urls(line))
+        .collect();
+    for (lineno, line) in unfenced(llms) {
+        for url in release_urls(&strip_code(line)) {
+            if !listed.contains(&url) {
+                report.fail(&format!(
+                    "llms.txt:{lineno}: {} is not in README.md's release list.",
+                    text(&url)
+                ));
+            }
+        }
+    }
 
     if report.failures > 0 {
         return 1;
@@ -304,6 +320,35 @@ pub(crate) fn repo_urls(s: &[u8]) -> Vec<&[u8]> {
         at = start + n;
     }
     names
+}
+
+/// Each 'https://github.com/yungSNAT/<repo>/releases/tag/<tag>' URL in `s`,
+/// without its query, fragment or sentence-ending '.' or ','.
+fn release_urls(s: &[u8]) -> Vec<Vec<u8>> {
+    let mut urls = Vec::new();
+    let mut at = 0;
+    while let Some(i) = find(&s[at..], REPO_URL) {
+        let start = at + i;
+        let n = s[start..]
+            .iter()
+            .take_while(|&&b| !b.is_ascii_whitespace() && !b"()<>[]\"'?#".contains(&b))
+            .count();
+        let url = &s[start..start + n];
+        let end = url
+            .iter()
+            .rposition(|&b| b != b'.' && b != b',')
+            .map_or(0, |e| e + 1);
+        let repo = url[REPO_URL.len()..]
+            .iter()
+            .take_while(|&&b| is_word(b) || b == b'.')
+            .count();
+        let rest = url[..end].get(REPO_URL.len() + repo..);
+        if repo > 0 && rest.is_some_and(|r| r.starts_with(b"/releases/tag/")) {
+            urls.push(url[..end].to_vec());
+        }
+        at = start + n;
+    }
+    urls
 }
 
 pub(crate) fn add_name(list: &mut Vec<String>, raw: &[u8]) {

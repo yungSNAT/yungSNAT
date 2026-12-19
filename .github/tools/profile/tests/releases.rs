@@ -438,19 +438,18 @@ fn readme_shape() {
 }
 
 #[test]
-fn every_release_unpublished_empties_the_list() {
+fn every_release_unpublished_fails_and_keeps_the_list() {
     let t = Temp::new();
     let mut stub = Stub::new();
+    readme(&t, END_AFTER);
+    expect(&t, &mut stub, 0, "a good list", Some(&want_list()));
     for name in ["Old", "New"] {
         stub.set(name, "404");
     }
-    readme(&t, END_AFTER);
-    expect(
-        &t,
-        &mut stub,
-        0,
-        "no releases",
-        Some("Latest releases.\n<!-- releases:start -->\n<!-- releases:end -->\nAfter."),
+    let out = expect(&t, &mut stub, 1, "no releases fails", Some(&want_list()));
+    assert!(
+        out.contains("::error::No listed repository has a published release."),
+        "{out}"
     );
 }
 
