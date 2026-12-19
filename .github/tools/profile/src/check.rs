@@ -11,7 +11,7 @@ use std::path::Path;
 pub use crate::anchors::has_anchor;
 use crate::links::check_links;
 pub use crate::links::link_targets;
-use crate::{bullet_repos, lines, markers_ok, releases, strip_cr};
+use crate::{bullet_repos, lines, markers_ok, releases, section, strip_cr};
 
 const REPO_URL: &[u8] = b"https://github.com/yungSNAT/";
 
@@ -70,15 +70,10 @@ pub fn run(root: &Path, out: &mut dyn Write, err: &mut dyn Write) -> u8 {
     // 3. README.md and llms.txt list matching repositories in both directions.
     parity(readme, llms, &mut report);
     // 4. Every release llms.txt links is the one the README's release list shows.
-    let mut listed = Vec::new();
-    let mut inside = false;
-    for line in lines(readme).into_iter().map(strip_cr) {
-        if line == releases::START.as_bytes() || line == releases::END.as_bytes() {
-            inside = line == releases::START.as_bytes();
-        } else if inside {
-            listed.extend(release_urls(line));
-        }
-    }
+    let listed: Vec<_> = section(readme, releases::START, releases::END)
+        .iter()
+        .flat_map(|line| release_urls(line))
+        .collect();
     for (lineno, line) in unfenced(llms) {
         for url in release_urls(&strip_code(line)) {
             if !listed.contains(&url) {
@@ -343,7 +338,12 @@ fn release_urls(s: &[u8]) -> Vec<Vec<u8>> {
             .iter()
             .rposition(|&b| b != b'.' && b != b',')
             .map_or(0, |e| e + 1);
-        if find(&url[..end], b"/releases/tag/").is_some() {
+        let repo = url[REPO_URL.len()..]
+            .iter()
+            .take_while(|&&b| is_word(b) || b == b'.')
+            .count();
+        let rest = url[..end].get(REPO_URL.len() + repo..);
+        if repo > 0 && rest.is_some_and(|r| r.starts_with(b"/releases/tag/")) {
             urls.push(url[..end].to_vec());
         }
         at = start + n;
