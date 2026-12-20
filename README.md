@@ -82,12 +82,12 @@ Start with Reformed Agent to run a coding agent, BigSister to find wasted tokens
 The latest published release from each project, newest first. [Release workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml)
 
 <!-- releases:start -->
+- 19 Dec 2026: [BigSister v0.8.0](https://github.com/yungSNAT/BigSister/releases/tag/v0.8.0)
+- 19 Dec 2026: [Laconic laconic-check-v0.13.0](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.13.0)
+- 19 Dec 2026: [HadesHelm v0.4.0](https://github.com/yungSNAT/HadesHelm/releases/tag/v0.4.0)
 - 17 Dec 2026: [Puritanical v4.4.1](https://github.com/yungSNAT/Puritanical/releases/tag/v4.4.1)
-- 17 Dec 2026: [Laconic laconic-check-v0.12.1](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.12.1)
 - 17 Dec 2026: [reformed-agent v0.25.2](https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.2)
 - 15 Dec 2026: [PlutarchPages v0.23.0](https://github.com/yungSNAT/PlutarchPages/releases/tag/v0.23.0)
-- 15 Dec 2026: [HadesHelm v0.3.1](https://github.com/yungSNAT/HadesHelm/releases/tag/v0.3.1)
-- 15 Dec 2026: [BigSister v0.7.0](https://github.com/yungSNAT/BigSister/releases/tag/v0.7.0)
 - 15 Dec 2026: [ApollinaireASCII v0.7.0](https://github.com/yungSNAT/ApollinaireASCII/releases/tag/v0.7.0)
 <!-- releases:end -->
 
@@ -96,14 +96,14 @@ The latest published release from each project, newest first. [Release workflow]
 The most recently merged pull requests across the projects above, newest first. [Same workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml)
 
 <!-- activity:start -->
-- 18 Dec 2026: [PlutarchPages #414](https://github.com/yungSNAT/PlutarchPages/pull/414): fix\(xfa,external\)\: cap per-event resetData scans and require absolute…
-- 18 Dec 2026: [reformed-agent #1361](https://github.com/yungSNAT/reformed-agent/pull/1361): feat\(desktop\)\: connect Tauri v2 desktop to loopback gateway with session…
-- 18 Dec 2026: [reformed-agent #1368](https://github.com/yungSNAT/reformed-agent/pull/1368): feat\(gateway\)\: add Discord resume snapshots and Slack title validation…
-- 18 Dec 2026: [PlutarchPages #412](https://github.com/yungSNAT/PlutarchPages/pull/412): redact\: cap saved graphics-state depth, drop whitespace-only text clips,…
-- 18 Dec 2026: [reformed-agent #1343](https://github.com/yungSNAT/reformed-agent/pull/1343): feat\(tools\)\: wire write-receipt crash recovery into tool dispatch
-- 18 Dec 2026: [reformed-agent #1347](https://github.com/yungSNAT/reformed-agent/pull/1347): fix\(tools,http\)\: preserve Windows MSIX Git in code execution and verify…
-- 18 Dec 2026: [reformed-agent #1348](https://github.com/yungSNAT/reformed-agent/pull/1348): fix\(tools\)\: harden text\_to\_speech output\_path against symlink escapes…
-- 18 Dec 2026: [reformed-agent #1356](https://github.com/yungSNAT/reformed-agent/pull/1356): feat\(desktop\)\: add Tauri v2 Phase 1 standalone shell and CI workflow
+- 19 Dec 2026: [BigSister #216](https://github.com/yungSNAT/BigSister/pull/216): chore\(release\)\: prepare v0.8.0
+- 19 Dec 2026: [PlutarchPages #416](https://github.com/yungSNAT/PlutarchPages/pull/416): test\(ui-egui\)\: wait for the full-screen page raster by state, not by…
+- 19 Dec 2026: [reformed-agent #1364](https://github.com/yungSNAT/reformed-agent/pull/1364): perf\(tools\)\: switch ToolRegistry lock to RwLock and keep policy counters…
+- 19 Dec 2026: [reformed-agent #1424](https://github.com/yungSNAT/reformed-agent/pull/1424): fix\(agent\)\: isolate inherited credentials by origin on…
+- 19 Dec 2026: [PlutarchPages #415](https://github.com/yungSNAT/PlutarchPages/pull/415): ci\(sonar\)\: pin import-coverage workflow to 5e8e3e04
+- 19 Dec 2026: [HadesHelm #240](https://github.com/yungSNAT/HadesHelm/pull/240): ci\(sonar\)\: pin import-coverage workflow to 5e8e3e04
+- 19 Dec 2026: [Puritanical #115](https://github.com/yungSNAT/Puritanical/pull/115): ci\(sonar\)\: pin import-coverage workflow to 5e8e3e04
+- 19 Dec 2026: [ApollinaireASCII #244](https://github.com/yungSNAT/ApollinaireASCII/pull/244): ci\(sonar\)\: pin import-coverage workflow to 5e8e3e04
 <!-- activity:end -->
 
 The banner's lettering and emblem are drawn from Cascadia Mono and Besley glyphs (SIL OFL 1.1).
