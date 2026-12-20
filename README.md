@@ -11,7 +11,6 @@
 
 [Start here](#start-here) · [Choose a tool](#choose-a-tool) · [Coding-agent tools](#coding-agent-tools) · [Writing, documents and privacy](#writing-documents-and-privacy) · [Install and verify](#install-and-verify) · [Releases](#latest-releases)
 
-[![VirusTotal lookup](.github/assets/badges/virustotal.svg)](https://www.virustotal.com/gui/home/search)
 [![Mutation score (profile anchors)](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FyungSNAT%2FyungSNAT%2Fmain%2F.github%2Fmutation-score%2Fbadge.json)](.github/mutation-score/report.md)
 
 </div>
@@ -82,13 +81,13 @@ Start with Reformed Agent to run a coding agent, BigSister to find wasted tokens
 The latest published release from each project, newest first. [Release workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml)
 
 <!-- releases:start -->
-- 19 Dec 2026: [BigSister v0.8.0](https://github.com/yungSNAT/BigSister/releases/tag/v0.8.0)
-- 19 Dec 2026: [Laconic laconic-check-v0.13.0](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.13.0)
-- 19 Dec 2026: [HadesHelm v0.4.0](https://github.com/yungSNAT/HadesHelm/releases/tag/v0.4.0)
-- 17 Dec 2026: [Puritanical v4.4.1](https://github.com/yungSNAT/Puritanical/releases/tag/v4.4.1)
+- 20 Dec 2026: [ApollinaireASCII v0.10.0](https://github.com/yungSNAT/ApollinaireASCII/releases/tag/v0.10.0)
+- 20 Dec 2026: [PlutarchPages v0.24.0](https://github.com/yungSNAT/PlutarchPages/releases/tag/v0.24.0)
+- 20 Dec 2026: [HadesHelm v0.5.0](https://github.com/yungSNAT/HadesHelm/releases/tag/v0.5.0)
+- 20 Dec 2026: [BigSister v0.9.0](https://github.com/yungSNAT/BigSister/releases/tag/v0.9.0)
+- 20 Dec 2026: [Laconic laconic-check-v0.14.0](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.14.0)
+- 20 Dec 2026: [Puritanical v4.5.0](https://github.com/yungSNAT/Puritanical/releases/tag/v4.5.0)
 - 17 Dec 2026: [reformed-agent v0.25.2](https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.2)
-- 15 Dec 2026: [PlutarchPages v0.23.0](https://github.com/yungSNAT/PlutarchPages/releases/tag/v0.23.0)
-- 15 Dec 2026: [ApollinaireASCII v0.7.0](https://github.com/yungSNAT/ApollinaireASCII/releases/tag/v0.7.0)
 <!-- releases:end -->
 
 ## Recent work
@@ -96,14 +95,14 @@ The latest published release from each project, newest first. [Release workflow]
 The most recently merged pull requests across the projects above, newest first. [Same workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml)
 
 <!-- activity:start -->
-- 19 Dec 2026: [BigSister #216](https://github.com/yungSNAT/BigSister/pull/216): chore\(release\)\: prepare v0.8.0
-- 19 Dec 2026: [PlutarchPages #416](https://github.com/yungSNAT/PlutarchPages/pull/416): test\(ui-egui\)\: wait for the full-screen page raster by state, not by…
-- 19 Dec 2026: [reformed-agent #1364](https://github.com/yungSNAT/reformed-agent/pull/1364): perf\(tools\)\: switch ToolRegistry lock to RwLock and keep policy counters…
-- 19 Dec 2026: [reformed-agent #1424](https://github.com/yungSNAT/reformed-agent/pull/1424): fix\(agent\)\: isolate inherited credentials by origin on…
-- 19 Dec 2026: [PlutarchPages #415](https://github.com/yungSNAT/PlutarchPages/pull/415): ci\(sonar\)\: pin import-coverage workflow to 5e8e3e04
-- 19 Dec 2026: [HadesHelm #240](https://github.com/yungSNAT/HadesHelm/pull/240): ci\(sonar\)\: pin import-coverage workflow to 5e8e3e04
-- 19 Dec 2026: [Puritanical #115](https://github.com/yungSNAT/Puritanical/pull/115): ci\(sonar\)\: pin import-coverage workflow to 5e8e3e04
-- 19 Dec 2026: [ApollinaireASCII #244](https://github.com/yungSNAT/ApollinaireASCII/pull/244): ci\(sonar\)\: pin import-coverage workflow to 5e8e3e04
+- 20 Dec 2026: [reformed-agent #1414](https://github.com/yungSNAT/reformed-agent/pull/1414): docs\(website\)\: add structured metadata, llms.txt and accounting guide
+- 20 Dec 2026: [reformed-agent #1426](https://github.com/yungSNAT/reformed-agent/pull/1426): fix\(mcp\)\: keep loopback HTTPS off proxies and bound SSE replies and…
+- 20 Dec 2026: [Puritanical #121](https://github.com/yungSNAT/Puritanical/pull/121): fix\(filters\)\: read spaced grep paths and ANSI-C quotes correctly
+- 20 Dec 2026: [reformed-agent #1268](https://github.com/yungSNAT/reformed-agent/pull/1268): Share cloud browser commands, provider forwarding and route scoring
+- 20 Dec 2026: [PlutarchPages #420](https://github.com/yungSNAT/PlutarchPages/pull/420): docs\(release\)\: describe the tag, release branch and draft sequence…
+- 20 Dec 2026: [reformed-agent #1434](https://github.com/yungSNAT/reformed-agent/pull/1434): fix\(skills\)\: refuse linked skill and usage files, keep unreadable…
+- 20 Dec 2026: [BigSister #223](https://github.com/yungSNAT/BigSister/pull/223): fix\(polls\)\: read Start-Sleep as sleep and a raised timeout after a…
+- 20 Dec 2026: [reformed-agent #1473](https://github.com/yungSNAT/reformed-agent/pull/1473): refactor\: return Result directly so mutation testing reaches these…
 <!-- activity:end -->
 
 The banner's lettering and emblem are drawn from Cascadia Mono and Besley glyphs (SIL OFL 1.1).
