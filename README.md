@@ -11,7 +11,6 @@
 
 [Start here](#start-here) · [Choose a tool](#choose-a-tool) · [Coding-agent tools](#coding-agent-tools) · [Writing, documents and privacy](#writing-documents-and-privacy) · [Install and verify](#install-and-verify) · [Releases](#latest-releases)
 
-[![VirusTotal lookup](.github/assets/badges/virustotal.svg)](https://www.virustotal.com/gui/home/search)
 [![Mutation score (profile anchors)](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FyungSNAT%2FyungSNAT%2Fmain%2F.github%2Fmutation-score%2Fbadge.json)](.github/mutation-score/report.md)
 
 </div>
@@ -72,38 +71,38 @@ Start with Reformed Agent to run a coding agent, BigSister to find wasted tokens
 
 ## Install and verify
 
-- **Install with Homebrew** on macOS or Linux. Run `brew tap yungSNAT/tap` once, then install `bigsister`, `hadeshelm` or `laconic-check`. For example, run `brew install yungSNAT/tap/bigsister`.
+- **Install with Homebrew** on macOS or Linux. Run `brew tap yungSNAT/tap` once, then install `apollinaire`, `bigsister`, `hadeshelm`, `laconic-check` or `reformed-agent`. For example, run `brew install yungSNAT/tap/bigsister`.
 - **Download a binary** from the [latest release](#latest-releases) for your tool. Check the operating system and architecture in the filename. Compare the SHA-256 digest of the download with its checksum file or manifest. Available installers and attestations vary by project.
 - **Try the browser tools** without installing anything. [Laconic](https://yungsnat.github.io/Laconic/) and [ApollinaireASCII](https://yungsnat.github.io/ApollinaireASCII/) run locally in the browser via WebAssembly.
 - **Browse [public forks and upstream contributions](https://github.com/yungSNAT/yungSNAT/blob/main/FORKS.md)** for directory listings and earlier proposals.
 
 ## Latest releases
 
-The latest published release from each project, newest first. [Release workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml)
+Each project’s latest release at the last profile refresh, newest first. The [daily workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml) proposes updates to both lists.
 
 <!-- releases:start -->
-- 19 Dec 2026: [BigSister v0.8.0](https://github.com/yungSNAT/BigSister/releases/tag/v0.8.0)
-- 19 Dec 2026: [Laconic laconic-check-v0.13.0](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.13.0)
-- 19 Dec 2026: [HadesHelm v0.4.0](https://github.com/yungSNAT/HadesHelm/releases/tag/v0.4.0)
-- 17 Dec 2026: [Puritanical v4.4.1](https://github.com/yungSNAT/Puritanical/releases/tag/v4.4.1)
+- 21 Dec 2026: [PlutarchPages v0.24.1](https://github.com/yungSNAT/PlutarchPages/releases/tag/v0.24.1)
+- 20 Dec 2026: [ApollinaireASCII v0.10.0](https://github.com/yungSNAT/ApollinaireASCII/releases/tag/v0.10.0)
+- 20 Dec 2026: [HadesHelm v0.5.0](https://github.com/yungSNAT/HadesHelm/releases/tag/v0.5.0)
+- 20 Dec 2026: [BigSister v0.9.0](https://github.com/yungSNAT/BigSister/releases/tag/v0.9.0)
+- 20 Dec 2026: [Laconic laconic-check-v0.14.0](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.14.0)
+- 20 Dec 2026: [Puritanical v4.5.0](https://github.com/yungSNAT/Puritanical/releases/tag/v4.5.0)
 - 17 Dec 2026: [reformed-agent v0.25.2](https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.2)
-- 15 Dec 2026: [PlutarchPages v0.23.0](https://github.com/yungSNAT/PlutarchPages/releases/tag/v0.23.0)
-- 15 Dec 2026: [ApollinaireASCII v0.7.0](https://github.com/yungSNAT/ApollinaireASCII/releases/tag/v0.7.0)
 <!-- releases:end -->
 
 ## Recent work
 
-The most recently merged pull requests across the projects above, newest first. [Same workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml)
+The 8 most recent pull requests merged across these projects at the last profile refresh.
 
 <!-- activity:start -->
-- 19 Dec 2026: [BigSister #216](https://github.com/yungSNAT/BigSister/pull/216): chore\(release\)\: prepare v0.8.0
-- 19 Dec 2026: [PlutarchPages #416](https://github.com/yungSNAT/PlutarchPages/pull/416): test\(ui-egui\)\: wait for the full-screen page raster by state, not by…
-- 19 Dec 2026: [reformed-agent #1364](https://github.com/yungSNAT/reformed-agent/pull/1364): perf\(tools\)\: switch ToolRegistry lock to RwLock and keep policy counters…
-- 19 Dec 2026: [reformed-agent #1424](https://github.com/yungSNAT/reformed-agent/pull/1424): fix\(agent\)\: isolate inherited credentials by origin on…
-- 19 Dec 2026: [PlutarchPages #415](https://github.com/yungSNAT/PlutarchPages/pull/415): ci\(sonar\)\: pin import-coverage workflow to 5e8e3e04
-- 19 Dec 2026: [HadesHelm #240](https://github.com/yungSNAT/HadesHelm/pull/240): ci\(sonar\)\: pin import-coverage workflow to 5e8e3e04
-- 19 Dec 2026: [Puritanical #115](https://github.com/yungSNAT/Puritanical/pull/115): ci\(sonar\)\: pin import-coverage workflow to 5e8e3e04
-- 19 Dec 2026: [ApollinaireASCII #244](https://github.com/yungSNAT/ApollinaireASCII/pull/244): ci\(sonar\)\: pin import-coverage workflow to 5e8e3e04
+- 21 Dec 2026: [PlutarchPages #424](https://github.com/yungSNAT/PlutarchPages/pull/424): ci\: supply coverage for SonarCloud on documentation pushes to main
+- 21 Dec 2026: [Puritanical #122](https://github.com/yungSNAT/Puritanical/pull/122): ci\: mutation test each pull request\'s Rust changes
+- 21 Dec 2026: [HadesHelm #247](https://github.com/yungSNAT/HadesHelm/pull/247): ci\: mutation-test each pull request\'s Rust changes
+- 21 Dec 2026: [reformed-agent #1306](https://github.com/yungSNAT/reformed-agent/pull/1306): Verify coverage references against parsed Rust tests
+- 21 Dec 2026: [reformed-agent #1432](https://github.com/yungSNAT/reformed-agent/pull/1432): fix\(desktop-gateway\)\: bound local control I/O and connections
+- 20 Dec 2026: [Laconic #330](https://github.com/yungSNAT/Laconic/pull/330): ci\: mutation-test each pull request\'s Rust changes
+- 20 Dec 2026: [BigSister #224](https://github.com/yungSNAT/BigSister/pull/224): fix\(pipes\)\: judge Codex failures neither rerun nor mentioned
+- 20 Dec 2026: [reformed-agent #1454](https://github.com/yungSNAT/reformed-agent/pull/1454): test\(cli\)\: fix the cron and autosave tests on Windows
 <!-- activity:end -->
 
 The banner's lettering and emblem are drawn from Cascadia Mono and Besley glyphs (SIL OFL 1.1).
