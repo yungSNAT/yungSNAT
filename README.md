@@ -49,8 +49,8 @@ Start with Reformed Agent to run a coding agent, BigSister to find wasted tokens
 </p>
 
 - [reformed-agent](https://github.com/yungSNAT/reformed-agent): autonomous coding-agent runtime written in Rust, ported from Hermes Agent via Hermes Agent Ultra. Includes CLI, TUI, MCP client and server, skills, cron automation and local desktop gateway with no Python or Node.js runtime required ([releases](https://github.com/yungSNAT/reformed-agent/releases/latest)). [![reformed-agent latest release](https://badgen.net/github/release/yungSNAT/reformed-agent/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/reformed-agent/releases/latest)
-- [BigSister](https://github.com/yungSNAT/BigSister): local token forensics for Claude Code, Codex, Antigravity desktop, Copilot VS Code, Copilot App, pi, OpenCode, Gemini CLI, Qwen Code, Cline and OTLP/JSON traces. Never prints message text and makes no network calls unless `--prices-update` is passed. Try `bigsister all --sample` ([install](https://github.com/yungSNAT/BigSister#install)). [![BigSister latest release](https://badgen.net/github/release/yungSNAT/BigSister/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/BigSister/releases/latest)
-- [Puritanical](https://github.com/yungSNAT/Puritanical): rules and skills for 13 coding agents (including Claude Code, Codex, Antigravity and Hermes Agent) that enforce the smallest verified change and block speculative bloat, forked from Chisle. Try `node bin/install.js --only codex --dry-run` in a clone ([install](https://github.com/yungSNAT/Puritanical#install)), then drop `--dry-run` to install. [![Puritanical latest release](https://badgen.net/github/release/yungSNAT/Puritanical/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/Puritanical/releases/latest)
+- [BigSister](https://github.com/yungSNAT/BigSister): local token forensics for Claude Code, Codex, Antigravity (desktop and CLI), Copilot (CLI, VS Code and App), Cursor, pi, OpenCode, Gemini CLI, Qwen Code, Cline, Hermes Agent, Reformed Agent, OpenClaw and OTLP/JSON traces. Never prints message text and makes no network calls unless `--prices-update` is passed. Try `bigsister all --sample` ([install](https://github.com/yungSNAT/BigSister#install)). [![BigSister latest release](https://badgen.net/github/release/yungSNAT/BigSister/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/BigSister/releases/latest)
+- [Puritanical](https://github.com/yungSNAT/Puritanical): rules and skills for 13 coding agents (including Claude Code, Codex, Antigravity and Hermes Agent) that enforce the smallest verified change and block speculative bloat, forked from Chisle. Try `node bin/install.js --only codex --dry-run` in a clone or `npx @yungsnat/puritanical --only codex --dry-run` ([install](https://github.com/yungSNAT/Puritanical#install)), then drop `--dry-run` to install. [![Puritanical latest release](https://badgen.net/github/release/yungSNAT/Puritanical/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/Puritanical/releases/latest)
 
 ## Writing, documents and privacy
 
@@ -81,12 +81,12 @@ Start with Reformed Agent to run a coding agent, BigSister to find wasted tokens
 Each project’s latest release at the last profile refresh, newest first. The [daily workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml) proposes updates to both lists.
 
 <!-- releases:start -->
+- 21 Dec 2026: [BigSister v0.11.0](https://github.com/yungSNAT/BigSister/releases/tag/v0.11.0)
+- 21 Dec 2026: [HadesHelm v0.6.0](https://github.com/yungSNAT/HadesHelm/releases/tag/v0.6.0)
+- 21 Dec 2026: [Laconic laconic-check-v0.14.1](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.14.1)
+- 21 Dec 2026: [Puritanical v4.5.1](https://github.com/yungSNAT/Puritanical/releases/tag/v4.5.1)
 - 21 Dec 2026: [PlutarchPages v0.24.1](https://github.com/yungSNAT/PlutarchPages/releases/tag/v0.24.1)
 - 20 Dec 2026: [ApollinaireASCII v0.10.0](https://github.com/yungSNAT/ApollinaireASCII/releases/tag/v0.10.0)
-- 20 Dec 2026: [HadesHelm v0.5.0](https://github.com/yungSNAT/HadesHelm/releases/tag/v0.5.0)
-- 20 Dec 2026: [BigSister v0.9.0](https://github.com/yungSNAT/BigSister/releases/tag/v0.9.0)
-- 20 Dec 2026: [Laconic laconic-check-v0.14.0](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.14.0)
-- 20 Dec 2026: [Puritanical v4.5.0](https://github.com/yungSNAT/Puritanical/releases/tag/v4.5.0)
 - 17 Dec 2026: [reformed-agent v0.25.2](https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.2)
 <!-- releases:end -->
 
@@ -95,14 +95,14 @@ Each project’s latest release at the last profile refresh, newest first. The [
 The 8 most recent pull requests merged across these projects at the last profile refresh.
 
 <!-- activity:start -->
-- 21 Dec 2026: [PlutarchPages #424](https://github.com/yungSNAT/PlutarchPages/pull/424): ci\: supply coverage for SonarCloud on documentation pushes to main
-- 21 Dec 2026: [Puritanical #122](https://github.com/yungSNAT/Puritanical/pull/122): ci\: mutation test each pull request\'s Rust changes
-- 21 Dec 2026: [HadesHelm #247](https://github.com/yungSNAT/HadesHelm/pull/247): ci\: mutation-test each pull request\'s Rust changes
-- 21 Dec 2026: [reformed-agent #1306](https://github.com/yungSNAT/reformed-agent/pull/1306): Verify coverage references against parsed Rust tests
-- 21 Dec 2026: [reformed-agent #1432](https://github.com/yungSNAT/reformed-agent/pull/1432): fix\(desktop-gateway\)\: bound local control I/O and connections
-- 20 Dec 2026: [Laconic #330](https://github.com/yungSNAT/Laconic/pull/330): ci\: mutation-test each pull request\'s Rust changes
-- 20 Dec 2026: [BigSister #224](https://github.com/yungSNAT/BigSister/pull/224): fix\(pipes\)\: judge Codex failures neither rerun nor mentioned
-- 20 Dec 2026: [reformed-agent #1454](https://github.com/yungSNAT/reformed-agent/pull/1454): test\(cli\)\: fix the cron and autosave tests on Windows
+- 21 Dec 2026: [PlutarchPages #437](https://github.com/yungSNAT/PlutarchPages/pull/437): perf\(audit\)\: skip full line comparisons outside page text bounds
+- 21 Dec 2026: [ApollinaireASCII #260](https://github.com/yungSNAT/ApollinaireASCII/pull/260): feat\(diagram\)\: add requirement Mermaid family, WASM parity and 23-family…
+- 21 Dec 2026: [reformed-agent #1541](https://github.com/yungSNAT/reformed-agent/pull/1541): fix\(deps\)\: resolve website npm advisories \(http-cache-semantics 4.3.0,…
+- 21 Dec 2026: [BigSister #235](https://github.com/yungSNAT/BigSister/pull/235): ci\(sonar\)\: cancel superseded SonarCloud coverage runs per producer and…
+- 21 Dec 2026: [Puritanical #129](https://github.com/yungSNAT/Puritanical/pull/129): ci\(sonar\)\: cancel superseded SonarCloud coverage runs per producer and…
+- 21 Dec 2026: [reformed-agent #1322](https://github.com/yungSNAT/reformed-agent/pull/1322): test\(cli\)\: read the full request in the local streaming fixture
+- 21 Dec 2026: [reformed-agent #1524](https://github.com/yungSNAT/reformed-agent/pull/1524): feat\(tools\)\: add Microsoft Graph retries, 120 s token skew and streaming…
+- 21 Dec 2026: [reformed-agent #1521](https://github.com/yungSNAT/reformed-agent/pull/1521): feat\(providers\)\: add Alibaba Cloud DashScope profiles and thinking…
 <!-- activity:end -->
 
 The banner's lettering and emblem are drawn from Cascadia Mono and Besley glyphs (SIL OFL 1.1).
