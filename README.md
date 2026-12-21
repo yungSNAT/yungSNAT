@@ -78,11 +78,11 @@ Start with Reformed Agent to run a coding agent, BigSister to find wasted tokens
 
 ## Latest releases
 
-The latest published release from each project, newest first. [Release workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml)
+Each project’s latest release at the last profile refresh, newest first. The [daily workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml) proposes updates to both lists.
 
 <!-- releases:start -->
+- 21 Dec 2026: [PlutarchPages v0.24.1](https://github.com/yungSNAT/PlutarchPages/releases/tag/v0.24.1)
 - 20 Dec 2026: [ApollinaireASCII v0.10.0](https://github.com/yungSNAT/ApollinaireASCII/releases/tag/v0.10.0)
-- 20 Dec 2026: [PlutarchPages v0.24.0](https://github.com/yungSNAT/PlutarchPages/releases/tag/v0.24.0)
 - 20 Dec 2026: [HadesHelm v0.5.0](https://github.com/yungSNAT/HadesHelm/releases/tag/v0.5.0)
 - 20 Dec 2026: [BigSister v0.9.0](https://github.com/yungSNAT/BigSister/releases/tag/v0.9.0)
 - 20 Dec 2026: [Laconic laconic-check-v0.14.0](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.14.0)
@@ -92,17 +92,17 @@ The latest published release from each project, newest first. [Release workflow]
 
 ## Recent work
 
-The most recently merged pull requests across the projects above, newest first. [Same workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml)
+The 8 most recent pull requests merged across these projects at the last profile refresh.
 
 <!-- activity:start -->
+- 21 Dec 2026: [PlutarchPages #424](https://github.com/yungSNAT/PlutarchPages/pull/424): ci\: supply coverage for SonarCloud on documentation pushes to main
+- 21 Dec 2026: [Puritanical #122](https://github.com/yungSNAT/Puritanical/pull/122): ci\: mutation test each pull request\'s Rust changes
+- 21 Dec 2026: [HadesHelm #247](https://github.com/yungSNAT/HadesHelm/pull/247): ci\: mutation-test each pull request\'s Rust changes
 - 21 Dec 2026: [reformed-agent #1306](https://github.com/yungSNAT/reformed-agent/pull/1306): Verify coverage references against parsed Rust tests
 - 21 Dec 2026: [reformed-agent #1432](https://github.com/yungSNAT/reformed-agent/pull/1432): fix\(desktop-gateway\)\: bound local control I/O and connections
 - 20 Dec 2026: [Laconic #330](https://github.com/yungSNAT/Laconic/pull/330): ci\: mutation-test each pull request\'s Rust changes
 - 20 Dec 2026: [BigSister #224](https://github.com/yungSNAT/BigSister/pull/224): fix\(pipes\)\: judge Codex failures neither rerun nor mentioned
 - 20 Dec 2026: [reformed-agent #1454](https://github.com/yungSNAT/reformed-agent/pull/1454): test\(cli\)\: fix the cron and autosave tests on Windows
-- 20 Dec 2026: [reformed-agent #1414](https://github.com/yungSNAT/reformed-agent/pull/1414): docs\(website\)\: add structured metadata, llms.txt and accounting guide
-- 20 Dec 2026: [reformed-agent #1426](https://github.com/yungSNAT/reformed-agent/pull/1426): fix\(mcp\)\: keep loopback HTTPS off proxies and bound SSE replies and…
-- 20 Dec 2026: [Puritanical #121](https://github.com/yungSNAT/Puritanical/pull/121): fix\(filters\)\: read spaced grep paths and ANSI-C quotes correctly
 <!-- activity:end -->
 
 The banner's lettering and emblem are drawn from Cascadia Mono and Besley glyphs (SIL OFL 1.1).
