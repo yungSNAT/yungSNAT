@@ -71,7 +71,7 @@ Start with Reformed Agent to run a coding agent, BigSister to find wasted tokens
 
 ## Install and verify
 
-- **Install with Homebrew** on macOS or Linux. Run `brew tap yungSNAT/tap` once, then install `bigsister`, `hadeshelm` or `laconic-check`. For example, run `brew install yungSNAT/tap/bigsister`.
+- **Install with Homebrew** on macOS or Linux. Run `brew tap yungSNAT/tap` once, then install `apollinaire`, `bigsister`, `hadeshelm`, `laconic-check` or `reformed-agent`. For example, run `brew install yungSNAT/tap/bigsister`.
 - **Download a binary** from the [latest release](#latest-releases) for your tool. Check the operating system and architecture in the filename. Compare the SHA-256 digest of the download with its checksum file or manifest. Available installers and attestations vary by project.
 - **Try the browser tools** without installing anything. [Laconic](https://yungsnat.github.io/Laconic/) and [ApollinaireASCII](https://yungsnat.github.io/ApollinaireASCII/) run locally in the browser via WebAssembly.
 - **Browse [public forks and upstream contributions](https://github.com/yungSNAT/yungSNAT/blob/main/FORKS.md)** for directory listings and earlier proposals.
@@ -95,14 +95,14 @@ The latest published release from each project, newest first. [Release workflow]
 The most recently merged pull requests across the projects above, newest first. [Same workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml)
 
 <!-- activity:start -->
+- 21 Dec 2026: [reformed-agent #1306](https://github.com/yungSNAT/reformed-agent/pull/1306): Verify coverage references against parsed Rust tests
+- 21 Dec 2026: [reformed-agent #1432](https://github.com/yungSNAT/reformed-agent/pull/1432): fix\(desktop-gateway\)\: bound local control I/O and connections
+- 20 Dec 2026: [Laconic #330](https://github.com/yungSNAT/Laconic/pull/330): ci\: mutation-test each pull request\'s Rust changes
+- 20 Dec 2026: [BigSister #224](https://github.com/yungSNAT/BigSister/pull/224): fix\(pipes\)\: judge Codex failures neither rerun nor mentioned
+- 20 Dec 2026: [reformed-agent #1454](https://github.com/yungSNAT/reformed-agent/pull/1454): test\(cli\)\: fix the cron and autosave tests on Windows
 - 20 Dec 2026: [reformed-agent #1414](https://github.com/yungSNAT/reformed-agent/pull/1414): docs\(website\)\: add structured metadata, llms.txt and accounting guide
 - 20 Dec 2026: [reformed-agent #1426](https://github.com/yungSNAT/reformed-agent/pull/1426): fix\(mcp\)\: keep loopback HTTPS off proxies and bound SSE replies and…
 - 20 Dec 2026: [Puritanical #121](https://github.com/yungSNAT/Puritanical/pull/121): fix\(filters\)\: read spaced grep paths and ANSI-C quotes correctly
-- 20 Dec 2026: [reformed-agent #1268](https://github.com/yungSNAT/reformed-agent/pull/1268): Share cloud browser commands, provider forwarding and route scoring
-- 20 Dec 2026: [PlutarchPages #420](https://github.com/yungSNAT/PlutarchPages/pull/420): docs\(release\)\: describe the tag, release branch and draft sequence…
-- 20 Dec 2026: [reformed-agent #1434](https://github.com/yungSNAT/reformed-agent/pull/1434): fix\(skills\)\: refuse linked skill and usage files, keep unreadable…
-- 20 Dec 2026: [BigSister #223](https://github.com/yungSNAT/BigSister/pull/223): fix\(polls\)\: read Start-Sleep as sleep and a raised timeout after a…
-- 20 Dec 2026: [reformed-agent #1473](https://github.com/yungSNAT/reformed-agent/pull/1473): refactor\: return Result directly so mutation testing reaches these…
 <!-- activity:end -->
 
 The banner's lettering and emblem are drawn from Cascadia Mono and Besley glyphs (SIL OFL 1.1).

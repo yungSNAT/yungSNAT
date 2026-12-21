@@ -19,7 +19,7 @@ This file indexes yungSNAT's public tools for AI assistants and automated reader
 
 ## Install and verification
 
-- Homebrew tap (`brew tap yungSNAT/tap`) provides formulae for `bigsister`, `hadeshelm` and `laconic-check`.
+- Homebrew tap (`brew tap yungSNAT/tap`) provides formulae for `apollinaire`, `bigsister`, `hadeshelm`, `laconic-check` and `reformed-agent`.
 - Release archives ship for Linux, macOS and Windows with `SHA256SUMS`, SBOMs and signed GitHub provenance attestations where configured.
 
 ## Contributions
