@@ -2,8 +2,8 @@
   <title id="t">DiogenesLamp. Search Yupoo catalogues together on your computer.</title>
   <defs>
     <linearGradient id="g" x1="0" x2="0" y1="55" y2="84" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#66023C"/>
-      <stop offset="1" stop-color="#005EB8"/>
+      <stop offset="50%" stop-color="#66023C"/>
+      <stop offset="50%" stop-color="#005EB8"/>
     </linearGradient>
   </defs>
   <rect width="400" height="204" rx="14" fill="#E5E4E2"/>
