@@ -9,7 +9,7 @@
   <rect width="400" height="140" rx="14" fill="#000000"/>
   <rect x="8" y="8" width="384" height="124" rx="10" fill="none" stroke="#66023C" stroke-width="2"/>
   <g font-family="'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="44" font-weight="700">
-    <text x="33" y="83" fill="#23297A" textLength="184.8" lengthAdjust="spacingAndGlyphs">Laconic</text>
+    <text x="33" y="83" fill="#005eb8" textLength="184.8" lengthAdjust="spacingAndGlyphs">Laconic</text>
     <text x="30" y="80" fill="url(#g)" textLength="184.8" lengthAdjust="spacingAndGlyphs">Laconic</text>
   </g>
   <path d="M30 104H120" stroke="#E5E4E2" stroke-width="3"/>
