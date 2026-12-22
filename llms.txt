@@ -1,14 +1,15 @@
 # yungSNAT
 
-> yungSNAT publishes 7 free, open source, local-first tools for coding agents, writing, PDF documents and Australian privacy, written mainly in Rust by Ryan Duguid. Check each repository for requirements, limits, licences and current releases.
+> yungSNAT publishes 8 free, open source, local-first tools for coding agents, catalogue search, writing, PDF documents and Australian privacy, written mainly in Rust by Ryan Duguid. Check each repository for requirements, limits, licences and current releases.
 
 This file indexes yungSNAT's public tools for AI assistants and automated readers. Where a repository has its own `llms.txt` or `CITATION.cff`, prefer it for that repository's details. For Ryan Duguid's Australian accounting software, see https://github.com/ryanduguid.
 
-## Coding-agent tools
+## Coding agents and catalogue search
 
 - [reformed-agent](https://github.com/yungSNAT/reformed-agent): autonomous coding-agent runtime written in Rust, ported from Hermes Agent via Hermes Agent Ultra. Installs as standalone Rust binaries with CLI, TUI, MCP client and server, skills, cron automation and local desktop gateway, needing no Python or Node.js runtime (external tools such as FFmpeg still need their own binary).
 - [BigSister](https://github.com/yungSNAT/BigSister): local token and check-waste forensics for Claude Code, Codex, Antigravity (desktop and CLI), Copilot (CLI, VS Code and App), Cursor, pi, OpenCode, Gemini CLI, Qwen Code, Cline, Hermes Agent, Reformed Agent, OpenClaw and OTLP/JSON traces (Apache-2.0). Never prints message text and makes no network calls unless `--prices-update` is passed. Try `bigsister all --sample` ([install](https://github.com/yungSNAT/BigSister#install)) or `brew install yungSNAT/tap/bigsister`.
 - [Puritanical](https://github.com/yungSNAT/Puritanical): rules and skills for 13 coding agents (including Claude Code, Codex, Antigravity and Hermes Agent) that enforce the smallest verified change and block speculative bloat, forked from Chisle (Apache-2.0). Try `node bin/install.js --only codex --dry-run` in a clone or `npx @yungsnat/puritanical --only codex --dry-run` ([install](https://github.com/yungSNAT/Puritanical#install)), then drop `--dry-run` to write them.
+- [diogenes-lamp](https://github.com/yungSNAT/diogenes-lamp) indexes covers and titles from public Yupoo albums for local search. [Build from source](https://github.com/yungSNAT/diogenes-lamp#install) and try `lamp demo` with synthetic data.
 
 ## Writing, documents and privacy
 
