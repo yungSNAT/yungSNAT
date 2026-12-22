@@ -11,7 +11,7 @@
 
 [Start here](#start-here) · [Choose a tool](#choose-a-tool) · [Coding agents and catalogue search](#coding-agents-and-catalogue-search) · [Writing, documents and privacy](#writing-documents-and-privacy) · [Install and verify](#install-and-verify) · [Releases](#latest-releases)
 
-[![Mutation score (profile anchors)](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FyungSNAT%2FyungSNAT%2Fmain%2F.github%2Fmutation-score%2Fbadge.json)](.github/mutation-score/report.md)
+[![Profile checks](https://github.com/yungSNAT/yungSNAT/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/yungSNAT/yungSNAT/actions/workflows/check.yml?query=branch%3Amain) [![Codecov](https://codecov.io/gh/yungSNAT/yungSNAT/branch/main/graph/badge.svg)](https://app.codecov.io/gh/yungSNAT/yungSNAT/tree/main) [![Mutation score (profile anchors)](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FyungSNAT%2FyungSNAT%2Fmain%2F.github%2Fmutation-score%2Fbadge.json)](.github/mutation-score/report.md) [![SonarCloud](https://sonarcloud.io/api/project_badges/measure?project=EquityBot_EquityBot3&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=EquityBot_EquityBot3) [![Codacy code quality](https://app.codacy.com/project/badge/Grade/4129fef9b4a74cdcad002414727c1854)](https://app.codacy.com/gh/yungSNAT/yungSNAT/dashboard)
 
 </div>
 
