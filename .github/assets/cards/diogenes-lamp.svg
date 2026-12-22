@@ -9,7 +9,7 @@
   <rect width="400" height="204" rx="14" fill="#000000"/>
   <path d="M217 16H382A10 10 0 0 1 392 26V186A10 10 0 0 1 382 196H18A10 10 0 0 1 8 186V26A10 10 0 0 1 18 16H24" fill="none" stroke="#66023C" stroke-width="2"/>
   <path d="M24 9V23M217 9V23" stroke="#990024" stroke-width="2"/>
-  <text x="32" y="20.5" font-family="'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#E5E4E2">yungSNAT/diogenes-lamp</text>
+  <text x="32" y="20.5" font-family="'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#E5E4E2">yungSNAT/DiogenesLamp</text>
   <g font-family="'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="40" font-weight="700">
     <text x="33" y="87" fill="#23297A" textLength="288" lengthAdjust="spacingAndGlyphs">DiogenesLamp</text>
     <text x="30" y="84" fill="url(#g)" textLength="288" lengthAdjust="spacingAndGlyphs">DiogenesLamp</text>
