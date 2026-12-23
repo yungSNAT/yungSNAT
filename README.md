@@ -84,14 +84,14 @@ Start with Reformed Agent to run a coding agent, BigSister to find wasted tokens
 Each project’s latest release at the last profile refresh, newest first. The [daily workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml) proposes updates to both lists.
 
 <!-- releases:start -->
-- 22 Dec 2026: [reformed-agent v0.25.3](https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.3)
+- 23 Dec 2026: [reformed-agent v0.25.5](https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.5)
+- 23 Dec 2026: [ApollinaireASCII v0.12.0](https://github.com/yungSNAT/ApollinaireASCII/releases/tag/v0.12.0)
+- 23 Dec 2026: [Puritanical v4.5.3](https://github.com/yungSNAT/Puritanical/releases/tag/v4.5.3)
 - 22 Dec 2026: [DiogenesLamp v0.1.6](https://github.com/yungSNAT/DiogenesLamp/releases/tag/v0.1.6)
 - 22 Dec 2026: [Laconic laconic-check-v0.15.0](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.15.0)
 - 22 Dec 2026: [PlutarchPages v0.24.2](https://github.com/yungSNAT/PlutarchPages/releases/tag/v0.24.2)
 - 22 Dec 2026: [BigSister v0.12.0](https://github.com/yungSNAT/BigSister/releases/tag/v0.12.0)
 - 22 Dec 2026: [HadesHelm v0.6.1](https://github.com/yungSNAT/HadesHelm/releases/tag/v0.6.1)
-- 22 Dec 2026: [Puritanical v4.5.2](https://github.com/yungSNAT/Puritanical/releases/tag/v4.5.2)
-- 21 Dec 2026: [ApollinaireASCII v0.11.0](https://github.com/yungSNAT/ApollinaireASCII/releases/tag/v0.11.0)
 <!-- releases:end -->
 
 ## Recent work
@@ -99,14 +99,14 @@ Each project’s latest release at the last profile refresh, newest first. The [
 The 8 most recent pull requests merged across these projects at the last profile refresh.
 
 <!-- activity:start -->
-- 23 Dec 2026: [reformed-agent #1606](https://github.com/yungSNAT/reformed-agent/pull/1606): test\(cli\)\: wait for the MCP server to exit after closing stdin
-- 23 Dec 2026: [ApollinaireASCII #275](https://github.com/yungSNAT/ApollinaireASCII/pull/275): Pin the CI tool installer to v2.91.7
-- 23 Dec 2026: [HadesHelm #262](https://github.com/yungSNAT/HadesHelm/pull/262): Pin the CI tool installer to v2.91.7
-- 23 Dec 2026: [DiogenesLamp #9](https://github.com/yungSNAT/DiogenesLamp/pull/9): Reuse unchanged commit hook checks and run TypeScript once on Linux
-- 22 Dec 2026: [Puritanical #141](https://github.com/yungSNAT/Puritanical/pull/141): Pin the CI tool installer to v2.91.7
-- 22 Dec 2026: [BigSister #253](https://github.com/yungSNAT/BigSister/pull/253): Pin the CI tool installer to v2.91.7
-- 22 Dec 2026: [Laconic #344](https://github.com/yungSNAT/Laconic/pull/344): Pin the CI tool installer to v2.91.7
-- 22 Dec 2026: [reformed-agent #1578](https://github.com/yungSNAT/reformed-agent/pull/1578): perf\(agent\)\: incrementally flush session messages instead of rewriting…
+- 23 Dec 2026: [ApollinaireASCII #287](https://github.com/yungSNAT/ApollinaireASCII/pull/287): Cancel a pull request\'s outdated release dry run
+- 23 Dec 2026: [reformed-agent #1548](https://github.com/yungSNAT/reformed-agent/pull/1548): docs\(site\)\: keep 1 source for llms.txt and add an agent changelog
+- 23 Dec 2026: [reformed-agent #1573](https://github.com/yungSNAT/reformed-agent/pull/1573): perf\(agent,gateway\)\: compile injection and Feishu mention patterns once
+- 23 Dec 2026: [reformed-agent #1540](https://github.com/yungSNAT/reformed-agent/pull/1540): docs\(gateway\)\: repair broken and private rustdoc links
+- 23 Dec 2026: [reformed-agent #1582](https://github.com/yungSNAT/reformed-agent/pull/1582): perf\(agent\)\: build 1 HTTP client per provider, not up to 3
+- 23 Dec 2026: [reformed-agent #1551](https://github.com/yungSNAT/reformed-agent/pull/1551): fix\(agent\)\: stop a stalled error response from holding a turn open
+- 23 Dec 2026: [reformed-agent #1651](https://github.com/yungSNAT/reformed-agent/pull/1651): fix\(telegram\)\: keep senders and slash commands apart when batching text
+- 23 Dec 2026: [reformed-agent #1648](https://github.com/yungSNAT/reformed-agent/pull/1648): fix\(core\)\: withhold every chat platform secret from child programs
 <!-- activity:end -->
 
 The banner's lettering and emblem are drawn from Cascadia Mono and Besley glyphs (SIL OFL 1.1).
