@@ -84,7 +84,7 @@ Start with Reformed Agent to run a coding agent, BigSister to find wasted tokens
 Each project’s latest release at the last profile refresh, newest first. The [daily workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml) proposes updates to both lists.
 
 <!-- releases:start -->
-- 23 Dec 2026: [reformed-agent v0.25.5](https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.5)
+- 24 Dec 2026: [reformed-agent v0.25.8](https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.8)
 - 23 Dec 2026: [ApollinaireASCII v0.12.0](https://github.com/yungSNAT/ApollinaireASCII/releases/tag/v0.12.0)
 - 23 Dec 2026: [Puritanical v4.5.3](https://github.com/yungSNAT/Puritanical/releases/tag/v4.5.3)
 - 22 Dec 2026: [DiogenesLamp v0.1.6](https://github.com/yungSNAT/DiogenesLamp/releases/tag/v0.1.6)
@@ -99,14 +99,14 @@ Each project’s latest release at the last profile refresh, newest first. The [
 The 8 most recent pull requests merged across these projects at the last profile refresh.
 
 <!-- activity:start -->
-- 23 Dec 2026: [ApollinaireASCII #287](https://github.com/yungSNAT/ApollinaireASCII/pull/287): Cancel a pull request\'s outdated release dry run
-- 23 Dec 2026: [reformed-agent #1548](https://github.com/yungSNAT/reformed-agent/pull/1548): docs\(site\)\: keep 1 source for llms.txt and add an agent changelog
-- 23 Dec 2026: [reformed-agent #1573](https://github.com/yungSNAT/reformed-agent/pull/1573): perf\(agent,gateway\)\: compile injection and Feishu mention patterns once
-- 23 Dec 2026: [reformed-agent #1540](https://github.com/yungSNAT/reformed-agent/pull/1540): docs\(gateway\)\: repair broken and private rustdoc links
-- 23 Dec 2026: [reformed-agent #1582](https://github.com/yungSNAT/reformed-agent/pull/1582): perf\(agent\)\: build 1 HTTP client per provider, not up to 3
-- 23 Dec 2026: [reformed-agent #1551](https://github.com/yungSNAT/reformed-agent/pull/1551): fix\(agent\)\: stop a stalled error response from holding a turn open
-- 23 Dec 2026: [reformed-agent #1651](https://github.com/yungSNAT/reformed-agent/pull/1651): fix\(telegram\)\: keep senders and slash commands apart when batching text
-- 23 Dec 2026: [reformed-agent #1648](https://github.com/yungSNAT/reformed-agent/pull/1648): fix\(core\)\: withhold every chat platform secret from child programs
+- 24 Dec 2026: [reformed-agent #1178](https://github.com/yungSNAT/reformed-agent/pull/1178): feat\(cli\)\: use the v1.0 /reload mcp and /reload skills spellings
+- 24 Dec 2026: [BigSister #260](https://github.com/yungSNAT/BigSister/pull/260): fix\: harden scan, stranded, baseline and path prefix handling
+- 24 Dec 2026: [reformed-agent #1412](https://github.com/yungSNAT/reformed-agent/pull/1412): fix\(cli\)\: bound skill resolution HTTP reads, scrub skill bootstrap env,…
+- 24 Dec 2026: [HadesHelm #269](https://github.com/yungSNAT/HadesHelm/pull/269): fix\: cap manifest reads, stream-hash bundles and guard xtask fetches
+- 24 Dec 2026: [reformed-agent #1644](https://github.com/yungSNAT/reformed-agent/pull/1644): fix\(tui\)\: stop the running reply on Ctrl+C instead of closing
+- 24 Dec 2026: [HadesHelm #268](https://github.com/yungSNAT/HadesHelm/pull/268): fix\: escape CLI output and use private Unix test directory
+- 24 Dec 2026: [HadesHelm #267](https://github.com/yungSNAT/HadesHelm/pull/267): fix\: share terminal escape helper across core, audit and bundle errors
+- 24 Dec 2026: [Laconic #346](https://github.com/yungSNAT/Laconic/pull/346): fix\(lint,action\)\: handle BOM, quoted findings, rule levels and broken…
 <!-- activity:end -->
 
 The banner's lettering and emblem are drawn from Cascadia Mono and Besley glyphs (SIL OFL 1.1).
