@@ -53,7 +53,7 @@ Start with Reformed Agent to run a coding agent, BigSister to find wasted tokens
 - [reformed-agent](https://github.com/yungSNAT/reformed-agent): autonomous coding-agent runtime written in Rust, ported from Hermes Agent via Hermes Agent Ultra. Includes CLI, TUI, MCP client and server, skills, cron automation and local desktop gateway with no Python or Node.js runtime required ([releases](https://github.com/yungSNAT/reformed-agent/releases/latest)). [![reformed-agent latest release](https://badgen.net/github/release/yungSNAT/reformed-agent/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/reformed-agent/releases/latest)
 - [BigSister](https://github.com/yungSNAT/BigSister): local token forensics for Claude Code, Codex, Antigravity (desktop and CLI), Copilot (CLI, VS Code and App), Cursor, pi, OpenCode, Gemini CLI, Qwen Code, Cline, Hermes Agent, Reformed Agent, OpenClaw and OTLP/JSON traces. Never prints message text and makes no network calls unless `--prices-update` is passed. Try `bigsister all --sample` ([install](https://github.com/yungSNAT/BigSister#install)). [![BigSister latest release](https://badgen.net/github/release/yungSNAT/BigSister/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/BigSister/releases/latest)
 - [Puritanical](https://github.com/yungSNAT/Puritanical): rules and skills for 13 coding agents (including Claude Code, Codex, Antigravity and Hermes Agent) that enforce the smallest verified change and block speculative bloat, forked from Chisle. Try `node bin/install.js --only codex --dry-run` in a clone or `npx @yungsnat/puritanical --only codex --dry-run` ([install](https://github.com/yungSNAT/Puritanical#install)), then drop `--dry-run` to install. [![Puritanical latest release](https://badgen.net/github/release/yungSNAT/Puritanical/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/Puritanical/releases/latest)
-- [DiogenesLamp](https://github.com/yungSNAT/DiogenesLamp) indexes covers and titles from public Yupoo albums for local search. [Install DiogenesLamp](https://github.com/yungSNAT/DiogenesLamp#install) and try `lamp demo` with synthetic data.
+- [DiogenesLamp](https://github.com/yungSNAT/DiogenesLamp) indexes covers and titles from public Yupoo albums for local search. [Install DiogenesLamp](https://github.com/yungSNAT/DiogenesLamp#install) and try `lamp demo` with synthetic data. [![DiogenesLamp latest release](https://badgen.net/github/release/yungSNAT/DiogenesLamp/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/DiogenesLamp/releases/latest)
 
 ## Writing, documents and privacy
 
@@ -84,12 +84,12 @@ Start with Reformed Agent to run a coding agent, BigSister to find wasted tokens
 Each project’s latest release at the last profile refresh, newest first. The [daily workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml) proposes updates to both lists.
 
 <!-- releases:start -->
-- 24 Dec 2026: [reformed-agent v0.25.8](https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.8)
+- 25 Dec 2026: [DiogenesLamp v0.1.7](https://github.com/yungSNAT/DiogenesLamp/releases/tag/v0.1.7)
+- 25 Dec 2026: [reformed-agent v0.25.9](https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.9)
+- 25 Dec 2026: [Laconic laconic-check-v0.15.1](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.15.1)
+- 25 Dec 2026: [PlutarchPages v0.24.3](https://github.com/yungSNAT/PlutarchPages/releases/tag/v0.24.3)
 - 23 Dec 2026: [ApollinaireASCII v0.12.0](https://github.com/yungSNAT/ApollinaireASCII/releases/tag/v0.12.0)
 - 23 Dec 2026: [Puritanical v4.5.3](https://github.com/yungSNAT/Puritanical/releases/tag/v4.5.3)
-- 22 Dec 2026: [DiogenesLamp v0.1.6](https://github.com/yungSNAT/DiogenesLamp/releases/tag/v0.1.6)
-- 22 Dec 2026: [Laconic laconic-check-v0.15.0](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.15.0)
-- 22 Dec 2026: [PlutarchPages v0.24.2](https://github.com/yungSNAT/PlutarchPages/releases/tag/v0.24.2)
 - 22 Dec 2026: [BigSister v0.12.0](https://github.com/yungSNAT/BigSister/releases/tag/v0.12.0)
 - 22 Dec 2026: [HadesHelm v0.6.1](https://github.com/yungSNAT/HadesHelm/releases/tag/v0.6.1)
 <!-- releases:end -->
@@ -99,14 +99,14 @@ Each project’s latest release at the last profile refresh, newest first. The [
 The 8 most recent pull requests merged across these projects at the last profile refresh.
 
 <!-- activity:start -->
-- 24 Dec 2026: [reformed-agent #1178](https://github.com/yungSNAT/reformed-agent/pull/1178): feat\(cli\)\: use the v1.0 /reload mcp and /reload skills spellings
-- 24 Dec 2026: [BigSister #260](https://github.com/yungSNAT/BigSister/pull/260): fix\: harden scan, stranded, baseline and path prefix handling
-- 24 Dec 2026: [reformed-agent #1412](https://github.com/yungSNAT/reformed-agent/pull/1412): fix\(cli\)\: bound skill resolution HTTP reads, scrub skill bootstrap env,…
-- 24 Dec 2026: [HadesHelm #269](https://github.com/yungSNAT/HadesHelm/pull/269): fix\: cap manifest reads, stream-hash bundles and guard xtask fetches
-- 24 Dec 2026: [reformed-agent #1644](https://github.com/yungSNAT/reformed-agent/pull/1644): fix\(tui\)\: stop the running reply on Ctrl+C instead of closing
-- 24 Dec 2026: [HadesHelm #268](https://github.com/yungSNAT/HadesHelm/pull/268): fix\: escape CLI output and use private Unix test directory
-- 24 Dec 2026: [HadesHelm #267](https://github.com/yungSNAT/HadesHelm/pull/267): fix\: share terminal escape helper across core, audit and bundle errors
-- 24 Dec 2026: [Laconic #346](https://github.com/yungSNAT/Laconic/pull/346): fix\(lint,action\)\: handle BOM, quoted findings, rule levels and broken…
+- 25 Dec 2026: [PlutarchPages #473](https://github.com/yungSNAT/PlutarchPages/pull/473): Compare FormCalc lists using their first non-null value
+- 25 Dec 2026: [DiogenesLamp #22](https://github.com/yungSNAT/DiogenesLamp/pull/22): fix\(ci\)\: keep test \(macos-latest\) check name when skipping docs…
+- 25 Dec 2026: [PlutarchPages #450](https://github.com/yungSNAT/PlutarchPages/pull/450): Make text reading order and directed baseline rules explicit
+- 25 Dec 2026: [reformed-agent #1732](https://github.com/yungSNAT/reformed-agent/pull/1732): fix\(gateway\)\: block protected credential files in media delivery
+- 25 Dec 2026: [ApollinaireASCII #295](https://github.com/yungSNAT/ApollinaireASCII/pull/295): Wrap narrow Mermaid labels instead of silently truncating
+- 25 Dec 2026: [PlutarchPages #457](https://github.com/yungSNAT/PlutarchPages/pull/457): Reuse the document matcher for PDF strings and names
+- 25 Dec 2026: [ApollinaireASCII #293](https://github.com/yungSNAT/ApollinaireASCII/pull/293): Accept Mermaid 13 front matter, titles and plain architecture headers
+- 25 Dec 2026: [PlutarchPages #466](https://github.com/yungSNAT/PlutarchPages/pull/466): Use exact palette colours for the whole interface
 <!-- activity:end -->
 
 The banner's lettering and emblem are drawn from Cascadia Mono and Besley glyphs (SIL OFL 1.1).
