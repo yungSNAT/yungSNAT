@@ -43,6 +43,7 @@ fn profile_badges_link_to_their_sources() {
             "https://github.com/yungSNAT/reformed-agent/releases/latest",
             "https://github.com/yungSNAT/BigSister/releases/latest",
             "https://github.com/yungSNAT/Puritanical/releases/latest",
+            "https://github.com/yungSNAT/DiogenesLamp/releases/latest",
             "https://github.com/yungSNAT/Laconic/releases/latest",
             "https://github.com/yungSNAT/HadesHelm/releases/latest",
             "https://github.com/yungSNAT/PlutarchPages/releases/latest",
