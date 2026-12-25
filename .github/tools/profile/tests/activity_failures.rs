@@ -234,6 +234,13 @@ fn answers_that_prove_nothing_leave_the_readme() {
             "no incomplete_results",
             results(&eight).replace(r#""incomplete_results":false,"#, ""),
         ),
+        (
+            "non-boolean incomplete_results",
+            results(&eight).replace(
+                r#""incomplete_results":false"#,
+                r#""incomplete_results":"false""#,
+            ),
+        ),
         ("unproven", page(2775, &[recent, crowded].concat())),
         (
             "only unlisted",
@@ -282,5 +289,23 @@ fn answers_that_prove_nothing_leave_the_readme() {
             (got == 0 && out.contains("::notice::")) || (got == 1 && out.contains("::warning::")),
             "{name} {fixture:?}: exit {got} without its notice or warning"
         );
+        if name.starts_with("partial,") {
+            assert_eq!(got, 0, "{name}: partial results should remain transient");
+            assert!(
+                out.contains("::notice::")
+                    && out.contains("partial search results: the list could not be confirmed"),
+                "{name}: missing partial notice in {out:?}"
+            );
+        }
+        if matches!(
+            name,
+            "no incomplete_results" | "non-boolean incomplete_results"
+        ) {
+            assert_eq!(got, 1, "{name}: must fail loudly, not count as transient");
+            assert!(
+                out.contains("incomplete_results is not a boolean"),
+                "{name}: missing error detail in {out:?}"
+            );
+        }
     }
 }
