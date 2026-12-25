@@ -128,8 +128,12 @@ fn rows(answer: &[u8], repos: &[String], since: &str) -> Result<Vec<String>, Str
         _ => return Err("no total_count".into()),
     };
     let complete = total <= items.len() as f64;
-    if v.get("incomplete_results") != &Value::Bool(false) {
-        return Err("partial search results: the list could not be confirmed".into());
+    match v.get("incomplete_results") {
+        Value::Bool(false) => {}
+        Value::Bool(true) => {
+            return Err("partial search results: the list could not be confirmed".into());
+        }
+        _ => return Err("incomplete_results is not a boolean".into()),
     }
     if !matches!(v.get("items"), Value::Arr(_)) {
         return Err("no items".into());
@@ -308,11 +312,45 @@ mod tests {
         let repos = ["Alpha".to_string()];
         let item = r#"{"number":1,"title":"t","user":{"login":"yungSNAT"},"updated_at":"2026-12-05T00:00:00Z","repository_url":"https://api.github.com/repos/yungSNAT/Alpha","pull_request":{"merged_at":"2026-12-05T00:00:00Z"}}"#;
         let cases = [
-            (r#"{"total_count":1,"incomplete_results":false,"items":{}}"#.to_string(), "items is not a list"),
-            (r#"{"total_count":0,"incomplete_results":false}"#.to_string(), "no items"),
-            (r#"{"total_count":"1","incomplete_results":false,"items":[{"number":1,"title":"t","user":{"login":"yungSNAT"},"updated_at":"2026-12-05T00:00:00Z","pull_request":{"merged_at":"2026-12-05T00:00:00Z"}}]}"#.to_string(), "no merged pull request of a listed repository"),
-            (format!(r#"{{"total_count":1,"incomplete_results":false,"items":[{}]}}"#, item.replace(r#""number":1"#, r#""number":1.5"#)), "number is not a whole number"),
-            (format!(r#"{{"total_count":1,"incomplete_results":false,"items":[{}]}}"#, item.replace(r#""title":"t""#, r#""title":null"#)), "title is not a string"),
+            (
+                r#"{"total_count":1,"incomplete_results":false,"items":{}}"#.to_string(),
+                "items is not a list",
+            ),
+            (
+                r#"{"total_count":0,"incomplete_results":false}"#.to_string(),
+                "no items",
+            ),
+            (
+                r#"{"total_count":1,"incomplete_results":true,"items":[]}"#.to_string(),
+                "partial search results: the list could not be confirmed",
+            ),
+            (
+                r#"{"total_count":0,"items":[]}"#.to_string(),
+                "incomplete_results is not a boolean",
+            ),
+            (
+                r#"{"total_count":0,"incomplete_results":"false","items":[]}"#.to_string(),
+                "incomplete_results is not a boolean",
+            ),
+            (
+                r#"{"total_count":"1","incomplete_results":false,"items":[{"number":1,"title":"t","user":{"login":"yungSNAT"},"updated_at":"2026-12-05T00:00:00Z","pull_request":{"merged_at":"2026-12-05T00:00:00Z"}}]}"#
+                    .to_string(),
+                "no merged pull request of a listed repository",
+            ),
+            (
+                format!(
+                    r#"{{"total_count":1,"incomplete_results":false,"items":[{}]}}"#,
+                    item.replace(r#""number":1"#, r#""number":1.5"#)
+                ),
+                "number is not a whole number",
+            ),
+            (
+                format!(
+                    r#"{{"total_count":1,"incomplete_results":false,"items":[{}]}}"#,
+                    item.replace(r#""title":"t""#, r#""title":null"#)
+                ),
+                "title is not a string",
+            ),
         ];
         for (answer, want) in cases {
             assert_eq!(
