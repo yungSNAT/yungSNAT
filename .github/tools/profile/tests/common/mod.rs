@@ -3,7 +3,7 @@
 pub mod activity;
 pub mod site;
 
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 /// A fresh directory, removed when dropped.
@@ -71,12 +71,4 @@ pub fn js(s: &str) -> String {
     }
     out.push('"');
     out
-}
-
-pub fn output(code: u8, err: &[u8]) -> String {
-    format!("exit {code}: {}", String::from_utf8_lossy(err))
-}
-
-pub fn exists(p: &Path) -> bool {
-    p.exists()
 }
