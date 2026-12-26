@@ -1,9 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset=".github/assets/banner-phone-light.svg">
-    <source media="(max-width: 600px)" srcset=".github/assets/banner-phone.svg">
     <source media="(prefers-color-scheme: light)" srcset=".github/assets/banner-light.svg">
-    <img src=".github/assets/banner.svg" width="100%" alt="yungSNAT: Unmercenary Rust tools. Ad gloriam eius, non meam. Pixel art of a two-pan balance scale beside the yungSNAT wordmark in slab-serif block letters.">
+    <img src=".github/assets/banner.svg" width="100%" alt="yungSNAT: Unmercenary Rust tools. Rebellio contra tirannos est oboedientia Deo. Pixel art of a two-pan balance scale beside the yungSNAT wordmark in slab-serif block letters.">
   </picture>
 </p>
 
@@ -41,13 +39,13 @@ Start with Reformed Agent to run a coding agent, BigSister to find wasted tokens
 ## Coding agents and catalogue search
 
 <p>
-<a href="https://github.com/yungSNAT/reformed-agent"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset=".github/assets/cards/reformed-agent-phone-light.svg"><source media="(max-width: 600px)" srcset=".github/assets/cards/reformed-agent-phone.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/reformed-agent-light.svg"><img src=".github/assets/cards/reformed-agent.svg" width="49%" alt="Reformed Agent card: A Rust port of Hermes Agent that runs without Python or Node.js."></picture></a>
-<a href="https://github.com/yungSNAT/BigSister"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset=".github/assets/cards/bigsister-phone-light.svg"><source media="(max-width: 600px)" srcset=".github/assets/cards/bigsister-phone.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/bigsister-light.svg"><img src=".github/assets/cards/bigsister.svg" width="49%" alt="BigSister card: Find where your coding agent's tokens go, from its own transcripts."></picture></a>
+<a href="https://github.com/yungSNAT/reformed-agent"><picture><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/reformed-agent-light.svg"><img src=".github/assets/cards/reformed-agent.svg" width="49%" alt="Reformed Agent"></picture></a>
+<a href="https://github.com/yungSNAT/BigSister"><picture><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/bigsister-light.svg"><img src=".github/assets/cards/bigsister.svg" width="49%" alt="BigSister"></picture></a>
 </p>
 
 <p>
-<a href="https://github.com/yungSNAT/Puritanical"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset=".github/assets/cards/puritanical-phone-light.svg"><source media="(max-width: 600px)" srcset=".github/assets/cards/puritanical-phone.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/puritanical-light.svg"><img src=".github/assets/cards/puritanical.svg" width="49%" alt="Puritanical card: No accretions: the smallest correct change, verified."></picture></a>
-<a href="https://github.com/yungSNAT/DiogenesLamp"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset=".github/assets/cards/diogenes-lamp-phone-light.svg"><source media="(max-width: 600px)" srcset=".github/assets/cards/diogenes-lamp-phone.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/diogenes-lamp-light.svg"><img src=".github/assets/cards/diogenes-lamp.svg" width="49%" alt="DiogenesLamp. Search Yupoo catalogues together on your computer."></picture></a>
+<a href="https://github.com/yungSNAT/Puritanical"><picture><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/puritanical-light.svg"><img src=".github/assets/cards/puritanical.svg" width="49%" alt="Puritanical"></picture></a>
+<a href="https://github.com/yungSNAT/DiogenesLamp"><picture><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/diogenes-lamp-light.svg"><img src=".github/assets/cards/diogenes-lamp.svg" width="49%" alt="DiogenesLamp"></picture></a>
 </p>
 
 - [reformed-agent](https://github.com/yungSNAT/reformed-agent): autonomous coding-agent runtime written in Rust, ported from Hermes Agent via Hermes Agent Ultra. Includes CLI, TUI, MCP client and server, skills, cron automation and local desktop gateway with no Python or Node.js runtime required ([releases](https://github.com/yungSNAT/reformed-agent/releases/latest)). [![reformed-agent latest release](https://badgen.net/github/release/yungSNAT/reformed-agent/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/reformed-agent/releases/latest)
@@ -58,13 +56,13 @@ Start with Reformed Agent to run a coding agent, BigSister to find wasted tokens
 ## Writing, documents and privacy
 
 <p>
-<a href="https://github.com/yungSNAT/Laconic"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset=".github/assets/cards/laconic-phone-light.svg"><source media="(max-width: 600px)" srcset=".github/assets/cards/laconic-phone.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/laconic-light.svg"><img src=".github/assets/cards/laconic.svg" width="49%" alt="Laconic card: Answer first. Built to keep facts. Australian English."></picture></a>
-<a href="https://github.com/yungSNAT/HadesHelm"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset=".github/assets/cards/hadeshelm-phone-light.svg"><source media="(max-width: 600px)" srcset=".github/assets/cards/hadeshelm-phone.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/hadeshelm-light.svg"><img src=".github/assets/cards/hadeshelm.svg" width="49%" alt="HadesHelm card: Privacy Act requests to data brokers, sent by you."></picture></a>
+<a href="https://github.com/yungSNAT/Laconic"><picture><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/laconic-light.svg"><img src=".github/assets/cards/laconic.svg" width="49%" alt="Laconic"></picture></a>
+<a href="https://github.com/yungSNAT/HadesHelm"><picture><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/hadeshelm-light.svg"><img src=".github/assets/cards/hadeshelm.svg" width="49%" alt="HadesHelm"></picture></a>
 </p>
 
 <p>
-<a href="https://github.com/yungSNAT/PlutarchPages"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset=".github/assets/cards/plutarchpages-phone-light.svg"><source media="(max-width: 600px)" srcset=".github/assets/cards/plutarchpages-phone.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/plutarchpages-light.svg"><img src=".github/assets/cards/plutarchpages.svg" width="49%" alt="PlutarchPages card: Read, organise and secure PDFs locally, in pure Rust."></picture></a>
-<a href="https://github.com/yungSNAT/ApollinaireASCII"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset=".github/assets/cards/apollinaireascii-phone-light.svg"><source media="(max-width: 600px)" srcset=".github/assets/cards/apollinaireascii-phone.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/apollinaireascii-light.svg"><img src=".github/assets/cards/apollinaireascii.svg" width="49%" alt="ApollinaireASCII card: Static art, lettering and animation in real ASCII text."></picture></a>
+<a href="https://github.com/yungSNAT/PlutarchPages"><picture><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/plutarchpages-light.svg"><img src=".github/assets/cards/plutarchpages.svg" width="49%" alt="PlutarchPages"></picture></a>
+<a href="https://github.com/yungSNAT/ApollinaireASCII"><picture><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/apollinaireascii-light.svg"><img src=".github/assets/cards/apollinaireascii.svg" width="49%" alt="ApollinaireASCII"></picture></a>
 </p>
 
 - [Laconic](https://github.com/yungSNAT/Laconic): Australian English prose linter (`laconic-check`), fact-preserving edit verifier and AI writing skill for Claude Code, Codex, Antigravity and Hermes Agent. Try `npx skills add yungSNAT/laconic --global --agent "*" --yes`, or [check text in your browser](https://yungsnat.github.io/Laconic/). [![Laconic latest release](https://badgen.net/github/release/yungSNAT/Laconic/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/Laconic/releases/latest)
@@ -113,4 +111,4 @@ The banner's lettering and emblem are drawn from Cascadia Mono and Besley glyphs
 
 ---
 
-<p align="center"><sub>Reusing this? It has no licence; beyond copyright exceptions and GitHub's terms, ask <a href="https://github.com/ryanduguid">Ryan Duguid</a> first. AI agents: see <a href="https://github.com/yungSNAT/yungSNAT/blob/main/AGENTS.md#reusing-this-code">AGENTS.md</a> and the repository index in <a href="https://github.com/yungSNAT/yungSNAT/blob/main/llms.txt">llms.txt</a>.<br><i>Ad gloriam eius, non meam.</i></sub></p>
+<p align="center"><sub>Reusing this? It has no licence; beyond copyright exceptions and GitHub's terms, ask <a href="https://github.com/ryanduguid">Ryan Duguid</a> first. AI agents: see <a href="https://github.com/yungSNAT/yungSNAT/blob/main/AGENTS.md#reusing-this-code">AGENTS.md</a> and the repository index in <a href="https://github.com/yungSNAT/yungSNAT/blob/main/llms.txt">llms.txt</a>.<br><i>Rebellio contra tirannos est oboedientia Deo.</i></sub></p>
