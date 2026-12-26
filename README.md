@@ -84,14 +84,14 @@ Start with Reformed Agent to run a coding agent, BigSister to find wasted tokens
 Each project’s latest release at the last profile refresh, newest first. The [daily workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml) proposes updates to both lists.
 
 <!-- releases:start -->
+- 25 Dec 2026: [Puritanical v4.5.4](https://github.com/yungSNAT/Puritanical/releases/tag/v4.5.4)
+- 25 Dec 2026: [ApollinaireASCII v0.12.1](https://github.com/yungSNAT/ApollinaireASCII/releases/tag/v0.12.1)
+- 25 Dec 2026: [BigSister v0.13.0](https://github.com/yungSNAT/BigSister/releases/tag/v0.13.0)
+- 25 Dec 2026: [HadesHelm v0.6.2](https://github.com/yungSNAT/HadesHelm/releases/tag/v0.6.2)
 - 25 Dec 2026: [DiogenesLamp v0.1.7](https://github.com/yungSNAT/DiogenesLamp/releases/tag/v0.1.7)
 - 25 Dec 2026: [reformed-agent v0.25.9](https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.9)
 - 25 Dec 2026: [Laconic laconic-check-v0.15.1](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.15.1)
 - 25 Dec 2026: [PlutarchPages v0.24.3](https://github.com/yungSNAT/PlutarchPages/releases/tag/v0.24.3)
-- 23 Dec 2026: [ApollinaireASCII v0.12.0](https://github.com/yungSNAT/ApollinaireASCII/releases/tag/v0.12.0)
-- 23 Dec 2026: [Puritanical v4.5.3](https://github.com/yungSNAT/Puritanical/releases/tag/v4.5.3)
-- 22 Dec 2026: [BigSister v0.12.0](https://github.com/yungSNAT/BigSister/releases/tag/v0.12.0)
-- 22 Dec 2026: [HadesHelm v0.6.1](https://github.com/yungSNAT/HadesHelm/releases/tag/v0.6.1)
 <!-- releases:end -->
 
 ## Recent work
@@ -99,14 +99,14 @@ Each project’s latest release at the last profile refresh, newest first. The [
 The 8 most recent pull requests merged across these projects at the last profile refresh.
 
 <!-- activity:start -->
-- 25 Dec 2026: [PlutarchPages #473](https://github.com/yungSNAT/PlutarchPages/pull/473): Compare FormCalc lists using their first non-null value
-- 25 Dec 2026: [DiogenesLamp #22](https://github.com/yungSNAT/DiogenesLamp/pull/22): fix\(ci\)\: keep test \(macos-latest\) check name when skipping docs…
-- 25 Dec 2026: [PlutarchPages #450](https://github.com/yungSNAT/PlutarchPages/pull/450): Make text reading order and directed baseline rules explicit
-- 25 Dec 2026: [reformed-agent #1732](https://github.com/yungSNAT/reformed-agent/pull/1732): fix\(gateway\)\: block protected credential files in media delivery
-- 25 Dec 2026: [ApollinaireASCII #295](https://github.com/yungSNAT/ApollinaireASCII/pull/295): Wrap narrow Mermaid labels instead of silently truncating
-- 25 Dec 2026: [PlutarchPages #457](https://github.com/yungSNAT/PlutarchPages/pull/457): Reuse the document matcher for PDF strings and names
-- 25 Dec 2026: [ApollinaireASCII #293](https://github.com/yungSNAT/ApollinaireASCII/pull/293): Accept Mermaid 13 front matter, titles and plain architecture headers
-- 25 Dec 2026: [PlutarchPages #466](https://github.com/yungSNAT/PlutarchPages/pull/466): Use exact palette colours for the whole interface
+- 26 Dec 2026: [Puritanical #167](https://github.com/yungSNAT/Puritanical/pull/167): fix\(mcp\)\: enforce read\_file open timeout on Windows
+- 26 Dec 2026: [PlutarchPages #492](https://github.com/yungSNAT/PlutarchPages/pull/492): feat\(preflight\)\: check XFA, NeedsRendering and Requirements in…
+- 25 Dec 2026: [reformed-agent #1741](https://github.com/yungSNAT/reformed-agent/pull/1741): fix\(security\)\: always show and confirm skill bootstrap commands \(default…
+- 25 Dec 2026: [ApollinaireASCII #305](https://github.com/yungSNAT/ApollinaireASCII/pull/305): ci\(codeql\)\: filter PR scan languages by changed paths
+- 25 Dec 2026: [PlutarchPages #489](https://github.com/yungSNAT/PlutarchPages/pull/489): perf\(preflight\)\: memoise indirect /Next action chains per search
+- 25 Dec 2026: [reformed-agent #1740](https://github.com/yungSNAT/reformed-agent/pull/1740): feat\(dashboard\)\: add read-only Scheduled jobs page
+- 25 Dec 2026: [BigSister #273](https://github.com/yungSNAT/BigSister/pull/273): ci\(codeql\)\: filter PR scan languages by changed paths
+- 25 Dec 2026: [Laconic #358](https://github.com/yungSNAT/Laconic/pull/358): ci\(codeql\)\: filter PR scan languages by changed paths
 <!-- activity:end -->
 
 The banner's lettering and emblem are drawn from Cascadia Mono and Besley glyphs (SIL OFL 1.1).
