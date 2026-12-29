@@ -79,13 +79,13 @@ Start with Reformed Agent to run a coding agent, BigSister to find wasted tokens
 Each project’s latest release at the last profile refresh, newest first. The [daily workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml) proposes updates to both lists.
 
 <!-- releases:start -->
-- 27 Dec 2026: [ApollinaireASCII v0.14.0](https://github.com/yungSNAT/ApollinaireASCII/releases/tag/v0.14.0)
-- 27 Dec 2026: [PlutarchPages v0.24.5](https://github.com/yungSNAT/PlutarchPages/releases/tag/v0.24.5)
+- 29 Dec 2026: [ApollinaireASCII v0.18.0](https://github.com/yungSNAT/ApollinaireASCII/releases/tag/v0.18.0)
+- 29 Dec 2026: [PlutarchPages v0.24.6](https://github.com/yungSNAT/PlutarchPages/releases/tag/v0.24.6)
+- 28 Dec 2026: [HadesHelm v0.6.3](https://github.com/yungSNAT/HadesHelm/releases/tag/v0.6.3)
+- 28 Dec 2026: [DiogenesLamp v0.1.8](https://github.com/yungSNAT/DiogenesLamp/releases/tag/v0.1.8)
+- 28 Dec 2026: [BigSister v0.14.0](https://github.com/yungSNAT/BigSister/releases/tag/v0.14.0)
+- 28 Dec 2026: [reformed-agent v0.25.10](https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.10)
 - 26 Dec 2026: [Laconic laconic-check-v0.15.2](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.15.2)
-- 25 Dec 2026: [BigSister v0.13.0](https://github.com/yungSNAT/BigSister/releases/tag/v0.13.0)
-- 25 Dec 2026: [HadesHelm v0.6.2](https://github.com/yungSNAT/HadesHelm/releases/tag/v0.6.2)
-- 25 Dec 2026: [DiogenesLamp v0.1.7](https://github.com/yungSNAT/DiogenesLamp/releases/tag/v0.1.7)
-- 25 Dec 2026: [reformed-agent v0.25.9](https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.9)
 <!-- releases:end -->
 
 ## Recent work
@@ -93,14 +93,14 @@ Each project’s latest release at the last profile refresh, newest first. The [
 The 8 most recent pull requests merged across these projects at the last profile refresh.
 
 <!-- activity:start -->
-- 28 Dec 2026: [ApollinaireASCII #330](https://github.com/yungSNAT/ApollinaireASCII/pull/330): docs\: show how to compare the npm and native diagram commands
-- 27 Dec 2026: [reformed-agent #1817](https://github.com/yungSNAT/reformed-agent/pull/1817): fix\(workflows\)\: scope saved results and explain persistent choices
-- 27 Dec 2026: [Laconic #383](https://github.com/yungSNAT/Laconic/pull/383): Require a successful registry check before publishing the npm installer
-- 27 Dec 2026: [reformed-agent #1806](https://github.com/yungSNAT/reformed-agent/pull/1806): fix\(linear\)\: validate issue labels and assignees before creating an…
-- 27 Dec 2026: [reformed-agent #1805](https://github.com/yungSNAT/reformed-agent/pull/1805): refactor\(comfyui\)\: share prompt tracing and simplify polling
-- 27 Dec 2026: [Laconic #382](https://github.com/yungSNAT/Laconic/pull/382): Allow laconic-check packages on crates.io with licence and attribution…
-- 27 Dec 2026: [reformed-agent #1798](https://github.com/yungSNAT/reformed-agent/pull/1798): docs\: remove repeated Rust headings and correct the retry comment
-- 27 Dec 2026: [Laconic #381](https://github.com/yungSNAT/Laconic/pull/381): ci\: run small mutation batches on the planning runner
+- 29 Dec 2026: [ApollinaireASCII #349](https://github.com/yungSNAT/ApollinaireASCII/pull/349): perf\(diagram\)\: bound xychart rows early and avoid quadratic parsing work
+- 29 Dec 2026: [reformed-agent #1863](https://github.com/yungSNAT/reformed-agent/pull/1863): feat\(desktop\)\: ask before a risky command, copy from Hermes Agent and…
+- 29 Dec 2026: [reformed-agent #1859](https://github.com/yungSNAT/reformed-agent/pull/1859): fix\(voice\)\: explain how to switch providers before OpenAI retires tts-1…
+- 29 Dec 2026: [Laconic #349](https://github.com/yungSNAT/Laconic/pull/349): perf\(preserve,diff\)\: index backticks, deduplicate extraction and…
+- 29 Dec 2026: [ApollinaireASCII #348](https://github.com/yungSNAT/ApollinaireASCII/pull/348): chore\(formula\)\: sync v0.18.0 Homebrew formula
+- 29 Dec 2026: [PlutarchPages #567](https://github.com/yungSNAT/PlutarchPages/pull/567): test\(edit\)\: cover fallback error messages and fonts\_shown limits
+- 29 Dec 2026: [BigSister #262](https://github.com/yungSNAT/BigSister/pull/262): perf\(context,codex\_calls\)\: memoise request chains and prune lingering…
+- 29 Dec 2026: [PlutarchPages #566](https://github.com/yungSNAT/PlutarchPages/pull/566): fix\(ui\)\: name the controls in property panels, menus and prompts
 <!-- activity:end -->
 
 The banner's lettering and emblem are drawn from Cascadia Mono and Besley glyphs (SIL OFL 1.1).
