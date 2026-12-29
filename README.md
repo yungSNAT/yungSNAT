@@ -13,7 +13,7 @@
 
 </div>
 
-**yungSNAT** publishes 8 free, open source, local-first tools for coding agents, catalogue search, writing, PDF documents and Australian privacy, written mainly in Rust by [Ryan Duguid](https://github.com/ryanduguid). Run the command line tools locally or try the writing and ASCII editors in your browser. Some features, such as model requests, use external services. For Australian accounting software, see [ryanduguid](https://github.com/ryanduguid).
+**yungSNAT** publishes 7 free, open source, local-first tools for coding agents, catalogue search, writing, PDF documents and Australian privacy, written mainly in Rust by [Ryan Duguid](https://github.com/ryanduguid). Run the command line tools locally or try the writing and ASCII editors in your browser. Some features, such as model requests, use external services. For Australian accounting software, see [ryanduguid](https://github.com/ryanduguid).
 
 ## Start here
 
@@ -29,7 +29,6 @@ Start with Reformed Agent to run a coding agent, BigSister to find wasted tokens
 | --- | --- |
 | Run an autonomous coding agent in Rust without Python or Node.js | [Reformed Agent](https://github.com/yungSNAT/reformed-agent) |
 | Audit token waste from Claude Code, Codex, Antigravity or Copilot logs | [BigSister](https://github.com/yungSNAT/BigSister) |
-| Keep coding agents to the smallest verified diff with no bloat | [Puritanical](https://github.com/yungSNAT/Puritanical) |
 | Search public Yupoo catalogues together on your computer | [DiogenesLamp](https://github.com/yungSNAT/DiogenesLamp) |
 | Lint prose in Australian English and verify edits keep facts | [Laconic](https://github.com/yungSNAT/Laconic) |
 | Prepare Australian Privacy Act data-broker requests from your own email | [HadesHelm](https://github.com/yungSNAT/HadesHelm) |
@@ -44,13 +43,11 @@ Start with Reformed Agent to run a coding agent, BigSister to find wasted tokens
 </p>
 
 <p>
-<a href="https://github.com/yungSNAT/Puritanical"><picture><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/puritanical-light.svg"><img src=".github/assets/cards/puritanical.svg" width="49%" alt="Puritanical"></picture></a>
 <a href="https://github.com/yungSNAT/DiogenesLamp"><picture><source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/diogenes-lamp-light.svg"><img src=".github/assets/cards/diogenes-lamp.svg" width="49%" alt="DiogenesLamp"></picture></a>
 </p>
 
 - [reformed-agent](https://github.com/yungSNAT/reformed-agent): autonomous coding-agent runtime written in Rust, ported from Hermes Agent via Hermes Agent Ultra. Includes CLI, TUI, MCP client and server, skills, cron automation and local desktop gateway with no Python or Node.js runtime required ([releases](https://github.com/yungSNAT/reformed-agent/releases/latest)). [![reformed-agent latest release](https://badgen.net/github/release/yungSNAT/reformed-agent/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/reformed-agent/releases/latest)
 - [BigSister](https://github.com/yungSNAT/BigSister): local token forensics for Claude Code, Codex, Antigravity (desktop and CLI), Copilot (CLI, VS Code and App), Cursor, pi, OpenCode, Gemini CLI, Qwen Code, Cline, Hermes Agent, Reformed Agent, OpenClaw and OTLP/JSON traces. Never prints message text and makes no network calls unless `--prices-update` is passed. Try `bigsister all --sample` ([install](https://github.com/yungSNAT/BigSister#install)). [![BigSister latest release](https://badgen.net/github/release/yungSNAT/BigSister/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/BigSister/releases/latest)
-- [Puritanical](https://github.com/yungSNAT/Puritanical): rules and skills for 13 coding agents (including Claude Code, Codex, Antigravity and Hermes Agent) that enforce the smallest verified change and block speculative bloat, forked from Chisle. Try `node bin/install.js --only codex --dry-run` in a clone or `npx @yungsnat/puritanical --only codex --dry-run` ([install](https://github.com/yungSNAT/Puritanical#install)), then drop `--dry-run` to install. [![Puritanical latest release](https://badgen.net/github/release/yungSNAT/Puritanical/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/Puritanical/releases/latest)
 - [DiogenesLamp](https://github.com/yungSNAT/DiogenesLamp) indexes covers and titles from public Yupoo albums for local search. [Install DiogenesLamp](https://github.com/yungSNAT/DiogenesLamp#install) and try `lamp demo` with synthetic data. [![DiogenesLamp latest release](https://badgen.net/github/release/yungSNAT/DiogenesLamp/stable?label=release&color=66023C&labelColor=000000)](https://github.com/yungSNAT/DiogenesLamp/releases/latest)
 
 ## Writing, documents and privacy
@@ -85,7 +82,6 @@ Each project’s latest release at the last profile refresh, newest first. The [
 - 27 Dec 2026: [ApollinaireASCII v0.14.0](https://github.com/yungSNAT/ApollinaireASCII/releases/tag/v0.14.0)
 - 27 Dec 2026: [PlutarchPages v0.24.5](https://github.com/yungSNAT/PlutarchPages/releases/tag/v0.24.5)
 - 26 Dec 2026: [Laconic laconic-check-v0.15.2](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.15.2)
-- 26 Dec 2026: [Puritanical v4.5.5](https://github.com/yungSNAT/Puritanical/releases/tag/v4.5.5)
 - 25 Dec 2026: [BigSister v0.13.0](https://github.com/yungSNAT/BigSister/releases/tag/v0.13.0)
 - 25 Dec 2026: [HadesHelm v0.6.2](https://github.com/yungSNAT/HadesHelm/releases/tag/v0.6.2)
 - 25 Dec 2026: [DiogenesLamp v0.1.7](https://github.com/yungSNAT/DiogenesLamp/releases/tag/v0.1.7)
