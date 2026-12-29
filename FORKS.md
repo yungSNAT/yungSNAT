@@ -1,6 +1,6 @@
 # Public forks and contributions
 
-[PlutarchPages](https://github.com/yungSNAT/PlutarchPages) builds on [PdfCraft](https://github.com/storytold/pdfcraft). [Puritanical](https://github.com/yungSNAT/Puritanical) builds on [Chisle](https://github.com/JayPokale/Chisle). Both have their own releases. Report issues with these tools in their respective repositories.
+[PlutarchPages](https://github.com/yungSNAT/PlutarchPages) builds on [PdfCraft](https://github.com/storytold/pdfcraft). PlutarchPages has its own releases. Report issues in its repository.
 
 ## Directory contributions
 
