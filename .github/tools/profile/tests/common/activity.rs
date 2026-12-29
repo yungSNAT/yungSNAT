@@ -133,3 +133,14 @@ pub fn expect_warning(t: &Temp, stub: &mut Stub, name: &str) {
         "{name}: no warning: {out}"
     );
 }
+
+pub fn ts(secs: i64) -> String {
+    let (y, m, d) = profile::civil(secs);
+    let tod = secs.rem_euclid(86400);
+    format!(
+        "{y:04}-{m:02}-{d:02}T{:02}:{:02}:{:02}Z",
+        tod / 3600,
+        (tod % 3600) / 60,
+        tod % 60
+    )
+}

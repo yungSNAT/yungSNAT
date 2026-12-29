@@ -81,7 +81,7 @@ fn crowded_searches() {
         "a crowded search is not logged: {out}"
     );
 
-    let older = [
+    let mut older = vec![
         it("Alpha", 41, "2026-12-03T00:00:00Z", "Older 1"),
         it("Alpha", 42, "2026-12-02T00:00:00Z", "Older 2"),
         it("Alpha", 43, "2026-12-01T00:00:00Z", "Older 3"),
@@ -92,7 +92,11 @@ fn crowded_searches() {
             "Least recently updated",
         ),
     ];
-    stub.fixture = page(2775, &[recent.clone(), older.to_vec()].concat());
+    for i in 0..91u32 {
+        older.push(it("Gamma", 100 + i, "2026-11-01T00:00:00Z", "Older pad"));
+    }
+    assert_eq!(recent.len() + older.len(), 100);
+    stub.fixture = page(2775, &[recent.clone(), older].concat());
     stub.log.clear();
     let older_rows = "- 3 Dec 2026: [Alpha #41](https://github.com/yungSNAT/Alpha/pull/41): Older 1\n- 2 Dec 2026: [Alpha #42](https://github.com/yungSNAT/Alpha/pull/42): Older 2\n- 1 Dec 2026: [Alpha #43](https://github.com/yungSNAT/Alpha/pull/43): Older 3";
     expect(
@@ -308,4 +312,130 @@ fn answers_that_prove_nothing_leave_the_readme() {
             );
         }
     }
+}
+
+fn crowd_page(total: usize, updated: impl Fn(usize) -> String) -> String {
+    let items: Vec<String> = (0..100)
+        .map(|i| {
+            item(
+                "Hidden",
+                i as u32,
+                "yungSNAT",
+                "2026-01-01T00:00:00Z",
+                "Crowd",
+                Some(&updated(i)),
+            )
+        })
+        .collect();
+    page(total, &items)
+}
+
+#[test]
+fn follow_on_paging_failures_leave_readme_unchanged() {
+    let t = Temp::new();
+    let cases: [(&str, &str); 5] = [
+        ("rate_limit_p2", "HTTP 429"),
+        ("incomplete_p2", "partial search results"),
+        ("truncated_p2", "partial search page"),
+        ("ambiguous_boundary", "ambiguous search boundary"),
+        ("budget_exhausted", "search request limit reached"),
+    ];
+    for (case, needle) in cases {
+        readme(&t, END_AFTER);
+        let before = t.read("README.md");
+        let mut err = Vec::new();
+        let mut slice_idx = 0usize;
+        let got = profile::activity::run(
+            &t.path("README.md"),
+            &mut |args| {
+                let call = args.join(" ");
+                if call.contains("merged:>=") {
+                    return profile::GhOutput {
+                        ok: true,
+                        stdout: results(&[]).into_bytes(),
+                        stderr: Vec::new(),
+                    };
+                }
+                let pnum: usize = call
+                    .split("-f page=")
+                    .nth(1)
+                    .map_or(1, |s| s.split_whitespace().next().unwrap().parse().unwrap());
+                if case == "rate_limit_p2" && pnum == 2 {
+                    return profile::GhOutput {
+                        ok: false,
+                        stdout: Vec::new(),
+                        stderr: b"gh: Too Many Requests (HTTP 429)\n".to_vec(),
+                    };
+                }
+                let body = match case {
+                    "incomplete_p2" if pnum == 2 => {
+                        crowd_page(150, |_| "2026-12-05T10:00:00Z".into()).replace(
+                            r#""incomplete_results":false"#,
+                            r#""incomplete_results":true"#,
+                        )
+                    }
+                    "truncated_p2" if pnum == 2 => {
+                        page(150, &[it("Hidden", 999, "2026-01-01T00:00:00Z", "Short")])
+                    }
+                    "ambiguous_boundary" => crowd_page(1500, |_| "2026-12-05T10:00:00Z".into()),
+                    "budget_exhausted" => {
+                        if pnum == 1 && call.contains("updated:<=") {
+                            slice_idx += 1;
+                        }
+                        let base = NOW - (slice_idx as i64 * 3600) - (pnum as i64 * 100);
+                        crowd_page(1500, |i| ts(base - i as i64))
+                    }
+                    _ => crowd_page(150, |_| "2026-12-05T10:00:00Z".into()),
+                };
+                profile::GhOutput {
+                    ok: true,
+                    stdout: body.into_bytes(),
+                    stderr: Vec::new(),
+                }
+            },
+            NOW,
+            &mut err,
+        );
+        let out = String::from_utf8_lossy(&err);
+        assert_eq!(got, 0, "{case}: expected exit 0, got {got}: {out}");
+        assert_eq!(t.read("README.md"), before, "{case}: README changed");
+        assert!(
+            out.contains("::notice::") && out.contains(needle),
+            "{case}: missing {needle:?} in {out:?}"
+        );
+    }
+}
+
+#[test]
+fn truncated_page_with_eight_rows_fails_closed() {
+    let mut items: Vec<String> = (1..=8)
+        .map(|i| {
+            it(
+                "Alpha",
+                70 + i,
+                &format!("2026-12-05T{:02}:00:00Z", 15 - i),
+                &format!("Row {i}"),
+            )
+        })
+        .collect();
+    for i in 0..42u32 {
+        items.push(it("Gamma", 200 + i, "2026-11-01T00:00:00Z", "Pad"));
+    }
+    assert_eq!(items.len(), 50);
+    let t = Temp::new();
+    readme(&t, END_AFTER);
+    let mut stub = Stub {
+        fixture: page(150, &items),
+        window: Some(results(&[])),
+        log: Vec::new(),
+    };
+    let out = unchanged(
+        &t,
+        &mut stub,
+        "a truncated mid-page with 8 rows newer than floor must fail closed",
+    );
+    assert!(
+        out.contains("::notice::") && out.contains("partial search page"),
+        "missing partial search page notice: {out}"
+    );
 }

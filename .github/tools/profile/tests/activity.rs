@@ -339,3 +339,387 @@ fn the_readme_must_take_the_section() {
     );
     expect(&t, &mut stub, 2, "no listed repository fails", None);
 }
+
+#[test]
+fn listings_of_99_100_101_and_112_items_with_dedup_and_ties() {
+    let base = NOW - 3 * 86400; // 2026-12-03T12:00:00Z
+    for total in [99usize, 100] {
+        let items: Vec<String> = (0..total)
+            .map(|i| {
+                let n = (total - i) as u32;
+                it("Alpha", n, &ts(base - i as i64 * 60), &format!("Item {n}"))
+            })
+            .collect();
+        let t = Temp::new();
+        readme(&t, END_AFTER);
+        let mut calls = Vec::new();
+        let mut err = Vec::new();
+        let got = profile::activity::run(
+            &t.path("README.md"),
+            &mut |args| {
+                let call = args.join(" ");
+                calls.push(call.clone());
+                let body = if call.contains("merged:>=") {
+                    results(&[])
+                } else {
+                    page(total, &items)
+                };
+                profile::GhOutput {
+                    ok: true,
+                    stdout: body.into_bytes(),
+                    stderr: Vec::new(),
+                }
+            },
+            NOW,
+            &mut err,
+        );
+        assert_eq!(got, 0, "total={total}: {}", String::from_utf8_lossy(&err));
+        let full_calls: Vec<_> = calls.iter().filter(|c| !c.contains("merged:>=")).collect();
+        assert_eq!(full_calls.len(), 1, "total={total} must fit in 1 call");
+        assert!(!full_calls[0].contains("-f page="), "page 1 omits page=");
+        assert!(t.read("README.md").contains(&format!("[Alpha #{total}]")));
+    }
+
+    // Exact 101 items: page 1 has 100 items (93 unlisted + 7 listed Alpha),
+    // page 2 has the 1 remaining newest Alpha item.
+    let mut p1_101: Vec<String> = (0..93)
+        .map(|i| {
+            item(
+                "Hidden",
+                500 + i as u32,
+                "yungSNAT",
+                "2026-01-01T00:00:00Z",
+                "Unlisted 101",
+                Some(&ts(NOW - 3600 - i)),
+            )
+        })
+        .collect();
+    for i in 0..7u32 {
+        p1_101.push(it(
+            "Alpha",
+            200 + i,
+            &ts(base - (i as i64 + 1) * 60),
+            &format!("Listed {i}"),
+        ));
+    }
+    let p2_101 = vec![it("Alpha", 207, &ts(base), "Newest 101")];
+    let t = Temp::new();
+    readme(&t, END_AFTER);
+    let mut calls = Vec::new();
+    let mut err = Vec::new();
+    let got = profile::activity::run(
+        &t.path("README.md"),
+        &mut |args| {
+            let call = args.join(" ");
+            calls.push(call.clone());
+            let body = if call.contains("merged:>=") {
+                results(&[])
+            } else if call.contains("-f page=2") {
+                page(101, &p2_101)
+            } else {
+                page(101, &p1_101)
+            };
+            profile::GhOutput {
+                ok: true,
+                stdout: body.into_bytes(),
+                stderr: Vec::new(),
+            }
+        },
+        NOW,
+        &mut err,
+    );
+    assert_eq!(got, 0, "exact 101: {}", String::from_utf8_lossy(&err));
+    let full_calls: Vec<_> = calls.iter().filter(|c| !c.contains("merged:>=")).collect();
+    assert_eq!(full_calls.len(), 2, "exact 101 must use 2 calls");
+    assert!(full_calls[1].contains("-f page=2"));
+    let body = t.read("README.md");
+    assert!(body.contains("[Alpha #207]") && body.contains("[Alpha #206]"));
+
+    // 112 items: page 1 has 100 recently updated old merges (99 unlisted + 1
+    // edited old Alpha #50), plus page 2 holds the duplicate Alpha #50, bot/other/
+    // unlisted items and the real newest tied merges across the boundary.
+    let edited = NOW - 3600;
+    let p1: Vec<String> = (0..100)
+        .map(|i| {
+            if i == 99 {
+                item(
+                    "Alpha",
+                    50,
+                    "yungSNAT",
+                    "2026-01-01T00:00:00Z",
+                    "Old edited",
+                    Some(&ts(edited - i)),
+                )
+            } else {
+                item(
+                    "Hidden",
+                    1000 + i as u32,
+                    "yungSNAT",
+                    "2026-01-02T00:00:00Z",
+                    "Unlisted",
+                    Some(&ts(edited - i)),
+                )
+            }
+        })
+        .collect();
+    let tie = "2026-12-03T10:00:00Z";
+    let mut p2 = vec![
+        item(
+            "Alpha",
+            50,
+            "yungSNAT",
+            "2026-01-01T00:00:00Z",
+            "Old edited duplicate",
+            Some(&ts(edited - 99)),
+        ),
+        item(
+            "Hidden",
+            2000,
+            "yungSNAT",
+            "2026-12-04T00:00:00Z",
+            "Unlisted p2",
+            None,
+        ),
+        item(
+            "Alpha",
+            2001,
+            "dependabot[bot]",
+            "2026-12-04T01:00:00Z",
+            "Bot p2",
+            None,
+        ),
+        item(
+            "Alpha",
+            2002,
+            "someone-else",
+            "2026-12-04T02:00:00Z",
+            "Other p2",
+            None,
+        ),
+    ];
+    for (repo, n, merged) in [
+        ("Alpha", 101, "2026-12-03T12:00:00Z"),
+        ("Beta_Two", 102, tie),
+        ("Alpha", 103, tie),
+        ("Alpha", 104, tie),
+        ("Alpha", 105, "2026-12-03T09:00:00Z"),
+        ("Alpha", 106, "2026-12-03T08:00:00Z"),
+        ("Alpha", 107, "2026-12-03T07:00:00Z"),
+        ("Alpha", 108, "2026-12-03T06:00:00Z"),
+    ] {
+        p2.push(it(repo, n, merged, &format!("Real {n}")));
+    }
+    let total = p1.len() + p2.len();
+    let t = Temp::new();
+    readme(&t, END_AFTER);
+    let mut calls = Vec::new();
+    let mut err = Vec::new();
+    let got = profile::activity::run(
+        &t.path("README.md"),
+        &mut |args| {
+            let call = args.join(" ");
+            calls.push(call.clone());
+            let body = if call.contains("merged:>=") {
+                results(&[])
+            } else if call.contains("-f page=2") {
+                page(total, &p2)
+            } else {
+                page(total, &p1)
+            };
+            profile::GhOutput {
+                ok: true,
+                stdout: body.into_bytes(),
+                stderr: Vec::new(),
+            }
+        },
+        NOW,
+        &mut err,
+    );
+    assert_eq!(got, 0, "101+ paging: {}", String::from_utf8_lossy(&err));
+    let full_calls: Vec<_> = calls.iter().filter(|c| !c.contains("merged:>=")).collect();
+    assert_eq!(full_calls.len(), 2);
+    assert!(full_calls[1].contains("-f page=2"));
+    let body = t.read("README.md");
+    assert!(
+        !body.contains("Old edited") && !body.contains("Unlisted") && !body.contains("Bot p2"),
+        "unexpected row leaked: {body}"
+    );
+    assert_eq!(
+        body.matches("[Alpha #101]").count(),
+        1,
+        "must not duplicate rows"
+    );
+    let want = "- 3 Dec 2026: [Alpha #101](https://github.com/yungSNAT/Alpha/pull/101): Real 101
+- 3 Dec 2026: [Beta\\_Two #102](https://github.com/yungSNAT/Beta_Two/pull/102): Real 102
+- 3 Dec 2026: [Alpha #104](https://github.com/yungSNAT/Alpha/pull/104): Real 104
+- 3 Dec 2026: [Alpha #103](https://github.com/yungSNAT/Alpha/pull/103): Real 103
+- 3 Dec 2026: [Alpha #105](https://github.com/yungSNAT/Alpha/pull/105): Real 105
+- 3 Dec 2026: [Alpha #106](https://github.com/yungSNAT/Alpha/pull/106): Real 106
+- 3 Dec 2026: [Alpha #107](https://github.com/yungSNAT/Alpha/pull/107): Real 107
+- 3 Dec 2026: [Alpha #108](https://github.com/yungSNAT/Alpha/pull/108): Real 108";
+    assert_eq!(
+        common::tail_from(&body, "Recent work."),
+        list(want),
+        "101+ tie order and dedup"
+    );
+}
+
+#[test]
+fn thousand_plus_search_splits_by_updated_and_deduplicates_boundary() {
+    let start = NOW - 100;
+    let boundary_ts = start - 999; // exact updated_at of item #1000 on page 10
+    let boundary_iso = ts(boundary_ts);
+    let t = Temp::new();
+    readme(&t, END_AFTER);
+    let mut calls = Vec::new();
+    let mut err = Vec::new();
+    let got = profile::activity::run(
+        &t.path("README.md"),
+        &mut |args| {
+            let call = args.join(" ");
+            calls.push(call.clone());
+            let body = if call.contains("merged:>=") {
+                results(&[])
+            } else if call.contains("updated:<=") {
+                assert!(
+                    call.contains(&format!("updated:<={boundary_iso}")),
+                    "wrong slice bound: {call}"
+                );
+                let mut slice = vec![item(
+                    "Alpha",
+                    999,
+                    "yungSNAT",
+                    "2026-01-01T00:00:00Z",
+                    "Boundary duplicate",
+                    Some(&boundary_iso),
+                )];
+                slice.push(item(
+                    "Hidden",
+                    5000,
+                    "yungSNAT",
+                    "2026-12-04T23:00:00Z",
+                    "Hidden slice",
+                    Some(&ts(boundary_ts - 1)),
+                ));
+                for i in 0..8u32 {
+                    slice.push(it(
+                        "Alpha",
+                        3000 + i,
+                        &ts(NOW - 3 * 86400 - i as i64 * 60),
+                        &format!("Slice row {i}"),
+                    ));
+                }
+                page(slice.len(), &slice)
+            } else {
+                let pnum: usize = call
+                    .split("-f page=")
+                    .nth(1)
+                    .map_or(1, |s| s.split_whitespace().next().unwrap().parse().unwrap());
+                let items: Vec<String> = (0..100)
+                    .map(|j| {
+                        let idx = (pnum - 1) * 100 + j;
+                        let u = ts(start - idx as i64);
+                        if idx == 999 {
+                            item(
+                                "Alpha",
+                                999,
+                                "yungSNAT",
+                                "2026-01-01T00:00:00Z",
+                                "Boundary original",
+                                Some(&u),
+                            )
+                        } else {
+                            item(
+                                "Hidden",
+                                idx as u32,
+                                "yungSNAT",
+                                "2026-01-01T00:00:00Z",
+                                "Crowd",
+                                Some(&u),
+                            )
+                        }
+                    })
+                    .collect();
+                page(1010, &items)
+            };
+            profile::GhOutput {
+                ok: true,
+                stdout: body.into_bytes(),
+                stderr: Vec::new(),
+            }
+        },
+        NOW,
+        &mut err,
+    );
+    assert_eq!(got, 0, "1000+ split: {}", String::from_utf8_lossy(&err));
+    let full_calls: Vec<_> = calls.iter().filter(|c| !c.contains("merged:>=")).collect();
+    assert_eq!(full_calls.len(), 11, "10 pages + 1 updated:<= slice");
+    let body = t.read("README.md");
+    assert!(!body.contains("Boundary duplicate") && !body.contains("Boundary original"));
+    assert!(!body.contains("Hidden slice") && !body.contains("Crowd"));
+    assert!(body.contains("[Alpha #3000]") && body.contains("[Alpha #3007]"));
+}
+
+#[test]
+fn exact_thousand_items_uses_ten_pages_without_splitting() {
+    let start = NOW - 100;
+    let t = Temp::new();
+    readme(&t, END_AFTER);
+    let mut calls = Vec::new();
+    let mut err = Vec::new();
+    let got = profile::activity::run(
+        &t.path("README.md"),
+        &mut |args| {
+            let call = args.join(" ");
+            calls.push(call.clone());
+            assert!(
+                !call.contains("updated:<="),
+                "exact 1000 items must not split: {call}"
+            );
+            let body = if call.contains("merged:>=") {
+                results(&[])
+            } else {
+                let pnum: usize = call
+                    .split("-f page=")
+                    .nth(1)
+                    .map_or(1, |s| s.split_whitespace().next().unwrap().parse().unwrap());
+                let items: Vec<String> = (0..100)
+                    .map(|j| {
+                        let idx = (pnum - 1) * 100 + j;
+                        if pnum == 10 && j >= 92 {
+                            let row = (j - 92) as u32;
+                            it(
+                                "Alpha",
+                                4000 + row,
+                                &ts(NOW - 3 * 86400 - row as i64 * 60),
+                                &format!("Thousand row {row}"),
+                            )
+                        } else {
+                            item(
+                                "Hidden",
+                                idx as u32,
+                                "yungSNAT",
+                                "2026-01-01T00:00:00Z",
+                                "Crowd",
+                                Some(&ts(start - idx as i64)),
+                            )
+                        }
+                    })
+                    .collect();
+                page(1000, &items)
+            };
+            profile::GhOutput {
+                ok: true,
+                stdout: body.into_bytes(),
+                stderr: Vec::new(),
+            }
+        },
+        NOW,
+        &mut err,
+    );
+    assert_eq!(got, 0, "exact 1000: {}", String::from_utf8_lossy(&err));
+    let full_calls: Vec<_> = calls.iter().filter(|c| !c.contains("merged:>=")).collect();
+    assert_eq!(full_calls.len(), 10, "exact 1000 must take 10 pages");
+    let body = t.read("README.md");
+    assert!(body.contains("[Alpha #4000]") && body.contains("[Alpha #4007]"));
+}
