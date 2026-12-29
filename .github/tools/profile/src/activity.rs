@@ -9,6 +9,7 @@
 //! exits 0; any other failure, including an empty answer or nothing to list,
 //! warns and exits 1, as `releases` does for a failed API call.
 
+use std::collections::HashSet;
 use std::io::Write;
 use std::path::Path;
 
@@ -18,6 +19,9 @@ use crate::{GhOutput, day_month_year, parse_timestamp, update_section};
 pub const START: &str = "<!-- activity:start -->";
 pub const END: &str = "<!-- activity:end -->";
 pub const QUERY: &str = "is:pr is:merged is:public user:yungSNAT author:yungSNAT";
+const PAGE_SIZE: usize = 100;
+const MAX_PAGES: usize = 10;
+const MAX_REQUESTS: usize = 25;
 const TRANSIENT: [&str; 5] = [
     "rate limit",
     "error connecting",
@@ -37,9 +41,10 @@ pub fn run(
         // cannot crowd them out; all merges when fewer than 8 are that recent.
         let (y, m, d) = crate::civil(now - 86400);
         let since = format!("{y:04}-{m:02}-{d:02}");
-        let mut last = search(gh, repos, &since);
+        let mut requests = 0;
+        let mut last = search(gh, repos, &since, &mut requests);
         if last.is_err() {
-            last = search(gh, repos, "");
+            last = search(gh, repos, "", &mut requests);
         }
         last.map_err(|message| {
             err.write_all(message.as_bytes()).ok();
@@ -65,37 +70,100 @@ fn is_transient(message: &str) -> bool {
         })
 }
 
-/// One search and its rows; on failure, what the search printed.
+/// Bounded follow-on paging and `updated:<=` interval splitting when page 1
+/// cannot prove the 8 newest merges. Page 1 omits `page=` to preserve the
+/// single-call normal path.
 fn search(
     gh: &mut dyn FnMut(&[String]) -> GhOutput,
     repos: &[String],
     since: &str,
+    requests: &mut usize,
 ) -> Result<Vec<String>, String> {
-    let q = if since.is_empty() {
-        QUERY.to_string()
-    } else {
-        format!("{QUERY} merged:>={since}")
-    };
-    let args = [
-        "api",
-        "-X",
-        "GET",
-        "search/issues",
-        "-f",
-        &format!("q={q}"),
-        "-f",
-        "sort=updated",
-        "-f",
-        "order=desc",
-        "-f",
-        "per_page=100",
-    ];
-    let answer = gh(&args.map(String::from));
-    let printed = String::from_utf8_lossy(&answer.stderr).into_owned();
-    if !answer.ok {
-        return Err(printed);
+    let mut upper: Option<i64> = None;
+    let mut page: usize = 1;
+    let mut slice_fetched: usize = 0;
+    let mut seen: HashSet<(String, i64)> = HashSet::new();
+    let mut found: Vec<Row> = Vec::new();
+    let mut floor = i64::MAX;
+
+    loop {
+        if *requests >= MAX_REQUESTS {
+            return Err(
+                "the newest merges could not be confirmed: search request limit reached\n".into(),
+            );
+        }
+        let mut q = if since.is_empty() {
+            QUERY.to_string()
+        } else {
+            format!("{QUERY} merged:>={since}")
+        };
+        if let Some(limit) = upper {
+            q.push_str(&format!(" updated:<={}", format_timestamp(limit)));
+        }
+        let mut args = vec![
+            "api".to_string(),
+            "-X".to_string(),
+            "GET".to_string(),
+            "search/issues".to_string(),
+            "-f".to_string(),
+            format!("q={q}"),
+            "-f".to_string(),
+            "sort=updated".to_string(),
+            "-f".to_string(),
+            "order=desc".to_string(),
+            "-f".to_string(),
+            format!("per_page={PAGE_SIZE}"),
+        ];
+        if page > 1 {
+            args.push("-f".to_string());
+            args.push(format!("page={page}"));
+        }
+        *requests += 1;
+        let answer = gh(&args);
+        let printed = String::from_utf8_lossy(&answer.stderr).into_owned();
+        if !answer.ok {
+            return Err(printed);
+        }
+        let parsed = parse_page(&answer.stdout, repos).map_err(|e| format!("{printed}{e}\n"))?;
+        floor = floor.min(parsed.floor);
+        slice_fetched += parsed.count;
+        let slice_complete = parsed.total <= slice_fetched as f64;
+        for row in parsed.rows {
+            if seen.insert((row.repo.clone(), row.n)) {
+                found.push(row);
+            }
+        }
+        found.sort_by(|a, b| (b.merged, &b.repo, b.n).cmp(&(a.merged, &a.repo, a.n)));
+
+        if !slice_complete && parsed.count < PAGE_SIZE {
+            return Err(format!(
+                "{printed}the newest merges could not be confirmed: partial search page\n"
+            ));
+        }
+        if let Some(lines) = proven_lines(&found, slice_complete, floor, since) {
+            return Ok(lines);
+        }
+        if slice_complete {
+            let reason = if !since.is_empty() {
+                format!("fewer than 8 listed merges since {since}")
+            } else {
+                "no merged pull request of a listed repository".into()
+            };
+            return Err(format!("{printed}{reason}\n"));
+        }
+        if page < MAX_PAGES {
+            page += 1;
+            continue;
+        }
+        if upper.is_some_and(|prev| floor >= prev) {
+            return Err(format!(
+                "{printed}the newest merges could not be confirmed: ambiguous search boundary\n"
+            ));
+        }
+        upper = Some(floor);
+        page = 1;
+        slice_fetched = 0;
     }
-    rows(&answer.stdout, repos, since).map_err(|e| format!("{printed}{e}\n"))
 }
 
 struct Row {
@@ -105,15 +173,17 @@ struct Row {
     title: String,
 }
 
-/// The rows the answer proves. The query already limits results to public
-/// repositories and to the account's own merged pull requests; this repeats
-/// those limits and keeps only the listed repositories, so a private or
-/// unlisted repository or a bot's pull request cannot appear even if the
-/// query's meaning changes. Search sorts by update time, not merge time, so
-/// the 100 results can miss a merge updated before the least recently updated
-/// result: rows are written only when the search finished and either
-/// returned every match or the 8th row merged after that result was updated.
-fn rows(answer: &[u8], repos: &[String], since: &str) -> Result<Vec<String>, String> {
+struct ParsedPage {
+    total: f64,
+    count: usize,
+    floor: i64,
+    rows: Vec<Row>,
+}
+
+/// Parse one search page and repeat the public/account/listed-repo limits so a
+/// private or unlisted repository or a bot's pull request cannot appear even
+/// if the query's meaning changes.
+fn parse_page(answer: &[u8], repos: &[String]) -> Result<ParsedPage, String> {
     let v = crate::json::parse(answer)?;
     let items: &[Value] = match v.get("items") {
         Value::Arr(items) => items,
@@ -127,7 +197,6 @@ fn rows(answer: &[u8], repos: &[String], since: &str) -> Result<Vec<String>, Str
             .map_err(|_| format!("total_count {s:?} is not a number"))?,
         _ => return Err("no total_count".into()),
     };
-    let complete = total <= items.len() as f64;
     match v.get("incomplete_results") {
         Value::Bool(false) => {}
         Value::Bool(true) => {
@@ -139,11 +208,9 @@ fn rows(answer: &[u8], repos: &[String], since: &str) -> Result<Vec<String>, Str
         return Err("no items".into());
     }
     let mut floor = i64::MAX;
+    let mut rows = Vec::new();
     for item in items {
         floor = floor.min(timestamp(item.get("updated_at"))?);
-    }
-    let mut found = Vec::new();
-    for item in items {
         let merged_at = item.get("pull_request").get("merged_at");
         if merged_at == &Value::Null || item.get("user").get("login").as_str() != Some("yungSNAT") {
             continue;
@@ -162,19 +229,33 @@ fn rows(answer: &[u8], repos: &[String], since: &str) -> Result<Vec<String>, Str
             _ => return Err("number is not a whole number".into()),
         };
         let title = item.get("title").as_str().ok_or("title is not a string")?;
-        found.push(Row {
+        rows.push(Row {
             merged: timestamp(merged_at)?,
             repo: repo.to_string(),
             n,
             title: escape(&short(&clean(title))),
         });
     }
-    found.sort_by(|a, b| (b.merged, &b.repo, b.n).cmp(&(a.merged, &a.repo, a.n)));
-    found.truncate(8);
-    let proven = found.len() == 8 && (complete || found[7].merged > floor);
-    if proven || (complete && !found.is_empty() && since.is_empty()) {
-        return Ok(found
+    Ok(ParsedPage {
+        total,
+        count: items.len(),
+        floor,
+        rows,
+    })
+}
+
+/// Search sorts by update time, not merge time, so rows are written only when
+/// every match has been read or the 8th newest row merged strictly after the
+/// least recently updated item read so far.
+fn proven_lines(found: &[Row], complete: bool, floor: i64, since: &str) -> Option<Vec<String>> {
+    let proven = found.len() >= 8 && (complete || found[7].merged > floor);
+    if !(proven || (complete && !found.is_empty() && since.is_empty())) {
+        return None;
+    }
+    Some(
+        found
             .iter()
+            .take(8)
             .map(|r| {
                 format!(
                     "- {}: [{} #{}](https://github.com/yungSNAT/{}/pull/{}): {}",
@@ -186,16 +267,19 @@ fn rows(answer: &[u8], repos: &[String], since: &str) -> Result<Vec<String>, Str
                     r.title
                 )
             })
-            .collect());
-    }
-    Err(if !since.is_empty() {
-        format!("fewer than 8 listed merges since {since}")
-    } else if found.is_empty() {
-        "no merged pull request of a listed repository".into()
-    } else {
-        "the newest merges could not be confirmed: recently updated pull requests fill the results"
-            .into()
-    })
+            .collect(),
+    )
+}
+
+fn format_timestamp(secs: i64) -> String {
+    let (y, m, d) = crate::civil(secs);
+    let tod = secs.rem_euclid(86400);
+    format!(
+        "{y:04}-{m:02}-{d:02}T{:02}:{:02}:{:02}Z",
+        tod / 3600,
+        (tod % 3600) / 60,
+        tod % 60
+    )
 }
 
 fn timestamp(v: &Value) -> Result<i64, String> {
@@ -353,10 +437,19 @@ mod tests {
             ),
         ];
         for (answer, want) in cases {
-            assert_eq!(
-                rows(answer.as_bytes(), &repos, "").err().as_deref(),
-                Some(want)
-            );
+            let mut requests = 0;
+            let err = search(
+                &mut |_| GhOutput {
+                    ok: true,
+                    stdout: answer.as_bytes().to_vec(),
+                    stderr: Vec::new(),
+                },
+                &repos,
+                "",
+                &mut requests,
+            )
+            .err();
+            assert_eq!(err.as_deref().map(str::trim_end), Some(want));
         }
     }
 }
