@@ -79,13 +79,13 @@ Start with Reformed Agent to run a coding agent, BigSister to find wasted tokens
 Each project’s latest release at the last profile refresh, newest first. The [daily workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml) proposes updates to both lists.
 
 <!-- releases:start -->
+- 30 Dec 2026: [reformed-agent v0.25.11](https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.11)
+- 30 Dec 2026: [DiogenesLamp v0.1.9](https://github.com/yungSNAT/DiogenesLamp/releases/tag/v0.1.9)
+- 29 Dec 2026: [BigSister v0.14.1](https://github.com/yungSNAT/BigSister/releases/tag/v0.14.1)
+- 29 Dec 2026: [Laconic laconic-check-v0.15.3](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.15.3)
 - 29 Dec 2026: [ApollinaireASCII v0.18.0](https://github.com/yungSNAT/ApollinaireASCII/releases/tag/v0.18.0)
 - 29 Dec 2026: [PlutarchPages v0.24.6](https://github.com/yungSNAT/PlutarchPages/releases/tag/v0.24.6)
 - 28 Dec 2026: [HadesHelm v0.6.3](https://github.com/yungSNAT/HadesHelm/releases/tag/v0.6.3)
-- 28 Dec 2026: [DiogenesLamp v0.1.8](https://github.com/yungSNAT/DiogenesLamp/releases/tag/v0.1.8)
-- 28 Dec 2026: [BigSister v0.14.0](https://github.com/yungSNAT/BigSister/releases/tag/v0.14.0)
-- 28 Dec 2026: [reformed-agent v0.25.10](https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.10)
-- 26 Dec 2026: [Laconic laconic-check-v0.15.2](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.15.2)
 <!-- releases:end -->
 
 ## Recent work
@@ -93,14 +93,14 @@ Each project’s latest release at the last profile refresh, newest first. The [
 The 8 most recent pull requests merged across these projects at the last profile refresh.
 
 <!-- activity:start -->
-- 29 Dec 2026: [ApollinaireASCII #349](https://github.com/yungSNAT/ApollinaireASCII/pull/349): perf\(diagram\)\: bound xychart rows early and avoid quadratic parsing work
-- 29 Dec 2026: [reformed-agent #1863](https://github.com/yungSNAT/reformed-agent/pull/1863): feat\(desktop\)\: ask before a risky command, copy from Hermes Agent and…
-- 29 Dec 2026: [reformed-agent #1859](https://github.com/yungSNAT/reformed-agent/pull/1859): fix\(voice\)\: explain how to switch providers before OpenAI retires tts-1…
-- 29 Dec 2026: [Laconic #349](https://github.com/yungSNAT/Laconic/pull/349): perf\(preserve,diff\)\: index backticks, deduplicate extraction and…
-- 29 Dec 2026: [ApollinaireASCII #348](https://github.com/yungSNAT/ApollinaireASCII/pull/348): chore\(formula\)\: sync v0.18.0 Homebrew formula
-- 29 Dec 2026: [PlutarchPages #567](https://github.com/yungSNAT/PlutarchPages/pull/567): test\(edit\)\: cover fallback error messages and fonts\_shown limits
-- 29 Dec 2026: [BigSister #262](https://github.com/yungSNAT/BigSister/pull/262): perf\(context,codex\_calls\)\: memoise request chains and prune lingering…
-- 29 Dec 2026: [PlutarchPages #566](https://github.com/yungSNAT/PlutarchPages/pull/566): fix\(ui\)\: name the controls in property panels, menus and prompts
+- 30 Dec 2026: [PlutarchPages #575](https://github.com/yungSNAT/PlutarchPages/pull/575): feat\(i18n\)\: translate PlutarchPages\' own phrases and use the newer…
+- 30 Dec 2026: [reformed-agent #1888](https://github.com/yungSNAT/reformed-agent/pull/1888): feat\(desktop\)\: keep unsent text, queue across chats, rename chats and…
+- 30 Dec 2026: [Laconic #392](https://github.com/yungSNAT/Laconic/pull/392): feat\(prose\)\: check product claims, reader assumptions and code comments…
+- 30 Dec 2026: [reformed-agent #1885](https://github.com/yungSNAT/reformed-agent/pull/1885): chore\: update the in-tree Homebrew formula and give slow tests more time
+- 30 Dec 2026: [reformed-agent #1887](https://github.com/yungSNAT/reformed-agent/pull/1887): feat\(openai\)\: replace the models that OpenAI retires on 14 January 2027
+- 30 Dec 2026: [reformed-agent #1889](https://github.com/yungSNAT/reformed-agent/pull/1889): fix\(skills\)\: book scheduled jobs with commands the program accepts
+- 30 Dec 2026: [reformed-agent #1886](https://github.com/yungSNAT/reformed-agent/pull/1886): fix\(gateway\)\: keep local addresses visible in Telegram links
+- 30 Dec 2026: [reformed-agent #1876](https://github.com/yungSNAT/reformed-agent/pull/1876): fix\(security\)\: harden command approval, file tools, chat platforms,…
 <!-- activity:end -->
 
 The banner's lettering and emblem are drawn from Cascadia Mono and Besley glyphs (SIL OFL 1.1).
