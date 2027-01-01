@@ -79,7 +79,7 @@ Start with Reformed Agent to run a coding agent, BigSister to find wasted tokens
 Each project’s latest release at the last profile refresh, newest first. The [daily workflow](https://github.com/yungSNAT/yungSNAT/blob/main/.github/workflows/releases.yml) proposes updates to both lists.
 
 <!-- releases:start -->
-- 30 Dec 2026: [reformed-agent v0.25.11](https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.11)
+- 31 Dec 2026: [reformed-agent v1.0.0](https://github.com/yungSNAT/reformed-agent/releases/tag/v1.0.0)
 - 30 Dec 2026: [DiogenesLamp v0.1.9](https://github.com/yungSNAT/DiogenesLamp/releases/tag/v0.1.9)
 - 29 Dec 2026: [BigSister v0.14.1](https://github.com/yungSNAT/BigSister/releases/tag/v0.14.1)
 - 29 Dec 2026: [Laconic laconic-check-v0.15.3](https://github.com/yungSNAT/Laconic/releases/tag/laconic-check-v0.15.3)
@@ -93,14 +93,14 @@ Each project’s latest release at the last profile refresh, newest first. The [
 The 8 most recent pull requests merged across these projects at the last profile refresh.
 
 <!-- activity:start -->
-- 31 Dec 2026: [reformed-agent #1941](https://github.com/yungSNAT/reformed-agent/pull/1941): fix\(desktop\)\: preserve completed tool results across Stop, recovery and…
-- 31 Dec 2026: [reformed-agent #1942](https://github.com/yungSNAT/reformed-agent/pull/1942): fix\(desktop\)\: save the last edit before closing the window
-- 31 Dec 2026: [reformed-agent #1934](https://github.com/yungSNAT/reformed-agent/pull/1934): fix\(gateway\)\: use saved models in jobs and refresh new chats
-- 31 Dec 2026: [PlutarchPages #579](https://github.com/yungSNAT/PlutarchPages/pull/579): Resolve the temporary directory in the batch suffix test
-- 31 Dec 2026: [ApollinaireASCII #354](https://github.com/yungSNAT/ApollinaireASCII/pull/354): fix\(diagram\)\: align Mermaid 13 parity and linearise flowchart link…
-- 31 Dec 2026: [BigSister #288](https://github.com/yungSNAT/BigSister/pull/288): fix\(pipes\)\: match test failure reports to guarded Cargo test pipes
-- 31 Dec 2026: [Laconic #394](https://github.com/yungSNAT/Laconic/pull/394): fix\(lint\)\: tighten staged-contrast capitalisation and Delve name…
-- 31 Dec 2026: [reformed-agent #1928](https://github.com/yungSNAT/reformed-agent/pull/1928): fix\(deps\)\: update ui-tui glob override to 15.0.20
+- 1 Jan 2027: [reformed-agent #1985](https://github.com/yungSNAT/reformed-agent/pull/1985): fix\(config\)\: show list syntax when messaging user IDs are a scalar
+- 1 Jan 2027: [reformed-agent #1984](https://github.com/yungSNAT/reformed-agent/pull/1984): fix\(gateway,cli\)\: explain messaging allowlists separately from device…
+- 1 Jan 2027: [reformed-agent #1976](https://github.com/yungSNAT/reformed-agent/pull/1976): chore\(release\)\: sync v1.0.0 post-release files
+- 1 Jan 2027: [reformed-agent #1980](https://github.com/yungSNAT/reformed-agent/pull/1980): test\(cron\)\: keep schedule\_pins validation year-independent
+- 31 Dec 2026: [reformed-agent #1943](https://github.com/yungSNAT/reformed-agent/pull/1943): chore\(release\)\: prepare Reformed Agent v1.0.0\: Isaiah 53
+- 31 Dec 2026: [HadesHelm #295](https://github.com/yungSNAT/HadesHelm/pull/295): Update mimalloc on musl and rpassword for console input
+- 31 Dec 2026: [reformed-agent #1957](https://github.com/yungSNAT/reformed-agent/pull/1957): fix\(agent\)\: retain legacy desktop personalities and refresh on removal
+- 31 Dec 2026: [DiogenesLamp #45](https://github.com/yungSNAT/DiogenesLamp/pull/45): Update mimalloc to 3.7.3 on musl targets
 <!-- activity:end -->
 
 The banner's lettering and emblem are drawn from Cascadia Mono and Besley glyphs (SIL OFL 1.1).
