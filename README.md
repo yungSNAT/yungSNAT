@@ -93,14 +93,14 @@ Each project’s latest release at the last profile refresh, newest first. The [
 The 8 most recent pull requests merged across these projects at the last profile refresh.
 
 <!-- activity:start -->
-- 1 Jan 2027: [reformed-agent #1985](https://github.com/yungSNAT/reformed-agent/pull/1985): fix\(config\)\: show list syntax when messaging user IDs are a scalar
-- 1 Jan 2027: [reformed-agent #1984](https://github.com/yungSNAT/reformed-agent/pull/1984): fix\(gateway,cli\)\: explain messaging allowlists separately from device…
-- 1 Jan 2027: [reformed-agent #1976](https://github.com/yungSNAT/reformed-agent/pull/1976): chore\(release\)\: sync v1.0.0 post-release files
-- 1 Jan 2027: [reformed-agent #1980](https://github.com/yungSNAT/reformed-agent/pull/1980): test\(cron\)\: keep schedule\_pins validation year-independent
-- 31 Dec 2026: [reformed-agent #1943](https://github.com/yungSNAT/reformed-agent/pull/1943): chore\(release\)\: prepare Reformed Agent v1.0.0\: Isaiah 53
-- 31 Dec 2026: [HadesHelm #295](https://github.com/yungSNAT/HadesHelm/pull/295): Update mimalloc on musl and rpassword for console input
-- 31 Dec 2026: [reformed-agent #1957](https://github.com/yungSNAT/reformed-agent/pull/1957): fix\(agent\)\: retain legacy desktop personalities and refresh on removal
-- 31 Dec 2026: [DiogenesLamp #45](https://github.com/yungSNAT/DiogenesLamp/pull/45): Update mimalloc to 3.7.3 on musl targets
+- 2 Jan 2027: [reformed-agent #2030](https://github.com/yungSNAT/reformed-agent/pull/2030): fix\(cli\)\: stop setup when a file blocks a required folder
+- 2 Jan 2027: [reformed-agent #1929](https://github.com/yungSNAT/reformed-agent/pull/1929): fix\(cli\)\: send configured MCP headers during mcp test probes
+- 1 Jan 2027: [reformed-agent #2027](https://github.com/yungSNAT/reformed-agent/pull/2027): refactor\(cli\)\: replace model\_switch monolith and include!\(\) fragments…
+- 1 Jan 2027: [HadesHelm #298](https://github.com/yungSNAT/HadesHelm/pull/298): Use Rust 1.101.0 for builds, audit and PR mutation checks
+- 1 Jan 2027: [reformed-agent #2026](https://github.com/yungSNAT/reformed-agent/pull/2026): refactor\(cli\)\: modularise status, debug and profile commands with typed…
+- 1 Jan 2027: [reformed-agent #2025](https://github.com/yungSNAT/reformed-agent/pull/2025): refactor\(tools\)\: simplify builtin tool registration with declarative…
+- 1 Jan 2027: [DiogenesLamp #48](https://github.com/yungSNAT/DiogenesLamp/pull/48): Match price markers in order and stop at the requested evidence
+- 1 Jan 2027: [reformed-agent #2024](https://github.com/yungSNAT/reformed-agent/pull/2024): ci\(lint\)\: enforce workspace clippy lints and ast-grep harness
 <!-- activity:end -->
 
 The banner's lettering and emblem are drawn from Cascadia Mono and Besley glyphs (SIL OFL 1.1).
